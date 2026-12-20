@@ -3,6 +3,7 @@ import MonacoEditor from '@monaco-editor/react';
 import type * as Monaco from 'monaco-editor';
 import { useModelStore, useModel, useActions, useSelection, useHasUnsavedChanges, useCurrentFileName } from '../state/useModelStore';
 import { SceneFileManager, FolderStructure } from '../utils/SceneFileManager';
+import { trackViewerEvent } from '../utils/analytics';
 import { ConfirmationModal } from './modals/ConfirmationModal';
 import { FileNameModal } from './modals/FileNameModal';
 
@@ -182,6 +183,11 @@ export const LDrawEditor: React.FC = () => {
       decorationsRef.current = [];
       // Publish filename, original source, model and clean state in one store update.
       actions.loadModel(file.content, true, path, file.model);
+      trackViewerEvent('scene_load', {
+        scene_name: path,
+        piece_count: String(file.model?.pieces?.length ?? 0),
+        action_label: starter ? 'starter_boot' : 'scene_select',
+      });
       setFailedInitialPath(null);
       setParseError(null);
     } catch (error) {
@@ -241,6 +247,11 @@ export const LDrawEditor: React.FC = () => {
       const path = filename.includes('/') ? filename : `scenes/${filename}`;
       setLoadNotice('');
       const unchanged = actions.finishSave(path, sourceRevision, savedContent);
+      trackViewerEvent('scene_save', {
+        scene_name: path,
+        piece_count: String(useModelStore.getState().model?.pieces?.length ?? 0),
+        action_label: 'save_scene',
+      });
       void refreshScenesList();
       return unchanged;
     } catch (error) {
@@ -317,6 +328,10 @@ export const LDrawEditor: React.FC = () => {
     try {
       const content = await file.text();
       const registered = SceneFileManager.registerImportedBrowserScene(file.name, content);
+      trackViewerEvent('scene_import', {
+        scene_name: registered.path,
+        action_label: 'import_local_file',
+      });
       await refreshScenesList();
       handleSceneSelect(registered.path);
     } catch (error) {
@@ -326,6 +341,11 @@ export const LDrawEditor: React.FC = () => {
   const handleDownloadCurrentFile = () => {
     if (cannotSave || !source) return;
     const downloadName = currentFileName || 'model.ldr';
+    trackViewerEvent('scene_download', {
+      scene_name: downloadName,
+      piece_count: String(model?.pieces?.length ?? 0),
+      action_label: 'download_ldr',
+    });
     const blob = new Blob([source], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');

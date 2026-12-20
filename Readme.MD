@@ -1,6 +1,8 @@
 # LDraw 3D Web Viewer & Editor
 
-> **Try the live demo:** **[https://ldraw-core-viewer.vercel.app](https://ldraw-core-viewer.vercel.app)** — view, orbit, transform, and edit 3D LDraw models directly in your browser (with local `.ldr` / `.dat` import, download, and browser-saved scenes).
+> **Try the live 3D viewer & editor (Vercel):** **[https://ldraw-core-viewer.vercel.app](https://ldraw-core-viewer.vercel.app)** — view, orbit, transform, and edit 3D LDraw models directly in your browser (with local `.ldr` / `.dat` import, download, and browser-saved scenes).  
+> **Project Showcase & Architecture Guide (GitHub Pages):** **[https://jacobrsullivan.github.io/LDRAW-CORE-VIEWER/](https://jacobrsullivan.github.io/LDRAW-CORE-VIEWER/)**  
+> **AI-LDRAW-MIXER Certified Generative Brick Studio:** **[https://jacobrsullivan.github.io/AI-LDRAW-MIXER/](https://jacobrsullivan.github.io/AI-LDRAW-MIXER/)**
 
 A web-based viewer and editor for LDraw models built with TypeScript, React, Three.js, and Monaco Editor. View, edit, and manipulate LEGO models in 3D using the industry-standard LDraw format.
 

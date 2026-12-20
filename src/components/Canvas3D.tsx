@@ -15,6 +15,7 @@ import { InputEventHandler } from '../three/InputEventHandler';
 import { SelectionGroupManager } from '../three/SelectionGroupManager';
 import * as THREE from 'three';
 import { transformMatrixToEuler, threeToLDrawPosition } from '../three/LDrawTransforms';
+import { trackViewerEvent } from '../utils/analytics';
 
 /**
  * The main 3D canvas component
@@ -50,6 +51,10 @@ export const Canvas3D: React.FC = () => {
     const allPieceIds = model.pieces.map(piece => piece.id);
     if (allPieceIds.length > 0) {
       actions.setSelection(allPieceIds);
+      trackViewerEvent('viewport_action', {
+        action_label: 'select_all',
+        piece_count: String(allPieceIds.length),
+      });
       console.log(`Selected all ${allPieceIds.length} pieces via Select All button`);
     } else {
       console.log('No pieces to select');
@@ -59,6 +64,7 @@ export const Canvas3D: React.FC = () => {
   // Helper function to reset camera after reconciliation
   const resetCameraToModel = useCallback(() => {
     sceneManagerRef.current?.resetCameraToModel();
+    trackViewerEvent('camera_action', { action_label: 'reset' });
   }, []);
 
   // Camera control functions
@@ -96,6 +102,7 @@ export const Canvas3D: React.FC = () => {
     camera.lookAt(center);
     controls.target.copy(center);
     controls.update();
+    trackViewerEvent('camera_action', { action_label: 'top_view' });
   }, []);
 
   const viewportBusy = sceneLoading || model !== renderedModel;
@@ -180,6 +187,7 @@ export const Canvas3D: React.FC = () => {
   // Function to change transform mode
   const changeTransformMode = useCallback((mode: TransformMode) => {
     setTransformMode(mode);
+    trackViewerEvent('transform_mode_change', { action_label: mode });
 
     if (inputHandlerRef.current) {
       inputHandlerRef.current.setTransformMode(mode);
