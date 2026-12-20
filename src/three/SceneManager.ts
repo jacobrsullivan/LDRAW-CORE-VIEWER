@@ -4,7 +4,7 @@ import { PartGeometryLoader, PartGeometryLoaderOptions } from './PartGeometryLoa
 import { LDrawModel, LDrawPiece } from '../ldraw/LDrawDataModels';
 import { PieceManager, PieceEvents } from './PieceManager';
 import { SelectionManager, SelectionEvents } from './SelectionManager';
-import { centerCameraOnGroup, setupLights, addGrid, addAxes } from './utils';
+import { centerCameraOnBounds, setupLights, addGrid, addAxes } from './utils';
 
 // Scene state events enum
 export enum SceneEvents {
@@ -310,9 +310,7 @@ export class SceneManager {
       }
       
       // Center the camera on the model
-      if (this.modelGroup) {
-        centerCameraOnGroup(this.modelGroup, this._camera, this.controls);
-      }
+      this.resetCameraToModel();
       
       // Dispatch event
       this.dispatchEvent(SceneEvents.MODEL_LOADED, model);
@@ -479,6 +477,16 @@ export class SceneManager {
     return this.controls;
   }
   
+  public resetCameraToModel(): void {
+    const bounds = new THREE.Box3();
+    // Selected pieces can be reparented outside modelGroup while a transform is active.
+    for (const piece of this.getPieces().values()) {
+      piece.updateWorldMatrix(true, false);
+      bounds.expandByObject(piece);
+    }
+    centerCameraOnBounds(bounds, this._camera, this.controls);
+  }
+
   /**
    * Get the model group for camera centering operations
    */

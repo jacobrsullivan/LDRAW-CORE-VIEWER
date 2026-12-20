@@ -1,7 +1,9 @@
 import { create } from 'zustand';
 import { Vector3 } from 'three';
-import { LDrawModel, RotationMatrix } from '../ldraw/LDrawDataModels';
+import { LDrawModel, LDrawPiece, RotationMatrix } from '../ldraw/LDrawDataModels';
+import { patchPieceTransforms } from '../ldraw/LDrawSerializer';
 import { parseLDraw } from '../ldraw/LDrawParser';
+import { positionsEqual, transformsEqual } from '../three/LDrawTransforms';
 
 export interface TransformUpdate {
   id: string;
@@ -11,6 +13,11 @@ export interface TransformUpdate {
 
 interface ModelStoreState {
   model: LDrawModel;
+  source: string;
+  sourceRevision: number;
+  needsParse: boolean;
+  currentFilePath: string;
+  pendingScenePath: string | null;
   selectedIds: Set<string>;
   mousePosition: { x: number, y: number, z: number } | null;
   isNewFileLoaded: boolean;
@@ -23,7 +30,11 @@ interface ModelStoreState {
 }
 
 interface AppActions {
-    loadModel: (ldrawText: string, isNewFile?: boolean) => void;
+    loadModel: (ldrawText: string, isNewFile?: boolean, path?: string, model?: LDrawModel) => void;
+    setPendingScene: (path: string | null) => void;
+    editSource: (source: string) => void;
+    parseEditedSource: () => void;
+    finishSave: (path: string, revision: number, savedSource: string) => boolean;
     setSelection: (ids: string[]) => void;
     toggleSelection: (id: string) => void;
     addToSelection: (ids: string[]) => void;
@@ -39,8 +50,13 @@ interface AppActions {
 
 const initialModel: LDrawModel = { pieces: [] };
 
-export const useModelStore = create<ModelStoreState>((set) => ({
+export const useModelStore = create<ModelStoreState>((set, get) => ({
   model: initialModel,
+  source: '',
+  sourceRevision: 0,
+  needsParse: false,
+  currentFilePath: '',
+  pendingScenePath: null,
   selectedIds: new Set(),
   mousePosition: null,
   isNewFileLoaded: false,
@@ -50,17 +66,48 @@ export const useModelStore = create<ModelStoreState>((set) => ({
   currentFileName: '',
 
   actions: {
-    loadModel: (ldrawText, isNewFile = false) => {
+    loadModel: (ldrawText, isNewFile = false, path, parsedModel) => {
       try {
-        const newModel = parseLDraw(ldrawText);
+        const newModel = parsedModel ?? parseLDraw(ldrawText);
         set({
           model: newModel,
+          source: ldrawText,
+          sourceRevision: get().sourceRevision + 1,
+          needsParse: false,
+          ...(path === undefined ? {} : {
+            currentFilePath: path, currentFileName: path.slice(path.lastIndexOf('/') + 1),
+            hasUnsavedChanges: false,
+          }),
           selectedIds: new Set(), // Clear selection on new load
           isNewFileLoaded: isNewFile, // Set flag for camera repositioning
         });
       } catch (error) {
         console.error("LDraw Parsing Error:", error);
       }
+    },
+
+    setPendingScene: (pendingScenePath) => set({ pendingScenePath }),
+
+    editSource: (source) => set(state => state.source === source ? state : {
+      source, sourceRevision: state.sourceRevision + 1, hasUnsavedChanges: true, needsParse: true,
+    }),
+
+    parseEditedSource: () => {
+      const state = get();
+      if (state.needsParse) {
+        set({ model: parseLDraw(state.source), needsParse: false, selectedIds: new Set(), isNewFileLoaded: false });
+      }
+    },
+
+    finishSave: (path, revision, savedSource) => {
+      const state = get();
+      const current = state.sourceRevision === revision;
+      set({
+        currentFileName: path.slice(path.lastIndexOf('/') + 1),
+        currentFilePath: path,
+        ...(current ? { source: savedSource, hasUnsavedChanges: false } : {}),
+      });
+      return current;
     },
 
     setSelection: (ids) => {
@@ -95,22 +142,29 @@ export const useModelStore = create<ModelStoreState>((set) => ({
       const updatesMap = new Map(updates.map(u => [u.id, u]));
 
       set(state => {
-        // CRITICAL: Immutable update pattern
+        // IDs and line locations belong to the parsed version. A gesture from an
+        // older viewport must never overwrite a pending editor change.
+        if (state.needsParse) return state;
+        const changed: LDrawPiece[] = [];
         const newPieces = state.model.pieces.map(piece => {
           const update = updatesMap.get(piece.id);
-          if (update) {
-            return {
-              ...piece,
-              // Ensure we clone complex objects/arrays
-              position: update.position.clone(),
-              rotationMatrix: [...update.rotationMatrix] as RotationMatrix,
-            };
+          if (!update || (positionsEqual(piece.position, update.position, 1e-9) &&
+                          transformsEqual(piece.rotationMatrix, update.rotationMatrix, 1e-9))) {
+            return piece;
           }
-          // Return the original piece if not updated (maintains reference equality)
-          return piece;
+          const updated = {
+            ...piece,
+            position: update.position.clone(),
+            rotationMatrix: [...update.rotationMatrix] as RotationMatrix,
+          };
+          changed.push(updated);
+          return updated;
         });
 
-        return { model: { ...state.model, pieces: newPieces } };
+        return changed.length > 0
+          ? { model: { ...state.model, pieces: newPieces }, hasUnsavedChanges: true,
+              source: patchPieceTransforms(state.source, changed), sourceRevision: state.sourceRevision + 1 }
+          : state;
       });
     },
 
@@ -145,3 +199,5 @@ export const useHasUnsavedChanges = () => useModelStore((state) => state.hasUnsa
 export const useCurrentFileName = () => useModelStore((state) => state.currentFileName);
 // Accessing actions separately prevents re-renders when the model changes
 export const useActions = () => useModelStore((state) => state.actions);
+
+export const useSceneLoading = () => useModelStore(state => state.pendingScenePath !== null);

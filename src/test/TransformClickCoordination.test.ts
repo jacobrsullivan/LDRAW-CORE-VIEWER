@@ -1,4 +1,4 @@
-import { describe, test, expect, vi, beforeEach } from 'vitest';
+import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest';
 import { InputEventHandler } from '../three/InputEventHandler';
 import { SelectionManager } from '../three/SelectionManager';
 import { TransformControlsManager } from '../three/TransformControlsManager';
@@ -6,15 +6,19 @@ import { SelectionGroupManager } from '../three/SelectionGroupManager';
 import { SceneManager } from '../three/SceneManager';
 import * as THREE from 'three';
 
+const pendingRead = vi.hoisted(() => ({ path: null as string | null }));
+
 // Mock the store
 vi.mock('../state/useModelStore', () => ({
   useModelStore: {
     getState: () => ({
       selectedIds: new Set(['piece1', 'piece2']),
+      pendingScenePath: pendingRead.path,
       actions: {
         setSelection: vi.fn(),
         toggleSelection: vi.fn(),
-        clearSelection: vi.fn()
+        clearSelection: vi.fn(),
+        setMousePosition: vi.fn()
       }
     })
   }
@@ -30,6 +34,7 @@ describe('Transform Click Coordination', () => {
   let mockSelectionGroupManager: SelectionGroupManager;
 
   beforeEach(() => {
+    pendingRead.path = null;
     // Create mock canvas
     mockCanvas = document.createElement('div');
     mockCanvas.getBoundingClientRect = vi.fn().mockReturnValue({
@@ -43,6 +48,7 @@ describe('Transform Click Coordination', () => {
     mockSceneManager = {
       scene: new THREE.Scene(),
       camera: mockCamera,
+      getPieceById: vi.fn(),
       renderer: { domElement: mockCanvas }
     } as any;
 
@@ -52,6 +58,8 @@ describe('Transform Click Coordination', () => {
       addEventListener: vi.fn(),
       removeEventListener: vi.fn(),
       setMode: vi.fn(),
+      rotateSelection90: vi.fn(),
+      applyScalePreset: vi.fn(),
       getMode: vi.fn().mockReturnValue('translate'),
       detach: vi.fn()
     } as any;
@@ -59,11 +67,13 @@ describe('Transform Click Coordination', () => {
     // Mock SelectionManager
     mockSelectionManager = {
       raycastAndGetPieceId: vi.fn().mockReturnValue('piece1'),
+      updateVisualSelection: vi.fn(),
       setSelectionGroupManager: vi.fn()
     } as any;
 
     // Mock SelectionGroupManager
     mockSelectionGroupManager = {
+      isGroupActive: vi.fn().mockReturnValue(false),
       commitTransformation: vi.fn()
     } as any;
 
@@ -74,6 +84,52 @@ describe('Transform Click Coordination', () => {
       mockSelectionManager,
       mockSelectionGroupManager
     );
+  });
+
+  afterEach(() => inputHandler.dispose());
+
+  test('a pending file read locks presets, selection, shortcuts and new gizmo drags until it finishes', () => {
+    const rendererCanvas = document.createElement('canvas');
+    mockCanvas.appendChild(rendererCanvas);
+    const onGizmoPointerDown = vi.fn();
+    rendererCanvas.addEventListener('pointerdown', onGizmoPointerDown);
+
+    const exerciseInputs = () => {
+      inputHandler.rotate90DegreesForSelection('x');
+      inputHandler.applyScalePresetForSelection(2);
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'r' }));
+      rendererCanvas.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
+      rendererCanvas.click();
+    };
+    pendingRead.path = 'target.ldr';
+    exerciseInputs();
+    expect(mockTransformControls.rotateSelection90).not.toHaveBeenCalled();
+    expect(mockTransformControls.applyScalePreset).not.toHaveBeenCalled();
+    expect(mockTransformControls.setMode).not.toHaveBeenCalled();
+    expect(mockSelectionManager.raycastAndGetPieceId).not.toHaveBeenCalled();
+    expect(onGizmoPointerDown).not.toHaveBeenCalled();
+
+    pendingRead.path = null;
+    exerciseInputs();
+    expect(mockTransformControls.rotateSelection90).toHaveBeenCalledWith('x');
+    expect(mockTransformControls.applyScalePreset).toHaveBeenCalledWith(2);
+    expect(mockTransformControls.setMode).toHaveBeenCalledWith('rotate');
+    expect(mockSelectionManager.raycastAndGetPieceId).toHaveBeenCalledTimes(1);
+    expect(onGizmoPointerDown).toHaveBeenCalledTimes(1);
+  });
+
+  test('an orbit returning to its starting point preserves the selection, then a click picks normally', () => {
+    const pointer = (type: string, x: number) =>
+      mockCanvas.dispatchEvent(new MouseEvent(type, { clientX: x, bubbles: true }));
+    pointer('pointerdown', 20);
+    pointer('pointermove', 45);
+    pointer('pointerup', 20);
+    mockCanvas.click();
+    expect(mockSelectionManager.raycastAndGetPieceId).not.toHaveBeenCalled();
+    pointer('pointerdown', 20);
+    pointer('pointerup', 21);
+    mockCanvas.click();
+    expect(mockSelectionManager.raycastAndGetPieceId).toHaveBeenCalledTimes(1);
   });
 
   describe('Cooldown Period Management', () => {

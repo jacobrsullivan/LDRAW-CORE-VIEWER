@@ -22,7 +22,94 @@ export interface SaveResult {
   normalizedPath: string;
 }
 
+interface StoredBrowserScene {
+  name: string;
+  path: string;
+  content: string;
+}
+
+const BROWSER_SCENES_STORAGE_KEY = 'ldraw-core-viewer:saved-scenes:v1';
+
+function readBrowserScenes(): Record<string, StoredBrowserScene> {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return {};
+    const raw = window.localStorage.getItem(BROWSER_SCENES_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, StoredBrowserScene>;
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeBrowserScene(path: string, name: string, content: string): void {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    const all = readBrowserScenes();
+    all[path] = { name, path, content };
+    window.localStorage.setItem(BROWSER_SCENES_STORAGE_KEY, JSON.stringify(all));
+  } catch {
+    // Ignore quota/security errors in restricted iframe contexts
+  }
+}
+
+function mergeBrowserScenesIntoStructure(folderStructure: FolderStructure): FolderStructure {
+  const stored = Object.values(readBrowserScenes());
+  if (stored.length === 0) return folderStructure;
+
+  const rootChildren: FolderStructure[] = folderStructure.children ? [...folderStructure.children] : [];
+  const scenesFolderIdx = rootChildren.findIndex((c) => c.type === 'folder' && c.name === 'scenes');
+  let scenesChildren: FolderStructure[] =
+    scenesFolderIdx >= 0 && rootChildren[scenesFolderIdx].children
+      ? [...rootChildren[scenesFolderIdx].children!]
+      : [];
+
+  for (const item of stored) {
+    if (item.path.startsWith('scenes/') && item.path.indexOf('/', 7) === -1) {
+      if (!scenesChildren.some((f) => f.path === item.path)) {
+        scenesChildren.push({ type: 'file', name: item.name, path: item.path });
+      }
+    } else if (!item.path.includes('/')) {
+      if (!rootChildren.some((f) => f.path === item.path)) {
+        rootChildren.push({ type: 'file', name: item.name, path: item.path });
+      }
+    } else if (!scenesChildren.some((f) => f.path === item.path)) {
+      scenesChildren.push({ type: 'file', name: item.name, path: item.path });
+    }
+  }
+
+  if (scenesChildren.length > 0) {
+    scenesChildren = scenesChildren.sort((a, b) => a.name.localeCompare(b.name));
+    const updatedScenesFolder: FolderStructure = {
+      type: 'folder',
+      name: 'scenes',
+      children: scenesChildren,
+    };
+    if (scenesFolderIdx >= 0) {
+      rootChildren[scenesFolderIdx] = updatedScenesFolder;
+    } else {
+      rootChildren.push(updatedScenesFolder);
+    }
+  }
+
+  return {
+    ...folderStructure,
+    children: rootChildren,
+  };
+}
+
 export class SceneFileManager {
+  /**
+   * Persist an imported scene in browser storage so it appears in the picker and reloads cleanly
+   */
+  public static registerImportedBrowserScene(fileName: string, content: string): { path: string; name: string } {
+    const cleanBase = fileName.split(/[\\/]/).pop() || 'imported.ldr';
+    const finalName = /\.(ldr|dat)$/i.test(cleanBase) ? cleanBase : `${cleanBase}.ldr`;
+    const fullPath = `scenes/${finalName}`;
+    writeBrowserScene(fullPath, finalName, content);
+    return { path: fullPath, name: finalName };
+  }
+
   /**
    * Fetches the folder structure of available scene files
    */
@@ -37,7 +124,7 @@ export class SceneFileManager {
       }
       
       const folderStructure = await response.json() as FolderStructure;
-      return folderStructure;
+      return mergeBrowserScenesIntoStructure(folderStructure);
     } catch (error) {
       console.error('Error fetching folder structure:', error);
       return {
@@ -90,9 +177,15 @@ export class SceneFileManager {
     try {
       const baseUrl = window.location.origin;
       // Handle paths with or without scenes/ prefix
-      const url = scenePath.includes('/') 
-        ? new URL(scenePath, baseUrl).href 
-        : new URL(`scenes/${scenePath}`, baseUrl).href;
+      const path = scenePath.includes('/') ? scenePath : `scenes/${scenePath}`;
+
+      const stored = readBrowserScenes()[path];
+      if (stored && typeof stored.content === 'string') {
+        const model = parseLDraw(stored.content);
+        return { content: stored.content, model };
+      }
+
+      const url = new URL(path.split('/').map(encodeURIComponent).join('/'), baseUrl).href;
       
       console.log(`Loading scene from ${url}`);
       
@@ -115,28 +208,13 @@ export class SceneFileManager {
    * Loads the default scene file
    */
   public static async loadDefaultScene(): Promise<{ content: string; model: LDrawModel }> {
-    try {
-      return await this.loadScene('default.ldr');
-    } catch (error) {
-      console.error('Error loading default scene:', error);
-      
-      // Create a minimal fallback if default.ldr cannot be loaded
-      const fallbackContent = `0 Fallback Model
-0 Name: default.ldr
-0 Author: LDraw User
-`;
-      
-      return {
-        content: fallbackContent,
-        model: parseLDraw(fallbackContent)
-      };
-    }
+    return this.loadScene('default.ldr');
   }
   
   /**
    * Saves a scene file with the given filename and content
    */
-  public static async saveScene(fileName: string, content: string): Promise<void> {
+  public static async saveScene(fileName: string, content: string): Promise<string> {
     try {
       // Always put files in scenes folder if they don't have a path
       let fullPath = fileName;
@@ -144,18 +222,12 @@ export class SceneFileManager {
         fullPath = `scenes/${fileName}`;
       }
       
-      // Update the Name field in the content if needed
-      let updatedContent = content;
-      const nameMatch = updatedContent.match(/0 Name:\s*(.*\.(?:ldr|dat|LDR|DAT))/i);
-      if (nameMatch) {
-        // Replace just the filename part, not the entire path
-        const fileNameOnly = fileName.includes('/') ? fileName.split('/').pop() : fileName;
-        updatedContent = updatedContent.replace(
-          /0 Name:\s*(.*\.(?:ldr|dat|LDR|DAT))/i, 
-          `0 Name: ${fileNameOnly}`
-        );
-      }
-      
+      const basename = fullPath.slice(fullPath.lastIndexOf('/') + 1);
+      const updatedContent = content.replace(
+        /^([ \t]*0[ \t]+Name:[ \t]*)[^\r\n]*/im,
+        (_, prefix: string) => prefix + basename
+      );
+
       const response = await fetch(`/api/save`, {
         method: 'POST',
         headers: {
@@ -170,8 +242,15 @@ export class SceneFileManager {
       if (!response.ok) {
         throw new Error(`Failed to save file: ${response.statusText}`);
       }
+
+      if (typeof response.json === 'function') {
+        const payload = await response.json().catch(() => null);
+        if (payload && payload.storage === 'browser') {
+          writeBrowserScene(fullPath, basename, updatedContent);
+        }
+      }
       
-      return;
+      return updatedContent;
     } catch (error) {
       console.error(`Error saving file ${fileName}:`, error);
       throw error;
@@ -295,4 +374,4 @@ export class SceneFileManager {
     }
   }
 
-} 
+}

@@ -36,7 +36,9 @@ CLAUDE.md
 archive/
 
 # LDraw parts library (478MB - too large for git)
-ldraw/
+/ldraw
+/ldraw_archive
+.vercel
 
 # Development/test files
 ChangeLog*.*

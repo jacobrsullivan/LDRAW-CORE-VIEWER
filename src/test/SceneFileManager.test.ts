@@ -20,10 +20,12 @@ describe('SceneFileManager', () => {
     // Reset mocks before each test
     vi.clearAllMocks();
     mockFetch.mockClear();
+    window.localStorage.clear();
   });
 
   afterEach(() => {
     vi.resetAllMocks();
+    window.localStorage.clear();
   });
 
   describe('getAvailableScenes', () => {
@@ -105,6 +107,12 @@ describe('SceneFileManager', () => {
       expect(mockFetch).toHaveBeenCalledWith(expect.stringContaining('scenes/test_file.ldr'));
     });
 
+    it('encodes URL delimiters in the actual scene filename', async () => {
+      mockFetch.mockResolvedValueOnce({ ok: true, text: async () => '' });
+      await SceneFileManager.loadScene('scenes/test #2? 50%.dat');
+      expect(mockFetch).toHaveBeenCalledWith(expect.stringContaining('/scenes/test%20%232%3F%2050%25.dat'));
+    });
+
     it('should handle files with full paths', async () => {
       const testContent = '0 Test Model\n1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat';
 
@@ -151,25 +159,25 @@ describe('SceneFileManager', () => {
       expect(mockFetch).toHaveBeenCalledWith(expect.stringContaining('scenes/default.ldr'));
     });
 
-    it('should provide a fallback when default scene cannot be loaded', async () => {
-      // Mock a failed fetch response
+    it('rejects a failed default read so the editor cannot bind generated text to the unread file', async () => {
       mockFetch.mockResolvedValueOnce({
         ok: false,
         statusText: 'Not Found'
       });
 
-      const result = await SceneFileManager.loadDefaultScene();
-
-      // Should return fallback content
-      expect(result.content).toContain('Fallback Model');
-      expect(result.content).toContain('0 Name: default.ldr');
-
-      // Should return a parsed model from the fallback content
-      expect(result.model).toBeDefined();
+      await expect(SceneFileManager.loadDefaultScene()).rejects.toThrow('Failed to load scene: Not Found');
     });
   });
 
   describe('saveScene', () => {
+    it('renames only the first Name metadata record and preserves literal filename characters', async () => {
+      const source = '0 comment 0 Name: leave-me.ldr\r\n0 Name: old.ldr\n0 FILE part.ldr\n0 Name: part.ldr';
+      mockFetch.mockResolvedValueOnce({ ok: true });
+      const result = await SceneFileManager.saveScene('copy-$&.dat', source);
+      expect(result).toBe(source.replace('old.ldr', () => 'copy-$&.dat'));
+      expect(JSON.parse(mockFetch.mock.calls[0][1].body).content).toBe(result);
+    });
+
     it('should save a file with the correct path and content', async () => {
       const content = '0 Test Model\n0 Name: old_name.ldr\n1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat';
 
@@ -249,6 +257,41 @@ describe('SceneFileManager', () => {
       // Should not duplicate the extension
       expect(result.content).toContain('0 Name: my_scene.ldr');
       expect(result.content).not.toContain('0 Name: my_scene.ldr.ldr');
+    });
+  });
+
+  describe('browser storage fallback (Vercel mode)', () => {
+    it('persists saved scenes in localStorage when /api/save reports storage: browser and reloads them cleanly', async () => {
+      const content = '0 Saved In Browser\n0 Name: starter.ldr\n1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat\n0 STEP';
+      mockFetch.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ success: true, filename: 'scenes/browser_car.ldr', storage: 'browser' }),
+      });
+
+      const saved = await SceneFileManager.saveScene('browser_car.ldr', content);
+      expect(saved).toContain('0 Name: browser_car.ldr');
+      expect(saved).toContain('0 STEP');
+
+      mockFetch.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          type: 'folder',
+          name: 'public',
+          children: [
+            {
+              type: 'folder',
+              name: 'scenes',
+              children: [{ type: 'file', name: 'default.ldr', path: 'scenes/default.ldr' }],
+            },
+          ],
+        }),
+      });
+
+      const scenes = await SceneFileManager.getAvailableScenes();
+      expect(scenes.map((s) => s.filename)).toContain('scenes/browser_car.ldr');
+
+      const reloaded = await SceneFileManager.loadScene('scenes/browser_car.ldr');
+      expect(reloaded.content).toBe(saved);
     });
   });
 });

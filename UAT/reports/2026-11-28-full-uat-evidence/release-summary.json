@@ -1,0 +1,158 @@
+{
+  "candidate": "local-d2f44f28-fe2afcc36830",
+  "fingerprints": [
+    "57d5fa581cb7650056309577f9d04a076381f269ab1ca1c89ccbce3ed45c5555"
+  ],
+  "qualified": false,
+  "required": 501,
+  "outcomes": {
+    "PASS": 477,
+    "FAIL": 14,
+    "BLOCKED": 6,
+    "NOT RUN": 0,
+    "PENDING REVIEW": 4
+  },
+  "profiles": {
+    "pr": {
+      "run": "20261128T044243Z-00766a15",
+      "required": 11,
+      "outcomes": {
+        "PASS": 11,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0,
+        "PENDING REVIEW": 0
+      },
+      "execution": {
+        "PASS": 11,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "plan_sha256": "8dcc171f35ad8b03b54ac893afd74dc45847671e47dec925a717147f30b6df4c",
+      "summary_sha256": "94cb59851fa21ab6d6403d446444ae46233b7acd5be4f51e65b8e64e71957f16"
+    },
+    "candidate": {
+      "run": "20261128T044243Z-a195d60a",
+      "required": 344,
+      "outcomes": {
+        "PASS": 331,
+        "FAIL": 9,
+        "BLOCKED": 0,
+        "NOT RUN": 0,
+        "PENDING REVIEW": 4
+      },
+      "execution": {
+        "PASS": 288,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 56
+      },
+      "plan_sha256": "e681af81c965d89a74fc0b00c849b261c35b8860f4cd5423111ad565a0214606",
+      "summary_sha256": "c6e08734c971694b795e7b2619e600681403613401131e244d8a833ece142738"
+    },
+    "commissioning": {
+      "run": "20261128T044315Z-ab93b53b",
+      "required": 124,
+      "outcomes": {
+        "PASS": 124,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0,
+        "PENDING REVIEW": 0
+      },
+      "execution": {
+        "PASS": 124,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "plan_sha256": "cb18d8ed525c1a74b12138c802ecae5457be3e0afd85c6fd76130a292b079c51",
+      "summary_sha256": "ddccebec1fd3142fcae9d43fcc9aa415f1d642f62b9149f1e5a84dfcfc93d994"
+    },
+    "installed": {
+      "run": "20261128T044243Z-41b13b07",
+      "required": 7,
+      "outcomes": {
+        "PASS": 5,
+        "FAIL": 0,
+        "BLOCKED": 2,
+        "NOT RUN": 0,
+        "PENDING REVIEW": 0
+      },
+      "execution": {
+        "PASS": 4,
+        "FAIL": 0,
+        "BLOCKED": 1,
+        "NOT RUN": 2
+      },
+      "plan_sha256": "84734955b4325b5b762f93e0539c47ac6300487f7b4714be67a4fb1270b67a65",
+      "summary_sha256": "b7b0a492d5eb9e601fda3f6ed0a8531dc63b9ec33e644687ca2372d5bed88ebd"
+    },
+    "deployed": {
+      "run": "20261128T044243Z-b4ccb13f",
+      "required": 1,
+      "outcomes": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 1,
+        "NOT RUN": 0,
+        "PENDING REVIEW": 0
+      },
+      "execution": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 1,
+        "NOT RUN": 0
+      },
+      "plan_sha256": "8256305bdecdfe4f5a77287b4404145add3524483b4ff83e57e4e7b774c8c6ec",
+      "summary_sha256": "111182cde5b9a083cf2ff2a1069001ef4ec268089a5f94baca77fa7983a727e9"
+    },
+    "guided": {
+      "run": "20261128T044243Z-e9575b14",
+      "required": 5,
+      "outcomes": {
+        "PASS": 0,
+        "FAIL": 2,
+        "BLOCKED": 3,
+        "NOT RUN": 0,
+        "PENDING REVIEW": 0
+      },
+      "execution": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 5
+      },
+      "plan_sha256": "3e55ae5427a59211d000840cc88c29a68f11a9d371424fd8bb8074b8a7c46e74",
+      "summary_sha256": "95fca75c55525d27c97cb323e7777f17c380d7ca7b731ffd768007ca2f60bc38"
+    },
+    "performance": {
+      "run": "20261128T045848Z-7528c0d1",
+      "required": 9,
+      "outcomes": {
+        "PASS": 6,
+        "FAIL": 3,
+        "BLOCKED": 0,
+        "NOT RUN": 0,
+        "PENDING REVIEW": 0
+      },
+      "execution": {
+        "PASS": 6,
+        "FAIL": 3,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "plan_sha256": "a98307ea3e577e5af036a9563c928060cc9a62472630c21253dceda75370e8a2",
+      "summary_sha256": "f77a762baf3a4f4695d26c4e22001d9d3e2d40d1557f1ae8eeb783b5f486af0b"
+    }
+  },
+  "open_findings": {
+    "UAT-013": "Open for triage",
+    "UAT-014": "Open for triage",
+    "UAT-015": "Open for triage",
+    "UAT-016": "Open for triage",
+    "UAT-017": "Open for triage"
+  },
+  "missing_profiles": []
+}

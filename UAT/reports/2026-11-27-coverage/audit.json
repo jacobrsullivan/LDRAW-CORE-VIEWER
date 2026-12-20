@@ -1,0 +1,48 @@
+{
+  "engine": "chromium",
+  "version": "159.0.8154.6",
+  "viewport": "1440x900",
+  "candidate": "d2f44f28 + remediation working tree",
+  "saves": [
+    {
+      "filename": "audit-car.ldr",
+      "save_http": 200,
+      "read_http": 200,
+      "original": {
+        "pieces": 64,
+        "steps": 63
+      },
+      "saved": {
+        "pieces": 64,
+        "steps": 0
+      },
+      "available_in_picker": true,
+      "picker": [
+        "Select a scene...",
+        "CAR.ldr",
+        "audit-car.ldr",
+        "default.ldr"
+      ]
+    },
+    {
+      "filename": "audit-car.dat",
+      "save_http": 200,
+      "read_http": 200,
+      "original": {
+        "pieces": 64,
+        "steps": 63
+      },
+      "saved": {
+        "pieces": 1,
+        "steps": 0
+      },
+      "available_in_picker": false,
+      "picker": [
+        "Select a scene...",
+        "CAR.ldr",
+        "audit-car.ldr",
+        "default.ldr"
+      ]
+    }
+  ]
+}

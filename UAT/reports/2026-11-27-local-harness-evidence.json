@@ -1,0 +1,575 @@
+{
+  "UAT-003": {
+    "run": "20261127T201407Z-47ca3b29",
+    "attempt": "44b00ea8279046e0b2ac8ff9d0d4d032",
+    "candidate": "local-d2f44f28-c701afde8c5c",
+    "served_asset_sha256": "6018fd1e7b3717a0521f467f12dbf5e99bf0f38c09d360f399658c661eeb1cea",
+    "cell": "pr/fidelity-copy/viewer/chromium-1440x900/pointer-keyboard/1",
+    "browser_version": "159.0.8154.6",
+    "status": "FAIL",
+    "reason": "Ordered file difference: {'matches': False, 'line': 1, 'step': 1, 'expected': '0 Car', 'actual': '0 Name: uat-ac3e33a91009.ldr'}",
+    "picker.json": {
+      "name": "uat-ac3e33a91009.ldr",
+      "options": [
+        "Select a scene...",
+        "CAR.ldr",
+        "default.ldr",
+        "direct.ldr",
+        "empty.ldr",
+        "equal-a.ldr",
+        "equal-b.ldr",
+        "large.ldr",
+        "malformed.ldr",
+        "missing.ldr",
+        "mixed.ldr",
+        "triad.ldr",
+        "uat-ac3e33a91009.ldr"
+      ],
+      "listed": true
+    },
+    "comparison.json": {
+      "matches": false,
+      "line": 1,
+      "step": 1,
+      "expected": "0 Car",
+      "actual": "0 Name: uat-ac3e33a91009.ldr"
+    },
+    "write.json": {
+      "status": 200,
+      "name": "uat-ac3e33a91009.ldr",
+      "posted_to": "scenes/uat-ac3e33a91009.ldr",
+      "source": "CAR.ldr",
+      "original_sha256": "90000fb0fc0d889a509c6eb20e8deb8d279adbd1078e9aff194ddb0fb1e1860d"
+    },
+    "documents": {
+      "source.ldr": {
+        "sha256": "90000fb0fc0d889a509c6eb20e8deb8d279adbd1078e9aff194ddb0fb1e1860d",
+        "parts": 64,
+        "steps": 63,
+        "first_part": "1 0 0 0 -90 1 0 0 0 1 0 0 0 1 4315.DAT"
+      },
+      "expected.ldr": {
+        "sha256": "90000fb0fc0d889a509c6eb20e8deb8d279adbd1078e9aff194ddb0fb1e1860d",
+        "parts": 64,
+        "steps": 63,
+        "first_part": "1 0 0 0 -90 1 0 0 0 1 0 0 0 1 4315.DAT"
+      },
+      "posted.ldr": {
+        "sha256": "3c5444d8b1c152d9d9f87b9116bfcccc75217f4693d59fcae4bdaa3ae0f8174e",
+        "parts": 64,
+        "steps": 0,
+        "first_part": "1 0 0 0 -90 1 0 0 0 1 0 0 0 1 4315.DAT"
+      },
+      "served.ldr": {
+        "sha256": "3c5444d8b1c152d9d9f87b9116bfcccc75217f4693d59fcae4bdaa3ae0f8174e",
+        "parts": 64,
+        "steps": 0,
+        "first_part": "1 0 0 0 -90 1 0 0 0 1 0 0 0 1 4315.DAT"
+      },
+      "reopened-source.ldr": {
+        "sha256": "3c5444d8b1c152d9d9f87b9116bfcccc75217f4693d59fcae4bdaa3ae0f8174e",
+        "parts": 64,
+        "steps": 0,
+        "first_part": "1 0 0 0 -90 1 0 0 0 1 0 0 0 1 4315.DAT"
+      }
+    }
+  },
+  "UAT-004": {
+    "run": "20261127T201407Z-47ca3b29",
+    "attempt": "2a2d8c08227c4a9f8bcca1216b5c970b",
+    "candidate": "local-d2f44f28-c701afde8c5c",
+    "served_asset_sha256": "6018fd1e7b3717a0521f467f12dbf5e99bf0f38c09d360f399658c661eeb1cea",
+    "cell": "pr/name-dat/viewer/chromium-1440x900/pointer-keyboard/1",
+    "browser_version": "159.0.8154.6",
+    "status": "FAIL",
+    "reason": "uat-cf739cb2c7e7.dat absent from fresh picker",
+    "picker.json": {
+      "name": "uat-cf739cb2c7e7.dat",
+      "options": [
+        "Select a scene...",
+        "CAR.ldr",
+        "default.ldr",
+        "direct.ldr",
+        "empty.ldr",
+        "equal-a.ldr",
+        "equal-b.ldr",
+        "large.ldr",
+        "malformed.ldr",
+        "missing.ldr",
+        "mixed.ldr",
+        "triad.ldr"
+      ],
+      "listed": false
+    },
+    "comparison.json": {
+      "matches": true
+    },
+    "write.json": {
+      "status": 200,
+      "name": "uat-cf739cb2c7e7.dat",
+      "posted_to": "scenes/uat-cf739cb2c7e7.dat",
+      "source": "default.ldr",
+      "original_sha256": "61ef25bad15fa9228862d4c1487511be177e574b0448d537c0d3fc73c0a670d0"
+    },
+    "documents": {
+      "source.ldr": {
+        "sha256": "61ef25bad15fa9228862d4c1487511be177e574b0448d537c0d3fc73c0a670d0",
+        "parts": 1,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      },
+      "expected.ldr": {
+        "sha256": "61ef25bad15fa9228862d4c1487511be177e574b0448d537c0d3fc73c0a670d0",
+        "parts": 1,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      },
+      "posted.ldr": {
+        "sha256": "1fa9c2d0a4368385f9e2d8c074900e2a98edc6961687742a56b35bd3480939e9",
+        "parts": 1,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      },
+      "served.ldr": {
+        "sha256": "1fa9c2d0a4368385f9e2d8c074900e2a98edc6961687742a56b35bd3480939e9",
+        "parts": 1,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      }
+    }
+  },
+  "UAT-005": {
+    "run": "20261127T201407Z-127805ab",
+    "attempt": "8bf1611ea8bb4c7c81ba6d8e98975b5a",
+    "candidate": "local-d2f44f28-c701afde8c5c",
+    "served_asset_sha256": "6018fd1e7b3717a0521f467f12dbf5e99bf0f38c09d360f399658c661eeb1cea",
+    "cell": "candidate/transition-barrier-ldr/viewer/firefox-1440x900/pointer-keyboard/1",
+    "browser_version": "159.0",
+    "status": "FAIL",
+    "reason": "Ordered file difference: {'matches': False, 'line': 2, 'step': 1, 'expected': '0 Author: James Jessiman', 'actual': '0 Author: LDraw User'}",
+    "picker.json": {
+      "name": "uat-993c21fa1d75.ldr",
+      "options": [
+        "Select a scene...",
+        "CAR.ldr",
+        "default.ldr",
+        "direct.ldr",
+        "empty.ldr",
+        "equal-a.ldr",
+        "equal-b.ldr",
+        "large.ldr",
+        "malformed.ldr",
+        "missing.ldr",
+        "mixed.ldr",
+        "triad.ldr",
+        "uat-109ad5de0ccd.ldr",
+        "uat-993c21fa1d75.ldr"
+      ],
+      "listed": true
+    },
+    "comparison.json": {
+      "matches": false,
+      "line": 2,
+      "step": 1,
+      "expected": "0 Author: James Jessiman",
+      "actual": "0 Author: LDraw User"
+    },
+    "write.json": {
+      "status": 200,
+      "name": "uat-993c21fa1d75.ldr",
+      "posted_to": "scenes/uat-993c21fa1d75.ldr",
+      "source": "uat-109ad5de0ccd.ldr",
+      "original_sha256": "c2ef7f7b8e6609cd17e53714c10994a5bf0b643ca15494f4237841e56150fe43"
+    },
+    "documents": {
+      "source.ldr": {
+        "sha256": "c2ef7f7b8e6609cd17e53714c10994a5bf0b643ca15494f4237841e56150fe43",
+        "parts": 64,
+        "steps": 0,
+        "first_part": "1 0 0 0 -90 1 0 0 0 1 0 0 0 1 4315.DAT"
+      },
+      "expected.ldr": {
+        "sha256": "c2ef7f7b8e6609cd17e53714c10994a5bf0b643ca15494f4237841e56150fe43",
+        "parts": 64,
+        "steps": 0,
+        "first_part": "1 0 0 0 -90 1 0 0 0 1 0 0 0 1 4315.DAT"
+      },
+      "posted.ldr": {
+        "sha256": "ca52cf806c76cf2612640a58d87878627b2ff32e9b57bcb76dfabbe53739e745",
+        "parts": 1,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      },
+      "served.ldr": {
+        "sha256": "ca52cf806c76cf2612640a58d87878627b2ff32e9b57bcb76dfabbe53739e745",
+        "parts": 1,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      },
+      "reopened-source.ldr": {
+        "sha256": "ca52cf806c76cf2612640a58d87878627b2ff32e9b57bcb76dfabbe53739e745",
+        "parts": 1,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      },
+      "source-at-click.ldr": {
+        "sha256": "61ef25bad15fa9228862d4c1487511be177e574b0448d537c0d3fc73c0a670d0",
+        "parts": 1,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      }
+    }
+  },
+  "UAT-006": {
+    "run": "20261127T200338Z-77a2f820",
+    "attempt": "83e90f6bc42b43ebbf5418b7dd639bc7",
+    "candidate": "local-d2f44f28-c701afde8c5c",
+    "served_asset_sha256": "6018fd1e7b3717a0521f467f12dbf5e99bf0f38c09d360f399658c661eeb1cea",
+    "cell": "candidate/editor-empty-immediate/viewer/chromium-1440x900/pointer-keyboard/1",
+    "browser_version": "159.0.8154.6",
+    "status": "FAIL",
+    "reason": "Ordered file difference: {'matches': False, 'line': 1, 'step': 1, 'expected': None, 'actual': '0 Name: uat-a193ddea0a1a.ldr'}",
+    "picker.json": {
+      "name": "uat-a193ddea0a1a.ldr",
+      "options": [
+        "Select a scene...",
+        "CAR.ldr",
+        "default.ldr",
+        "direct.ldr",
+        "empty.ldr",
+        "equal-a.ldr",
+        "equal-b.ldr",
+        "large.ldr",
+        "malformed.ldr",
+        "missing.ldr",
+        "mixed.ldr",
+        "triad.ldr",
+        "uat-a193ddea0a1a.ldr"
+      ],
+      "listed": true
+    },
+    "comparison.json": {
+      "matches": false,
+      "line": 1,
+      "step": 1,
+      "expected": null,
+      "actual": "0 Name: uat-a193ddea0a1a.ldr"
+    },
+    "write.json": {
+      "status": 200,
+      "name": "uat-a193ddea0a1a.ldr",
+      "posted_to": "scenes/uat-a193ddea0a1a.ldr",
+      "source": "default.ldr",
+      "original_sha256": "61ef25bad15fa9228862d4c1487511be177e574b0448d537c0d3fc73c0a670d0"
+    },
+    "documents": {
+      "source.ldr": {
+        "sha256": "61ef25bad15fa9228862d4c1487511be177e574b0448d537c0d3fc73c0a670d0",
+        "parts": 1,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      },
+      "expected.ldr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "parts": 0,
+        "steps": 0,
+        "first_part": null
+      },
+      "posted.ldr": {
+        "sha256": "3e295742d6a29151684e64641e42a2d015733aa3d2cd362b58adb14e284b23cd",
+        "parts": 1,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      },
+      "served.ldr": {
+        "sha256": "3e295742d6a29151684e64641e42a2d015733aa3d2cd362b58adb14e284b23cd",
+        "parts": 1,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      },
+      "reopened-source.ldr": {
+        "sha256": "3e295742d6a29151684e64641e42a2d015733aa3d2cd362b58adb14e284b23cd",
+        "parts": 1,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      }
+    }
+  },
+  "UAT-007": {
+    "run": "20261127T200338Z-77a2f820",
+    "attempt": "cea5e33f52ce41f193ff8846ec10e0ac",
+    "candidate": "local-d2f44f28-c701afde8c5c",
+    "served_asset_sha256": "6018fd1e7b3717a0521f467f12dbf5e99bf0f38c09d360f399658c661eeb1cea",
+    "cell": "candidate/reverse-load/viewer/chromium-1440x900/pointer-keyboard/1",
+    "browser_version": "159.0.8154.6",
+    "status": "FAIL",
+    "reason": "Unexpected contents after interleaved operations",
+    "timeline.json": [
+      {
+        "event": "A held",
+        "seconds": 0.046041958034038544
+      },
+      {
+        "event": "B visible",
+        "seconds": 0.1938173333182931
+      },
+      {
+        "event": "A released last",
+        "seconds": 0.6990340002812445
+      },
+      {
+        "event": "read persisted bytes",
+        "seconds": 0.9642453752458096
+      }
+    ],
+    "documents": {
+      "before.ldr": {
+        "sha256": "61ef25bad15fa9228862d4c1487511be177e574b0448d537c0d3fc73c0a670d0",
+        "parts": 1,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      },
+      "after.ldr": {
+        "sha256": "2892d8ff8689b98bbc4e9895f2d6594c1105a3b49e62df84ffb0c6edfbd15679",
+        "parts": 1,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      }
+    }
+  },
+  "UAT-008": {
+    "run": "20261127T200338Z-77a2f820",
+    "attempt": "b6cb47764cb64bdd92e9c3fc740fb808",
+    "candidate": "local-d2f44f28-c701afde8c5c",
+    "served_asset_sha256": "6018fd1e7b3717a0521f467f12dbf5e99bf0f38c09d360f399658c661eeb1cea",
+    "cell": "candidate/pending-save-edit/viewer/chromium-1440x900/pointer-keyboard/1",
+    "browser_version": "159.0.8154.6",
+    "status": "FAIL",
+    "reason": "Locator expected to be visible",
+    "timeline.json": [
+      {
+        "event": "first save held",
+        "seconds": 2.882941833231598
+      },
+      {
+        "event": "second edit",
+        "seconds": 3.6693062921985984
+      },
+      {
+        "event": "first save returned",
+        "seconds": 3.6952729169279337
+      }
+    ],
+    "documents": {
+      "before.ldr": {
+        "sha256": "61ef25bad15fa9228862d4c1487511be177e574b0448d537c0d3fc73c0a670d0",
+        "parts": 1,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      },
+      "first-write.ldr": {
+        "sha256": "9bbc01d88dab854c19a71411de259383f1bfbdeb182e4dbc2578fb7b48d75c07",
+        "parts": 2,
+        "steps": 0,
+        "first_part": "1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      }
+    },
+    "assertion": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" get_by_text(\"Current file: uat-b88d880cde19.ldr *\", exact=True) with timeout 6000ms\n  - waiting for get_by_text(\"Current file: uat-b88d880cde19.ldr *\", exact=True)\n\n"
+  },
+  "UAT-009": {
+    "run": "20261127T200705Z-50612d5c",
+    "attempt": "35c7e634ffa54c199bb49d9be775728c",
+    "candidate": "local-d2f44f28-c701afde8c5c",
+    "served_asset_sha256": "6018fd1e7b3717a0521f467f12dbf5e99bf0f38c09d360f399658c661eeb1cea",
+    "cell": "installed/package-errors/installed/chromium-1440x900/pointer-keyboard/1",
+    "browser_version": "159.0.8154.6",
+    "status": "FAIL",
+    "reason": "Occupied port produced no actionable diagnostic",
+    "documents": {},
+    "cli_observations": [
+      "Exit 0",
+      "Exit 0",
+      "Exit 0",
+      "Exit 0",
+      "Exit 1",
+      "║  Server running at: http://localhost:65511                   ║",
+      "Exit 0",
+      "║  Server running at: http://localhost:65511                   ║"
+    ]
+  },
+  "UAT-010": {
+    "run": "20261127T200338Z-77a2f820",
+    "attempt": "72b926035ba9403ca7da305445967e37",
+    "candidate": "local-d2f44f28-c701afde8c5c",
+    "served_asset_sha256": "6018fd1e7b3717a0521f467f12dbf5e99bf0f38c09d360f399658c661eeb1cea",
+    "cell": "candidate/dirty-switch/viewer/chromium-1440x900/pointer-keyboard/1",
+    "browser_version": "159.0.8154.6",
+    "status": "FAIL",
+    "reason": "Uncaught browser error: r is not a function",
+    "documents": {},
+    "source_mapped_location": "src/three/reconcileScene.ts:156, resolvePromise"
+  },
+  "UAT-011": {
+    "candidate": "local-d2f44f28-c701afde8c5c",
+    "run": "20261127T202808Z-e1e9b7cd",
+    "served_asset_sha256": "6018fd1e7b3717a0521f467f12dbf5e99bf0f38c09d360f399658c661eeb1cea",
+    "examples": [
+      {
+        "cell": "candidate/selection-toggle/viewer/chromium-1440x900/pointer-keyboard/1",
+        "attempt": "7098bddf60fd412bbe5815b1aa5f39fd",
+        "browser_version": "159.0.8154.6",
+        "gestures": [
+          {
+            "colour": "red",
+            "point": [
+              410,
+              378
+            ],
+            "modifiers": [],
+            "status": "Pieces: 3\nSelected: 1\nM_POS: X:-70.27 Y:-1.69 Z:20.00\nTransform:\nX: -90.00 Y: 0.00 Z: 0.00\nRX: 0.0° RY: 0.0° RZ: 0.0°\nPart: 3001.dat"
+          },
+          {
+            "colour": "blue",
+            "point": [
+              558,
+              444
+            ],
+            "modifiers": [
+              "Shift"
+            ],
+            "status": "Pieces: 3\nSelected: 2\nM_POS: X:75.96 Y:2.26 Z:10.18\nGroup (2 pieces):\nX: -90.00 Y: 10.00 Z: 0.00\nRX: 0.0° RY: 0.0° RZ: 0.0°\nParts: 3001.dat"
+          },
+          {
+            "colour": "blue",
+            "point": [
+              558,
+              444
+            ],
+            "modifiers": [
+              "Shift"
+            ],
+            "status": "Pieces: 3\nSelected: 2\nM_POS: X:75.96 Y:2.26 Z:10.18\nGroup (2 pieces):\nX: -15.00 Y: 10.00 Z: 0.00\nRX: 0.0° RY: 0.0° RZ: 0.0°\nParts: 3001.dat"
+          }
+        ],
+        "status": "FAIL"
+      },
+      {
+        "cell": "candidate/selection-toggle/viewer/chromium-768x900/pointer-keyboard/1",
+        "attempt": "e1de3d7fe329466b8687eef88b48c3e0",
+        "browser_version": "159.0.8154.6",
+        "gestures": [
+          {
+            "colour": "red",
+            "point": [
+              362,
+              184
+            ],
+            "modifiers": [],
+            "status": "Pieces: 3\nSelected: 1\nM_POS: X:-96.50 Y:-3.30 Z:20.00\nTransform:\nX: -90.00 Y: 0.00 Z: 0.00\nRX: 0.0° RY: 0.0° RZ: 0.0°\nPart: 3001.dat"
+          },
+          {
+            "colour": "blue",
+            "point": [
+              454,
+              226
+            ],
+            "modifiers": [
+              "Shift"
+            ],
+            "status": "Pieces: 3\nSelected: 2\nM_POS: X:90.53 Y:4.00 Z:12.24\nGroup (2 pieces):\nX: -90.00 Y: 10.00 Z: 0.00\nRX: 0.0° RY: 0.0° RZ: 0.0°\nParts: 3001.dat"
+          },
+          {
+            "colour": "blue",
+            "point": [
+              454,
+              226
+            ],
+            "modifiers": [
+              "Shift"
+            ],
+            "status": "Pieces: 3\nSelected: 2\nM_POS: X:90.53 Y:4.00 Z:12.24\nGroup (2 pieces):\nX: -15.00 Y: 10.00 Z: 0.00\nRX: 0.0° RY: 0.0° RZ: 0.0°\nParts: 3001.dat"
+          }
+        ],
+        "status": "FAIL"
+      },
+      {
+        "cell": "candidate/selection-toggle/viewer/firefox-1440x900/pointer-keyboard/1",
+        "attempt": "e2dddb3353534e408fc97065fac19f20",
+        "browser_version": "159.0",
+        "gestures": [
+          {
+            "colour": "red",
+            "point": [
+              410,
+              378
+            ],
+            "modifiers": [],
+            "status": "Pieces: 3\nSelected: 1\nM_POS: X:-70.27 Y:-1.68 Z:20.00\nTransform:\nX: -90.00 Y: 0.00 Z: 0.00\nRX: 0.0° RY: 0.0° RZ: 0.0°\nPart: 3001.dat"
+          },
+          {
+            "colour": "blue",
+            "point": [
+              558,
+              444
+            ],
+            "modifiers": [
+              "Shift"
+            ],
+            "status": "Pieces: 3\nSelected: 2\nM_POS: X:75.96 Y:2.26 Z:10.18\nGroup (2 pieces):\nX: -90.00 Y: 10.00 Z: 0.00\nRX: 0.0° RY: 0.0° RZ: 0.0°\nParts: 3001.dat"
+          },
+          {
+            "colour": "blue",
+            "point": [
+              558,
+              444
+            ],
+            "modifiers": [
+              "Shift"
+            ],
+            "status": "Pieces: 3\nSelected: 2\nM_POS: X:75.96 Y:2.26 Z:10.18\nGroup (2 pieces):\nX: -15.00 Y: 10.00 Z: 0.00\nRX: 0.0° RY: 0.0° RZ: 0.0°\nParts: 3001.dat"
+          }
+        ],
+        "status": "FAIL"
+      },
+      {
+        "cell": "candidate/selection-toggle/viewer/firefox-768x900/pointer-keyboard/1",
+        "attempt": "e12e84db281341f5abf8d64f1a832286",
+        "browser_version": "159.0",
+        "gestures": [
+          {
+            "colour": "red",
+            "point": [
+              354,
+              178
+            ],
+            "modifiers": [],
+            "status": "Pieces: 3\nSelected: 1\nM_POS: X:-115.98 Y:0.00 Z:20.00\nTransform:\nX: -90.00 Y: 0.00 Z: 0.00\nRX: 0.0° RY: 0.0° RZ: 0.0°\nPart: 3001.dat"
+          },
+          {
+            "colour": "blue",
+            "point": [
+              454,
+              224
+            ],
+            "modifiers": [
+              "Shift"
+            ],
+            "status": "Pieces: 3\nSelected: 2\nM_POS: X:87.43 Y:4.00 Z:8.38\nGroup (2 pieces):\nX: -90.00 Y: 10.00 Z: 0.00\nRX: 0.0° RY: 0.0° RZ: 0.0°\nParts: 3001.dat"
+          },
+          {
+            "colour": "blue",
+            "point": [
+              454,
+              224
+            ],
+            "modifiers": [
+              "Shift"
+            ],
+            "status": "Pieces: 3\nSelected: 2\nM_POS: X:87.43 Y:4.00 Z:8.38\nGroup (2 pieces):\nX: -15.00 Y: 10.00 Z: 0.00\nRX: 0.0° RY: 0.0° RZ: 0.0°\nParts: 3001.dat"
+          }
+        ],
+        "status": "FAIL"
+      }
+    ]
+  }
+}

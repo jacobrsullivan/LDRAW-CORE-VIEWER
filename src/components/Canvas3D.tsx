@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 import { SceneManager, SceneEvents } from '../three/SceneManager';
 import { SelectionManager } from '../three/SelectionManager';
-import { useModel, useSelection, useMousePosition, useActions, TransformUpdate } from '../state/useModelStore';
+import { useModel, useModelStore, useSceneLoading, useSelection, useMousePosition, useActions, TransformUpdate } from '../state/useModelStore';
 import { LDrawModel } from '../ldraw/LDrawDataModels';
 
 import { createDebouncedReconciler, ReconciliationStats } from '../three/reconcileScene';
@@ -15,7 +15,6 @@ import { InputEventHandler } from '../three/InputEventHandler';
 import { SelectionGroupManager } from '../three/SelectionGroupManager';
 import * as THREE from 'three';
 import { transformMatrixToEuler, threeToLDrawPosition } from '../three/LDrawTransforms';
-import { centerCameraOnGroup } from '../three/utils';
 
 /**
  * The main 3D canvas component
@@ -30,8 +29,9 @@ export const Canvas3D: React.FC = () => {
   // State
   const [transformMode, setTransformMode] = useState<TransformMode>('translate');
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [renderedModel, setRenderedModel] = useState<LDrawModel | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [lastModelSignature, setLastModelSignature] = useState<string>('');
+  const lastFramedSignature = useRef<string>();
 
   // Managers
   const sceneManagerRef = useRef<SceneManager | null>(null);
@@ -40,6 +40,7 @@ export const Canvas3D: React.FC = () => {
 
   // Zustand store hooks for model, selection, and actions
   const model = useModel();
+  const sceneLoading = useSceneLoading();
   const selection = useSelection();
   const mousePosition = useMousePosition();
   const actions = useActions();
@@ -57,125 +58,10 @@ export const Canvas3D: React.FC = () => {
 
   // Helper function to reset camera after reconciliation
   const resetCameraToModel = useCallback(() => {
-    const sceneManager = sceneManagerRef.current;
-    if (!sceneManager) return;
-
-    const modelGroup = sceneManager.getModelGroup();
-    if (modelGroup && modelGroup.children.length > 0) {
-      console.log('Auto-centering camera after reconciliation complete');
-
-      centerCameraOnGroup(
-        modelGroup,
-        sceneManager.camera,
-        sceneManager.getOrbitControls()
-      );
-    } else {
-      // Fallback to default position if no model rendered
-      console.log('Resetting camera to default (no rendered model)');
-      const camera = sceneManager.camera;
-      const controls = sceneManager.getOrbitControls();
-      camera.position.set(100, 100, 100);
-      camera.lookAt(0, 0, 0);
-      controls.target.set(0, 0, 0);
-      controls.update();
-    }
+    sceneManagerRef.current?.resetCameraToModel();
   }, []);
-
-  // Smart scene reconciliation on model changes
-  useEffect(() => {
-    if (!sceneManagerRef.current) return;
-
-    // Handle empty models - clear the scene
-    if (model.pieces.length === 0) {
-      console.log('Clearing scene for empty model');
-      // Clear the scene but don't return - let camera reset logic run
-      if (sceneManagerRef.current.scene) {
-        // Remove all existing pieces from scene
-        const objectsToRemove: THREE.Object3D[] = [];
-        sceneManagerRef.current.scene.traverse((child) => {
-          if (child.userData.isLDrawPiece) {
-            objectsToRemove.push(child);
-          }
-        });
-        objectsToRemove.forEach(obj => sceneManagerRef.current!.scene.remove(obj));
-      }
-      return;
-    }
-
-    // Use debounced reconciler to efficiently update the scene for non-empty models
-    if (debouncedReconcilerRef.current) {
-      console.log('Model changed, triggering scene reconciliation');
-      debouncedReconcilerRef.current(model)
-        .then((stats) => {
-          console.log('Scene reconciliation complete:', stats);
-        })
-        .catch((error) => {
-          console.error('Scene reconciliation failed:', error);
-        });
-    }
-  }, [model]);
-
-  // Camera reset on new model load (not on selection/transform changes)
-  useEffect(() => {
-    if (!sceneManagerRef.current) return;
-
-    // Create signature based on piece count and model name to detect actual model changes
-    const currentSignature = `${model.pieces.length}-${model.name || 'unnamed'}`;
-
-    if (currentSignature !== lastModelSignature) {
-      console.log('Model signature changed:', {
-        from: lastModelSignature,
-        to: currentSignature,
-        pieceCount: model.pieces.length
-      });
-
-      // This is a new/different model - handle appropriately
-      if (model.pieces.length === 0) {
-        // Empty model - reset camera to default position
-        console.log('Resetting camera to default for empty model');
-        const camera = sceneManagerRef.current.camera;
-        const controls = sceneManagerRef.current.getOrbitControls();
-        camera.position.set(100, 100, 100);
-        camera.lookAt(0, 0, 0);
-        controls.target.set(0, 0, 0);
-        controls.update();
-      } else {
-        // Non-empty model - trigger reconciliation and camera reset
-        if (debouncedReconcilerRef.current) {
-          debouncedReconcilerRef.current(model)
-            .then((stats) => {
-              console.log('New model reconciliation complete:', stats);
-
-              // Reset camera now that all pieces are actually loaded and positioned
-              if (stats.totalPieces > 0) {
-                resetCameraToModel();
-              }
-            })
-            .catch((error) => {
-              console.error('New model reconciliation failed:', error);
-            });
-        }
-      }
-
-      setLastModelSignature(currentSignature);
-    }
-  }, [model, lastModelSignature, resetCameraToModel]);
 
   // Camera control functions
-  const resetCamera = useCallback(() => {
-    const sceneManager = sceneManagerRef.current;
-    if (!sceneManager) return;
-
-    const camera = sceneManager.camera;
-    const controls = sceneManager.getOrbitControls();
-
-    // Reset to default position and target
-    camera.position.set(100, 100, 100);
-    camera.lookAt(0, 0, 0);
-    controls.target.set(0, 0, 0);
-    controls.update();
-  }, []);
-
   const topViewCamera = useCallback(() => {
     const sceneManager = sceneManagerRef.current;
     if (!sceneManager) return;
@@ -212,13 +98,20 @@ export const Canvas3D: React.FC = () => {
     controls.update();
   }, []);
 
-  // Update visual selection and transform controls when store selection changes
-  useEffect(() => {
-    if (inputHandlerRef.current) {
-      inputHandlerRef.current.updateSelectionFromStore();
+  const viewportBusy = sceneLoading || model !== renderedModel;
+  const needsParse = useModelStore(state => state.needsParse);
+  const [selectionAttached, setSelectionAttached] = useState(false);
+  useLayoutEffect(() => {
+    const input = inputHandlerRef.current;
+    if (viewportBusy || needsParse) {
+      input?.releaseSelectionGroup();
+      setSelectionAttached(false);
+    } else {
+      setSelectionAttached(input?.updateSelectionFromStore() ?? false);
     }
-  }, [selection]);
+  }, [viewportBusy, needsParse, selection, renderedModel]);
 
+  const presetsDisabled = viewportBusy || needsParse || !selectionAttached;
   // State to force UI updates during transforms
   const [, setTransformUpdateCounter] = useState(0);
 
@@ -477,15 +370,6 @@ export const Canvas3D: React.FC = () => {
       transformControlsManagerRef.current.addEventListener(TransformControlsEvents.TRANSFORM_CHANGED, handleTransformChange);
       transformControlsManagerRef.current.addEventListener(TransformControlsEvents.TRANSFORM_ENDED, handleTransformEnd);
 
-      // Load initial model if present
-      if (model.pieces.length > 0) {
-        console.log('Loading initial model into scene');
-        debouncedReconcilerRef.current(model)
-          .then((stats) => {
-            console.log('Initial model loaded:', stats);
-          });
-      }
-
       setIsLoading(false);
     } catch (err) {
       console.error('Failed to initialize 3D scene:', err);
@@ -519,6 +403,31 @@ export const Canvas3D: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // Initialize once - handlers use refs internally so no dependency issues
 
+  // Reconcile every model, including an empty edit. An older completion must
+  // never reframe the camera after a different document has been selected.
+  useEffect(() => {
+    const scene = sceneManagerRef.current;
+    const reconcile = debouncedReconcilerRef.current;
+    if (!scene || !reconcile) return;
+    let current = true;
+    void reconcile(model).then(() => {
+      if (!current) return;
+      const signature = `${model.pieces.length}-${model.name || 'unnamed'}`;
+      if (signature !== lastFramedSignature.current) {
+        lastFramedSignature.current = signature;
+        if (model.pieces.length) {
+          scene.resetCameraToModel();
+        } else {
+          scene.camera.position.set(100, 100, 100);
+          scene.getOrbitControls().target.set(0, 0, 0);
+          scene.getOrbitControls().update();
+        }
+      }
+      setRenderedModel(model);
+    }).catch(error => console.error('Scene reconciliation failed:', error));
+    return () => { current = false; };
+  }, [model]);
+
   if (isLoading) {
     return (
       <div className="canvas3d-loading" style={{
@@ -549,9 +458,9 @@ export const Canvas3D: React.FC = () => {
   }
 
   return (
-    <div className="canvas3d-container" style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <div className="canvas3d-container" role="region" aria-label="3D viewport" aria-busy={viewportBusy} style={{ position: 'relative', width: '100%', height: '100%' }}>
       {/* 3D Canvas */}
-      <div ref={canvasRef} style={{ width: '100%', height: '100%' }} />
+      <div ref={canvasRef} style={{ pointerEvents: viewportBusy || needsParse ? 'none' : 'auto', width: '100%', height: '100%' }} />
 
       {/* Transform Controls UI */}
       <div className="transform-controls" style={{
@@ -565,6 +474,7 @@ export const Canvas3D: React.FC = () => {
         gap: '4px'
       }}>
         <button
+          disabled={sceneLoading}
           onClick={() => changeTransformMode('translate')}
           style={{
             background: transformMode === 'translate' ? '#007bff' : '#f0f0f0',
@@ -578,6 +488,7 @@ export const Canvas3D: React.FC = () => {
           Move
         </button>
         <button
+          disabled={sceneLoading}
           onClick={() => changeTransformMode('rotate')}
           style={{
             background: transformMode === 'rotate' ? '#007bff' : '#f0f0f0',
@@ -591,6 +502,7 @@ export const Canvas3D: React.FC = () => {
           Rotate
         </button>
         <button
+          disabled={sceneLoading}
           onClick={() => changeTransformMode('scale')}
           style={{
             background: transformMode === 'scale' ? '#007bff' : '#f0f0f0',
@@ -617,7 +529,7 @@ export const Canvas3D: React.FC = () => {
         gap: '4px'
       }}>
         <button
-          onClick={resetCamera}
+          onClick={resetCameraToModel}
           style={{
             background: '#f0f0f0',
             color: 'black',
@@ -660,9 +572,9 @@ export const Canvas3D: React.FC = () => {
           gap: '4px'
         }}>
           <div style={{ fontWeight: 'bold', fontSize: '12px', marginBottom: '4px' }}>90° Rotations:</div>
-          <button onClick={() => handleRotate90('x')} style={{ padding: '2px 6px', fontSize: '12px' }}>X+90°</button>
-          <button onClick={() => handleRotate90('y')} style={{ padding: '2px 6px', fontSize: '12px' }}>Y+90°</button>
-          <button onClick={() => handleRotate90('z')} style={{ padding: '2px 6px', fontSize: '12px' }}>Z+90°</button>
+          <button disabled={presetsDisabled} onClick={() => handleRotate90('x')} style={{ padding: '2px 6px', fontSize: '12px' }}>X+90°</button>
+          <button disabled={presetsDisabled} onClick={() => handleRotate90('y')} style={{ padding: '2px 6px', fontSize: '12px' }}>Y+90°</button>
+          <button disabled={presetsDisabled} onClick={() => handleRotate90('z')} style={{ padding: '2px 6px', fontSize: '12px' }}>Z+90°</button>
         </div>
       )}
 
@@ -680,13 +592,14 @@ export const Canvas3D: React.FC = () => {
           gap: '4px'
         }}>
           <div style={{ fontWeight: 'bold', fontSize: '12px', marginBottom: '4px' }}>Preset Scales:</div>
-          <button onClick={() => handleScalePreset(2)} style={{ padding: '2px 6px', fontSize: '12px' }}>2x</button>
-          <button onClick={() => handleScalePreset(0.5)} style={{ padding: '2px 6px', fontSize: '12px' }}>0.5x</button>
+          <button disabled={presetsDisabled} onClick={() => handleScalePreset(2)} style={{ padding: '2px 6px', fontSize: '12px' }}>2x</button>
+          <button disabled={presetsDisabled} onClick={() => handleScalePreset(0.5)} style={{ padding: '2px 6px', fontSize: '12px' }}>0.5x</button>
         </div>
       )}
 
       {/* Status Display */}
       <div className="status-display" style={{
+        pointerEvents: 'none',
         position: 'absolute',
         bottom: '10px',
         left: '10px',
@@ -740,7 +653,7 @@ export const Canvas3D: React.FC = () => {
       }}>
         <button
           onClick={handleSelectAll}
-          disabled={model.pieces.length === 0}
+          disabled={sceneLoading || model.pieces.length === 0}
           style={{
             background: model.pieces.length === 0 ? '#6c757d' : '#007bff',
             color: 'white',

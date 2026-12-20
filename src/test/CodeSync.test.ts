@@ -1,11 +1,13 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, waitFor } from '@testing-library/react';
+import { render, waitFor, act, fireEvent } from '@testing-library/react';
 import React from 'react';
 import { LDrawEditor } from '../components/LDrawEditor';
 import { serializeModel } from '../ldraw/LDrawSerializer';
 import { parseLDraw } from '../ldraw/LDrawParser';
 import { LDrawModel } from '../ldraw/LDrawDataModels';
 import { Vector3 } from 'three';
+import { SceneFileManager } from '../utils/SceneFileManager';
+import { useModelStore } from '../state/useModelStore';
 
 // Mock the parser to control its behavior in tests
 vi.mock('../ldraw/LDrawParser', () => ({
@@ -27,12 +29,12 @@ vi.mock('@monaco-editor/react', () => ({
   }
 }));
 
-// Mock the store hooks
-const mockLoadModel = vi.fn();
+const initialState = useModelStore.getState();
 const mockModel: LDrawModel = {
   pieces: [
     {
       id: 'test-piece-1',
+      sourceLine: 1,
       partId: '3001.dat',
       position: new Vector3(0, 0, 0),
       rotationMatrix: [1, 0, 0, 0, 1, 0, 0, 0, 1],
@@ -41,46 +43,11 @@ const mockModel: LDrawModel = {
   ]
 };
 
-let currentModel = mockModel;
-
-vi.mock('../state/useModelStore', () => ({
-  useModel: () => currentModel,
-  useSelection: () => new Set(),
-  useHasUnsavedChanges: () => false,
-  useCurrentFileName: () => 'test.ldr',
-  useActions: () => ({
-    loadModel: mockLoadModel,
-    setSelection: vi.fn(),
-    toggleSelection: vi.fn(),
-    addToSelection: vi.fn(),
-    clearSelection: vi.fn(),
-    updatePieceTransforms: vi.fn(),
-    setHasUnsavedChanges: vi.fn(),
-    setCurrentFileName: vi.fn()
-  }),
-  useModelStore: {
-    getState: vi.fn(() => ({
-      model: currentModel,
-      selectedIds: new Set(),
-      hasUnsavedChanges: false,
-      currentFileName: 'test.ldr',
-      actions: {
-        loadModel: mockLoadModel,
-        setSelection: vi.fn(),
-        toggleSelection: vi.fn(),
-        addToSelection: vi.fn(),
-        clearSelection: vi.fn(),
-        updatePieceTransforms: vi.fn(),
-        setHasUnsavedChanges: vi.fn(),
-        setCurrentFileName: vi.fn()
-      }
-    }))
-  }
-}));
-
 describe('Phase 4 Code Synchronization', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    useModelStore.setState(initialState,true);
+    useModelStore.getState().actions.loadModel(serializeModel(mockModel), true, 'scenes/test.ldr', mockModel);
   });
 
   it('should update Monaco on 3D transform', async () => {
@@ -94,6 +61,131 @@ describe('Phase 4 Code Synchronization', () => {
     await waitFor(() => {
       expect(editor.value).toBe(expectedContent);
     });
+  });
+
+  it('blocks saves during reads and ignores an older response when scenes are switched twice', async () => {
+    const paths = ['scenes/test.ldr', 'scenes/a.ldr', 'scenes/b.ldr'];
+    const listing = vi.spyOn(SceneFileManager, 'getFolderStructure').mockResolvedValue({
+      type: 'folder', name: 'public', children: paths.map(path => ({ type: 'file', path, name: path.slice(7) })),
+    });
+    const opens = new Map<string, (source: string) => void>();
+    const load = vi.spyOn(SceneFileManager, 'loadScene').mockImplementation(path =>
+      new Promise(resolve => opens.set(path, source => resolve({ content: source, model: mockModel })))
+    );
+    try {
+      const ui = render(React.createElement(LDrawEditor));
+      await ui.findByRole('option', { name: 'a.ldr' });
+      const picker = ui.getByRole('combobox');
+      const save = ui.getByRole('button', { name: 'Save As' });
+      fireEvent.change(picker, { target: { value: paths[1] } });
+      expect(save).toBeDisabled();
+      fireEvent.change(picker, { target: { value: paths[2] } });
+      await act(async () => { opens.get(paths[2])!('0 Source B'); });
+      expect(save).toBeEnabled();
+      await act(async () => { opens.get(paths[1])!('0 Source A'); });
+      expect(picker).toHaveValue(paths[2]);
+      expect(ui.getByTestId('monaco-editor')).toHaveValue('0 Source B');
+      expect(useModelStore.getState().currentFileName).toBe('b.ldr');
+    } finally {
+      load.mockRestore();
+      listing.mockRestore();
+    }
+  });
+
+  it('keeps an unread starter unbound and blocks writes until a successful retry', async () => {
+    useModelStore.setState(initialState, true);
+    const path = 'scenes/default.ldr';
+    const listing = vi.spyOn(SceneFileManager, 'getFolderStructure').mockResolvedValue({
+      type: 'folder', name: 'public', children: [{ type: 'file', name: 'default.ldr', path }],
+    });
+    const original = serializeModel(mockModel);
+    const load = vi.spyOn(SceneFileManager, 'loadScene')
+      .mockRejectedValueOnce(new Error('Service Unavailable')).mockResolvedValue({ content: original, model: mockModel });
+    const save = vi.spyOn(SceneFileManager, 'saveScene').mockImplementation(async (_filename, content) => content);
+    try {
+      const ui = render(React.createElement(LDrawEditor));
+      expect(await ui.findByRole('alert')).toHaveTextContent('Failed to load scene: Service Unavailable');
+      expect(ui.queryByText(/Current file:/)).toBeNull();
+      expect(ui.getByRole('combobox')).toHaveValue('');
+      const editor = ui.getByTestId('monaco-editor');
+      const saveButton = ui.getByRole('button', { name: 'Save' });
+      expect(saveButton).toBeDisabled();
+      expect(ui.getByRole('button', { name: 'Save As' })).toBeDisabled();
+      expect(ui.getByRole('button', { name: 'Reload' })).toBeDisabled();
+      fireEvent.change(editor, { target: { value: '0 Unbound edit' } });
+      fireEvent.click(saveButton);
+      expect(useModelStore.getState()).toMatchObject({ currentFilePath: '', source: '', hasUnsavedChanges: false });
+      expect(save).not.toHaveBeenCalled();
+
+      fireEvent.click(ui.getByRole('button', { name: 'Retry' }));
+      await waitFor(() => expect(editor).toHaveValue(original));
+      expect(ui.queryByRole('alert')).toBeNull();
+      expect(ui.getByRole('combobox')).toHaveValue(path);
+      expect(saveButton).toBeEnabled();
+      fireEvent.change(editor, { target: { value: '0 Edited after successful read' } });
+      await act(async () => { fireEvent.click(saveButton); });
+      expect(save).toHaveBeenCalledExactlyOnceWith(path, '0 Edited after successful read');
+    } finally {
+      save.mockRestore();
+      load.mockRestore();
+      listing.mockRestore();
+    }
+  });
+
+  it('retains an edit already in progress when a pending scene read finishes', async () => {
+    const listing = vi.spyOn(SceneFileManager, 'getFolderStructure').mockResolvedValue({
+      type: 'folder', name: 'public', children: [
+        { type: 'file', path: 'scenes/test.ldr', name: 'test.ldr' },
+        { type: 'file', path: 'scenes/b.ldr', name: 'b.ldr' },
+      ],
+    });
+    let release!: () => void;
+    const load = vi.spyOn(SceneFileManager, 'loadScene').mockImplementation(() =>
+      new Promise(resolve => { release = () => resolve({ content: '0 B', model: mockModel }); })
+    );
+    try {
+      const ui = render(React.createElement(LDrawEditor));
+      await ui.findByRole('option', { name: 'b.ldr' });
+      fireEvent.change(ui.getByRole('combobox'), { target: { value: 'scenes/b.ldr' } });
+      act(() => useModelStore.getState().actions.updatePieceTransforms([{
+        id: 'test-piece-1', position: new Vector3(5, 0, 0), rotationMatrix: mockModel.pieces[0].rotationMatrix,
+      }]));
+      await act(async () => { release(); });
+      expect(ui.getByRole('combobox')).toHaveValue('scenes/test.ldr');
+      expect(useModelStore.getState()).toMatchObject({ hasUnsavedChanges: true, currentFileName: 'test.ldr' });
+      expect(ui.getByTestId('monaco-editor')).toHaveValue(serializeModel(useModelStore.getState().model));
+      expect(ui.getByRole('status')).toHaveTextContent('Kept newer edits');
+    } finally {
+      load.mockRestore();
+      listing.mockRestore();
+    }
+  });
+
+  it('ignores a pending save acknowledgement after another file has opened', async () => {
+    const listing = vi.spyOn(SceneFileManager, 'getFolderStructure').mockResolvedValue({
+      type: 'folder', name: 'public', children: [
+        { type: 'file', path: 'scenes/test.ldr', name: 'test.ldr' },
+        { type: 'file', path: 'scenes/b.ldr', name: 'b.ldr' },
+      ],
+    });
+    const load = vi.spyOn(SceneFileManager, 'loadScene').mockResolvedValue({ content: '0 B', model: mockModel });
+    let acknowledge!: (source: string) => void;
+    const save = vi.spyOn(SceneFileManager, 'saveScene').mockImplementation(() =>
+      new Promise(resolve => { acknowledge = resolve; })
+    );
+    try {
+      const ui = render(React.createElement(LDrawEditor));
+      await ui.findByRole('option', { name: 'b.ldr' });
+      fireEvent.click(ui.getByRole('button', { name: 'Save' }));
+      await act(async () => { fireEvent.change(ui.getByRole('combobox'), { target: { value: 'scenes/b.ldr' } }); });
+      expect(ui.getByTestId('monaco-editor')).toHaveValue('0 B');
+      await act(async () => { acknowledge('0 Old document'); });
+      expect(useModelStore.getState()).toMatchObject({ source: '0 B', currentFilePath: 'scenes/b.ldr' });
+    } finally {
+      save.mockRestore();
+      load.mockRestore();
+      listing.mockRestore();
+    }
   });
 
   it('should maintain precision in round-trip', () => {
@@ -160,7 +252,7 @@ describe('Phase 4 Code Synchronization', () => {
   });
 
   it('should handle model changes from 3D transforms', async () => {
-    const { getByTestId, rerender } = render(React.createElement(LDrawEditor));
+    const { getByTestId } = render(React.createElement(LDrawEditor));
     const editor = getByTestId('monaco-editor') as HTMLTextAreaElement;
 
     // Simulate a 3D transform by changing the model
@@ -176,14 +268,8 @@ describe('Phase 4 Code Synchronization', () => {
       ]
     };
 
-    // Mock the updated model and update the store
-    mockParseLDraw.mockReturnValue(updatedModel);
-    
-    // Update the current model used by the mock
-    currentModel = updatedModel;
-
-    // Force re-render
-    rerender(React.createElement(LDrawEditor));
+    const piece = updatedModel.pieces[0];
+    act(() => useModelStore.getState().actions.updatePieceTransforms([piece]));
 
     // Editor should update with new serialized content
     await waitFor(() => {
@@ -346,4 +432,4 @@ describe('Phase 4 Code Synchronization', () => {
     // Should complete rapid updates quickly (< 100ms total)
     expect(duration).toBeLessThan(100);
   });
-}); 
+});

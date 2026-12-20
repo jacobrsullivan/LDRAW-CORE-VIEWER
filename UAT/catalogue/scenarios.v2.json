@@ -1,0 +1,3394 @@
+{
+  "version": 2,
+  "profiles": [
+    "pr",
+    "candidate",
+    "commissioning",
+    "installed",
+    "deployed",
+    "guided",
+    "performance"
+  ],
+  "variants": [
+    {
+      "key": "startup",
+      "executor": "legacy",
+      "priority": "P0",
+      "profiles": [
+        "pr",
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Open starter and switch directly to car",
+      "outcome": "Clean starter, red brick, direct clean switch",
+      "assertions": [
+        "startup.outcome"
+      ],
+      "roles": [
+        "untouched-default.png",
+        "clean-scene-switch.png"
+      ],
+      "findings": [
+        "UAT-001"
+      ],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "scenes",
+      "executor": "legacy",
+      "priority": "P0",
+      "profiles": [
+        "pr",
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Switch to car and return",
+      "outcome": "Expected source and piece count on both scenes",
+      "assertions": [
+        "scenes.outcome"
+      ],
+      "roles": [
+        "car-first-view.png",
+        "returned-default.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "camera-reset",
+      "executor": "legacy",
+      "priority": "P0",
+      "profiles": [
+        "pr",
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Select brick, use Top then Reset",
+      "outcome": "Initial framing restored with selection retained",
+      "assertions": [
+        "camera-reset.outcome"
+      ],
+      "roles": [
+        "initial-car.png",
+        "top-car.png",
+        "reset-car.png"
+      ],
+      "findings": [
+        "UAT-002"
+      ],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "transform",
+      "executor": "legacy",
+      "priority": "P0",
+      "profiles": [
+        "pr",
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Rotate starter X+90",
+      "outcome": "Quarter-turn matrix, correct part and dirty document",
+      "assertions": [
+        "transform.outcome"
+      ],
+      "roles": [
+        "rotated-source-and-brick.png"
+      ],
+      "findings": [
+        "UAT-001"
+      ],
+      "review": false,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "dirty-switch",
+      "executor": "legacy",
+      "priority": "P0",
+      "profiles": [
+        "pr",
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Cancel then discard a source edit",
+      "outcome": "Cancel retains both pieces, discard restores starter",
+      "assertions": [
+        "dirty-switch.outcome"
+      ],
+      "roles": [
+        "dirty-switch.png",
+        "discarded-edit.png",
+        "switch-2/discarded-edit.png",
+        "switch-3/discarded-edit.png",
+        "last-document/reopened-copy.png"
+      ],
+      "findings": [
+        "UAT-001"
+      ],
+      "review": false,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "reload",
+      "executor": "legacy",
+      "priority": "P0",
+      "profiles": [
+        "pr",
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Select two pieces and reload edited starter",
+      "outcome": "One saved piece, clean selection",
+      "assertions": [
+        "reload.outcome"
+      ],
+      "roles": [
+        "selected-two-bricks.png",
+        "reloaded-starter.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "persistence",
+      "executor": "legacy",
+      "priority": "P0",
+      "profiles": [
+        "pr",
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Save As, edit, Save, reopen in a fresh context",
+      "outcome": "Original intact and two correct part records reopen",
+      "assertions": [
+        "persistence.outcome"
+      ],
+      "roles": [
+        "reopened-copy.png",
+        "*.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "recovery",
+      "executor": "legacy",
+      "priority": "P0",
+      "profiles": [
+        "pr",
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Return a single 503 for car then retry",
+      "outcome": "Error visible, starter preserved, car recovers",
+      "assertions": [
+        "recovery.outcome"
+      ],
+      "roles": [
+        "scene-read-error.png",
+        "recovered-car.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "fidelity-copy",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "pr",
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Save a car copy after copy",
+      "outcome": "Preserve ordered records, steps, source and fresh-picker reopen",
+      "assertions": [
+        "fidelity-copy.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-003"
+      ],
+      "review": false,
+      "params": {
+        "mode": "copy"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "fidelity-text",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Save a car copy after text",
+      "outcome": "Preserve ordered records, steps, source and fresh-picker reopen",
+      "assertions": [
+        "fidelity-text.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-003"
+      ],
+      "review": false,
+      "params": {
+        "mode": "text"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "fidelity-viewport",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Save a car copy after viewport",
+      "outcome": "Preserve ordered records, steps, source and fresh-picker reopen",
+      "assertions": [
+        "fidelity-viewport.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-003"
+      ],
+      "review": false,
+      "params": {
+        "mode": "viewport"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "name-basename",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Save As with basename spelling",
+      "outcome": "Preserve accepted name and model through fresh picker, original intact",
+      "assertions": [
+        "name-basename.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-004"
+      ],
+      "review": false,
+      "params": {
+        "mode": "name",
+        "ext": "",
+        "space": false
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "name-ldr",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Save As with ldr spelling",
+      "outcome": "Preserve accepted name and model through fresh picker, original intact",
+      "assertions": [
+        "name-ldr.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-004"
+      ],
+      "review": false,
+      "params": {
+        "mode": "name",
+        "ext": ".ldr",
+        "space": false
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "name-dat",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "pr",
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Save As with dat spelling",
+      "outcome": "Preserve accepted name and model through fresh picker, original intact",
+      "assertions": [
+        "name-dat.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-004"
+      ],
+      "review": false,
+      "params": {
+        "mode": "name",
+        "ext": ".dat",
+        "space": false
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "name-upper-ldr",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Save As with upper-ldr spelling",
+      "outcome": "Preserve accepted name and model through fresh picker, original intact",
+      "assertions": [
+        "name-upper-ldr.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-004"
+      ],
+      "review": false,
+      "params": {
+        "mode": "name",
+        "ext": ".LDR",
+        "space": false
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "name-upper-dat",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Save As with upper-dat spelling",
+      "outcome": "Preserve accepted name and model through fresh picker, original intact",
+      "assertions": [
+        "name-upper-dat.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-004"
+      ],
+      "review": false,
+      "params": {
+        "mode": "name",
+        "ext": ".DAT",
+        "space": false
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "name-space",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Save As with space spelling",
+      "outcome": "Preserve accepted name and model through fresh picker, original intact",
+      "assertions": [
+        "name-space.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-004"
+      ],
+      "review": false,
+      "params": {
+        "mode": "name",
+        "ext": ".ldr",
+        "space": true
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "transition-picker-ldr",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "candidate",
+        "commissioning"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Switch from starter to previously saved car, then Save As at picker",
+      "outcome": "Write car to the intended file, preserve source, reopen through picker",
+      "assertions": [
+        "transition-picker-ldr.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "timing.json",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-005"
+      ],
+      "review": false,
+      "params": {
+        "mode": "transition",
+        "ext": ".ldr",
+        "timing": "picker"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "transition-count-ldr",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "candidate",
+        "commissioning"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Switch from starter to previously saved car, then Save As at count",
+      "outcome": "Write car to the intended file, preserve source, reopen through picker",
+      "assertions": [
+        "transition-count-ldr.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "timing.json",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-005"
+      ],
+      "review": false,
+      "params": {
+        "mode": "transition",
+        "ext": ".ldr",
+        "timing": "count"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "transition-settled-ldr",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "candidate",
+        "commissioning"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Switch from starter to previously saved car, then Save As at settled",
+      "outcome": "Write car to the intended file, preserve source, reopen through picker",
+      "assertions": [
+        "transition-settled-ldr.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "timing.json",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-005"
+      ],
+      "review": false,
+      "params": {
+        "mode": "transition",
+        "ext": ".ldr",
+        "timing": "settled"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "transition-barrier-ldr",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "candidate",
+        "commissioning"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Switch from starter to previously saved car, then Save As at barrier",
+      "outcome": "Write car to the intended file, preserve source, reopen through picker",
+      "assertions": [
+        "transition-barrier-ldr.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "timing.json",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-005"
+      ],
+      "review": false,
+      "params": {
+        "mode": "transition",
+        "ext": ".ldr",
+        "timing": "barrier"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "transition-picker-dat",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "candidate",
+        "commissioning"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Switch from starter to previously saved car, then Save As at picker",
+      "outcome": "Write car to the intended file, preserve source, reopen through picker",
+      "assertions": [
+        "transition-picker-dat.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "timing.json",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-005"
+      ],
+      "review": false,
+      "params": {
+        "mode": "transition",
+        "ext": ".dat",
+        "timing": "picker"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "transition-count-dat",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "candidate",
+        "commissioning"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Switch from starter to previously saved car, then Save As at count",
+      "outcome": "Write car to the intended file, preserve source, reopen through picker",
+      "assertions": [
+        "transition-count-dat.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "timing.json",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-005"
+      ],
+      "review": false,
+      "params": {
+        "mode": "transition",
+        "ext": ".dat",
+        "timing": "count"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "transition-settled-dat",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "candidate",
+        "commissioning"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Switch from starter to previously saved car, then Save As at settled",
+      "outcome": "Write car to the intended file, preserve source, reopen through picker",
+      "assertions": [
+        "transition-settled-dat.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "timing.json",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-005"
+      ],
+      "review": false,
+      "params": {
+        "mode": "transition",
+        "ext": ".dat",
+        "timing": "settled"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "transition-barrier-dat",
+      "executor": "document",
+      "priority": "P0",
+      "profiles": [
+        "candidate",
+        "commissioning"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Switch from starter to previously saved car, then Save As at barrier",
+      "outcome": "Write car to the intended file, preserve source, reopen through picker",
+      "assertions": [
+        "transition-barrier-dat.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "timing.json",
+        "reopened-source.ldr"
+      ],
+      "findings": [
+        "UAT-005"
+      ],
+      "review": false,
+      "params": {
+        "mode": "transition",
+        "ext": ".dat",
+        "timing": "barrier"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "cancel",
+      "executor": "guards",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "cancel on a disposable edited document",
+      "outcome": "Preserve the appropriate disk and editor states and confirm retry destination",
+      "assertions": [
+        "cancel.outcome"
+      ],
+      "roles": [
+        "before.ldr",
+        "after.ldr",
+        "decision.json",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "cancel"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "blank",
+      "executor": "guards",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "blank on a disposable edited document",
+      "outcome": "Preserve the appropriate disk and editor states and confirm retry destination",
+      "assertions": [
+        "blank.outcome"
+      ],
+      "roles": [
+        "before.ldr",
+        "after.ldr",
+        "decision.json",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "blank"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "guard-cancel",
+      "executor": "guards",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "guard-cancel on a disposable edited document",
+      "outcome": "Preserve the appropriate disk and editor states and confirm retry destination",
+      "assertions": [
+        "guard-cancel.outcome"
+      ],
+      "roles": [
+        "before.ldr",
+        "after.ldr",
+        "decision.json",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "guard-cancel"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "guard-discard",
+      "executor": "guards",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "guard-discard on a disposable edited document",
+      "outcome": "Preserve the appropriate disk and editor states and confirm retry destination",
+      "assertions": [
+        "guard-discard.outcome"
+      ],
+      "roles": [
+        "before.ldr",
+        "after.ldr",
+        "decision.json",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "guard-discard"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "guard-save",
+      "executor": "guards",
+      "priority": "P0",
+      "profiles": [
+        "pr",
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "guard-save on a disposable edited document",
+      "outcome": "Preserve the appropriate disk and editor states and confirm retry destination",
+      "assertions": [
+        "guard-save.outcome"
+      ],
+      "roles": [
+        "before.ldr",
+        "after.ldr",
+        "decision.json",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "guard-save"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "guard-failed-save",
+      "executor": "guards",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "guard-failed-save on a disposable edited document",
+      "outcome": "Preserve the appropriate disk and editor states and confirm retry destination",
+      "assertions": [
+        "guard-failed-save.outcome"
+      ],
+      "roles": [
+        "before.ldr",
+        "after.ldr",
+        "decision.json",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "guard-failed-save"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "save-rejected",
+      "executor": "guards",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "save-rejected on a disposable edited document",
+      "outcome": "Preserve the appropriate disk and editor states and confirm retry destination",
+      "assertions": [
+        "save-rejected.outcome"
+      ],
+      "roles": [
+        "before.ldr",
+        "after.ldr",
+        "decision.json",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "save-rejected"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "saveas-rejected",
+      "executor": "guards",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "saveas-rejected on a disposable edited document",
+      "outcome": "Preserve the appropriate disk and editor states and confirm retry destination",
+      "assertions": [
+        "saveas-rejected.outcome"
+      ],
+      "roles": [
+        "before.ldr",
+        "after.ldr",
+        "decision.json",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "saveas-rejected"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "save-aborted",
+      "executor": "guards",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "save-aborted on a disposable edited document",
+      "outcome": "Preserve the appropriate disk and editor states and confirm retry destination",
+      "assertions": [
+        "save-aborted.outcome"
+      ],
+      "roles": [
+        "before.ldr",
+        "after.ldr",
+        "decision.json",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "save-aborted"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "saveas-aborted",
+      "executor": "guards",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "saveas-aborted on a disposable edited document",
+      "outcome": "Preserve the appropriate disk and editor states and confirm retry destination",
+      "assertions": [
+        "saveas-aborted.outcome"
+      ],
+      "roles": [
+        "before.ldr",
+        "after.ldr",
+        "decision.json",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "saveas-aborted"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "pending-save-edit",
+      "executor": "overlap",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/equal-a.ldr",
+        "UAT/fixtures/equal-b.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Start a delayed save of A, type a second edit, release the write, then save again.",
+      "outcome": "First bytes contain first edit, second remains dirty until saved and reopened.",
+      "assertions": [
+        "pending-save-edit.outcome"
+      ],
+      "roles": [
+        "timeline.json",
+        "before.ldr",
+        "after.ldr",
+        "final.png",
+        "first-write.ldr",
+        "first-reopen/reopened-source.ldr",
+        "second-reopen/reopened-source.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "pending-save-edit"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "reverse-load",
+      "executor": "overlap",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/equal-a.ldr",
+        "UAT/fixtures/equal-b.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Hold the scene A response, open B, release A last.",
+      "outcome": "Name, source, selection and next save belong to B.",
+      "assertions": [
+        "reverse-load.outcome"
+      ],
+      "roles": [
+        "timeline.json",
+        "before.ldr",
+        "after.ldr",
+        "final.png",
+        "source-after-release.ldr",
+        "pending-read-transform.json",
+        "undo-boundary.json"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "reverse-load"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "tabs-distinct",
+      "executor": "overlap",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/equal-a.ldr",
+        "UAT/fixtures/equal-b.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Open two independent contexts against one scene directory and edit distinct files.",
+      "outcome": "Each private destination reopens with its own coordinates and untouched neighbour.",
+      "assertions": [
+        "tabs-distinct.outcome"
+      ],
+      "roles": [
+        "timeline.json",
+        "before.ldr",
+        "after.ldr",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "tabs-distinct"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "tabs-collision",
+      "executor": "overlap",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/equal-a.ldr",
+        "UAT/fixtures/equal-b.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Open the same filename twice, edit both copies and save in known order.",
+      "outcome": "Record overwrite policy and independently read both post-write states. Require owner judgement on collision policy.",
+      "assertions": [
+        "tabs-collision.outcome"
+      ],
+      "roles": [
+        "timeline.json",
+        "before.ldr",
+        "after.ldr",
+        "final.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {
+        "mode": "tabs-collision"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "editor-paste-immediate",
+      "executor": "edit",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/malformed.ldr",
+        "UAT/fixtures/empty.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Use Monaco to paste then save immediate",
+      "outcome": "Verify served bytes against intended editor state and fresh-session result",
+      "assertions": [
+        "editor-paste-immediate.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "paste",
+        "timing": "immediate"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "editor-paste-settled",
+      "executor": "edit",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/malformed.ldr",
+        "UAT/fixtures/empty.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Use Monaco to paste then save settled",
+      "outcome": "Verify served bytes against intended editor state and fresh-session result",
+      "assertions": [
+        "editor-paste-settled.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "paste",
+        "timing": "settled"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "editor-delete-immediate",
+      "executor": "edit",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/malformed.ldr",
+        "UAT/fixtures/empty.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Use Monaco to delete then save immediate",
+      "outcome": "Verify served bytes against intended editor state and fresh-session result",
+      "assertions": [
+        "editor-delete-immediate.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "delete",
+        "timing": "immediate"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "editor-delete-settled",
+      "executor": "edit",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/malformed.ldr",
+        "UAT/fixtures/empty.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Use Monaco to delete then save settled",
+      "outcome": "Verify served bytes against intended editor state and fresh-session result",
+      "assertions": [
+        "editor-delete-settled.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "delete",
+        "timing": "settled"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "editor-empty-immediate",
+      "executor": "edit",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/malformed.ldr",
+        "UAT/fixtures/empty.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Use Monaco to empty then save immediate",
+      "outcome": "Verify served bytes against intended editor state and fresh-session result",
+      "assertions": [
+        "editor-empty-immediate.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "empty",
+        "timing": "immediate"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "editor-empty-settled",
+      "executor": "edit",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/malformed.ldr",
+        "UAT/fixtures/empty.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Use Monaco to empty then save settled",
+      "outcome": "Verify served bytes against intended editor state and fresh-session result",
+      "assertions": [
+        "editor-empty-settled.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "empty",
+        "timing": "settled"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "editor-correct-malformed-immediate",
+      "executor": "edit",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/malformed.ldr",
+        "UAT/fixtures/empty.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Use Monaco to correct-malformed then save immediate",
+      "outcome": "Verify served bytes against intended editor state and fresh-session result",
+      "assertions": [
+        "editor-correct-malformed-immediate.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "correct-malformed",
+        "timing": "immediate"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "editor-correct-malformed-settled",
+      "executor": "edit",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/malformed.ldr",
+        "UAT/fixtures/empty.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Use Monaco to correct-malformed then save settled",
+      "outcome": "Verify served bytes against intended editor state and fresh-session result",
+      "assertions": [
+        "editor-correct-malformed-settled.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "correct-malformed",
+        "timing": "settled"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "editor-undo-redo-immediate",
+      "executor": "edit",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/malformed.ldr",
+        "UAT/fixtures/empty.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Use Monaco to undo-redo then save immediate",
+      "outcome": "Verify served bytes against intended editor state and fresh-session result",
+      "assertions": [
+        "editor-undo-redo-immediate.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "undo-redo",
+        "timing": "immediate"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "editor-undo-redo-settled",
+      "executor": "edit",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/malformed.ldr",
+        "UAT/fixtures/empty.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Use Monaco to undo-redo then save settled",
+      "outcome": "Verify served bytes against intended editor state and fresh-session result",
+      "assertions": [
+        "editor-undo-redo-settled.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "undo-redo",
+        "timing": "settled"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "editor-rapid-immediate",
+      "executor": "edit",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/malformed.ldr",
+        "UAT/fixtures/empty.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Use Monaco to rapid then save immediate",
+      "outcome": "Verify served bytes against intended editor state and fresh-session result",
+      "assertions": [
+        "editor-rapid-immediate.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "rapid",
+        "timing": "immediate"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "editor-rapid-settled",
+      "executor": "edit",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/malformed.ldr",
+        "UAT/fixtures/empty.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Use Monaco to rapid then save settled",
+      "outcome": "Verify served bytes against intended editor state and fresh-session result",
+      "assertions": [
+        "editor-rapid-settled.outcome"
+      ],
+      "roles": [
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "comparison.json",
+        "picker.json",
+        "reopened.png",
+        "write.json",
+        "original-after.ldr",
+        "reopened-source.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "rapid",
+        "timing": "settled"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "editor-switch-immediate",
+      "executor": "guards",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Switch scene after typing, switch-immediate",
+      "outcome": "Cancel preserves the exact pending source and disk copy",
+      "assertions": [
+        "editor-switch-immediate.outcome"
+      ],
+      "roles": [
+        "before.ldr",
+        "after.ldr",
+        "decision.json",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "switch-immediate"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "editor-switch-settled",
+      "executor": "guards",
+      "priority": "P0",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Switch scene after typing, switch-settled",
+      "outcome": "Cancel preserves the exact pending source and disk copy",
+      "assertions": [
+        "editor-switch-settled.outcome"
+      ],
+      "roles": [
+        "before.ldr",
+        "after.ldr",
+        "decision.json",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "mode": "switch-settled"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "selection-toggle",
+      "executor": "interaction",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Click the red brick, modifier-click the blue, toggle the red off, select all, clear by background and Escape.",
+      "outcome": "Record selected IDs via part details and editor-line highlights at each step, counts 1/2/1/3/0, Top enabled only for a selection.",
+      "assertions": [
+        "selection-toggle.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "selection.json"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "keyboard-focus",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Type G/R, Ctrl/Cmd+A and Escape with editor, filename field and canvas focus in turn.",
+      "outcome": "Typing changes only the focused field. The canvas implements G/translate and R/rotate. Record mismatches with the published guide.",
+      "assertions": [
+        "keyboard-focus.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "navigation",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Orbit, right-drag to pan, wheel zoom, select two parts and choose Top, transform, Reset, then repeat Reset on an empty scene.",
+      "outcome": "Each gesture changes the intended view, Reset restores whole geometry and an empty scene remains usable.",
+      "assertions": [
+        "navigation.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "layout",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Move the divider both ways at 1440px and inspect stacked panes at 768px. Open, edit and save.",
+      "outcome": "Both panes redraw, controls remain reachable, document survives resizing.",
+      "assertions": [
+        "layout.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "guided-camera",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "guided"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "UAT/fixtures/triad.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Follow the existing camera and layout card through top, reset and resizing.",
+      "outcome": "Review all extremities, selection and interactions at the tested width.",
+      "assertions": [
+        "guided-camera.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "move-x-single",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red only in triad. Apply move-x, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "move-x-single.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "source.ldr",
+        "served.ldr",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "move-x-pair",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red and blue in triad. Apply move-x, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "move-x-pair.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "source.ldr",
+        "served.ldr",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "move-y-single",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red only in triad. Apply move-y, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "move-y-single.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "source.ldr",
+        "served.ldr",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "move-y-pair",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red and blue in triad. Apply move-y, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "move-y-pair.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "source.ldr",
+        "served.ldr",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "move-z-single",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red only in triad. Apply move-z, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "move-z-single.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "source.ldr",
+        "served.ldr",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "move-z-pair",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red and blue in triad. Apply move-z, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "move-z-pair.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "source.ldr",
+        "served.ldr",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "gizmo-rotate-single",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red only in triad. Apply gizmo-rotate, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "gizmo-rotate-single.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "source.ldr",
+        "served.ldr",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "gizmo-rotate-pair",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red and blue in triad. Apply gizmo-rotate, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "gizmo-rotate-pair.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "source.ldr",
+        "served.ldr",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "rotate-x-single",
+      "executor": "interaction",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red only in triad. Apply rotate-x, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "rotate-x-single.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "selection.json",
+        "transform.json",
+        "editor-after.ldr",
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "original-after.ldr",
+        "write.json",
+        "comparison.json",
+        "picker.json",
+        "reopened-source.ldr",
+        "reopened.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "rotate-x-pair",
+      "executor": "interaction",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red and blue in triad. Apply rotate-x, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "rotate-x-pair.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "selection.json",
+        "transform.json",
+        "editor-after.ldr",
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "original-after.ldr",
+        "write.json",
+        "comparison.json",
+        "picker.json",
+        "reopened-source.ldr",
+        "reopened.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "rotate-y-single",
+      "executor": "interaction",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red only in triad. Apply rotate-y, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "rotate-y-single.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "selection.json",
+        "transform.json",
+        "editor-after.ldr",
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "original-after.ldr",
+        "write.json",
+        "comparison.json",
+        "picker.json",
+        "reopened-source.ldr",
+        "reopened.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "rotate-y-pair",
+      "executor": "interaction",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red and blue in triad. Apply rotate-y, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "rotate-y-pair.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "selection.json",
+        "transform.json",
+        "editor-after.ldr",
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "original-after.ldr",
+        "write.json",
+        "comparison.json",
+        "picker.json",
+        "reopened-source.ldr",
+        "reopened.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "rotate-z-single",
+      "executor": "interaction",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red only in triad. Apply rotate-z, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "rotate-z-single.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "selection.json",
+        "transform.json",
+        "editor-after.ldr",
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "original-after.ldr",
+        "write.json",
+        "comparison.json",
+        "picker.json",
+        "reopened-source.ldr",
+        "reopened.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "rotate-z-pair",
+      "executor": "interaction",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red and blue in triad. Apply rotate-z, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "rotate-z-pair.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "selection.json",
+        "transform.json",
+        "editor-after.ldr",
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "original-after.ldr",
+        "write.json",
+        "comparison.json",
+        "picker.json",
+        "reopened-source.ldr",
+        "reopened.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "scale-double-single",
+      "executor": "interaction",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red only in triad. Apply scale-double, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "scale-double-single.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "selection.json",
+        "transform.json",
+        "editor-after.ldr",
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "original-after.ldr",
+        "write.json",
+        "comparison.json",
+        "picker.json",
+        "reopened-source.ldr",
+        "reopened.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "scale-double-pair",
+      "executor": "interaction",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red and blue in triad. Apply scale-double, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "scale-double-pair.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "selection.json",
+        "transform.json",
+        "editor-after.ldr",
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "original-after.ldr",
+        "write.json",
+        "comparison.json",
+        "picker.json",
+        "reopened-source.ldr",
+        "reopened.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "scale-half-single",
+      "executor": "interaction",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red only in triad. Apply scale-half, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "scale-half-single.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "selection.json",
+        "transform.json",
+        "editor-after.ldr",
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "original-after.ldr",
+        "write.json",
+        "comparison.json",
+        "picker.json",
+        "reopened-source.ldr",
+        "reopened.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "scale-half-pair",
+      "executor": "interaction",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red and blue in triad. Apply scale-half, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "scale-half-pair.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "selection.json",
+        "transform.json",
+        "editor-after.ldr",
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "original-after.ldr",
+        "write.json",
+        "comparison.json",
+        "picker.json",
+        "reopened-source.ldr",
+        "reopened.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "scale-inverse-single",
+      "executor": "interaction",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red only in triad. Apply scale-inverse, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "scale-inverse-single.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "selection.json",
+        "transform.json",
+        "editor-after.ldr",
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "original-after.ldr",
+        "write.json",
+        "comparison.json",
+        "picker.json",
+        "reopened-source.ldr",
+        "reopened.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "scale-inverse-pair",
+      "executor": "interaction",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/triad.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Select red and blue in triad. Apply scale-inverse, read source, save, reopen.",
+      "outcome": "Verify axis, direction, distance or factor at the selected pivot, relative spacing and invariant green control against the independent transform worksheet.",
+      "assertions": [
+        "scale-inverse-pair.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "selection.json",
+        "transform.json",
+        "editor-after.ldr",
+        "source.ldr",
+        "expected.ldr",
+        "posted.ldr",
+        "served.ldr",
+        "original-after.ldr",
+        "write.json",
+        "comparison.json",
+        "picker.json",
+        "reopened-source.ldr",
+        "reopened.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "geometry",
+      "executor": "interaction",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/mixed.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Open mixed-case official parts and orbit",
+      "outcome": "Both coloured bricks and studs visible from two angles.",
+      "assertions": [
+        "geometry.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "selection.json"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "missing-part",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/missing.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Open mixed valid and missing parts, save and restore the reference",
+      "outcome": "Record fallback and error, preserve valid red brick and both source records, recover after repair.",
+      "assertions": [
+        "missing-part.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "restart",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/equal-b.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Save a copy, restart the disposable server retaining scenes, reopen",
+      "outcome": "Saved copy and original survive server restart.",
+      "assertions": [
+        "restart.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "empty-reset",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "UAT/fixtures/empty.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Open an empty scene and use Reset",
+      "outcome": "Empty viewport stays usable and a subsequent valid open recovers.",
+      "assertions": [
+        "empty-reset.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "fault-listing",
+      "executor": "fault",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Cold tab with declared fault installed before navigation",
+      "action": "Open a cold tab with listing unavailable; restore and retry",
+      "outcome": "Observe fault and feedback, then recover the real starter, editor and rendered brick",
+      "assertions": [
+        "fault-listing.outcome"
+      ],
+      "roles": [
+        "fault.png",
+        "fault.json",
+        "restored.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {
+        "fault": "listing"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "fault-starter",
+      "executor": "fault",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Cold tab with declared fault installed before navigation",
+      "action": "Fail the startup read with HTTP 503, attempt ordinary Save, restore the read, select Retry and Save the recovered starter",
+      "outcome": "The unread starter remains intact, and a successful retry opens, renders and saves the original source",
+      "assertions": [
+        "fault-starter.outcome"
+      ],
+      "roles": [
+        "fault.png",
+        "fault.json",
+        "restored.png",
+        "starter-save.json"
+      ],
+      "findings": [
+        "UAT-012"
+      ],
+      "review": true,
+      "params": {
+        "fault": "starter"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "fault-ldconfig",
+      "executor": "fault",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Cold tab with declared fault installed before navigation",
+      "action": "Open a cold tab with ldconfig unavailable; restore and retry",
+      "outcome": "Observe fault and feedback, then recover the real starter, editor and rendered brick",
+      "assertions": [
+        "fault-ldconfig.outcome"
+      ],
+      "roles": [
+        "fault.png",
+        "fault.json",
+        "restored.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {
+        "fault": "ldconfig"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "fault-monaco",
+      "executor": "fault",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Cold tab with declared fault installed before navigation",
+      "action": "Open a cold tab with monaco unavailable; restore and retry",
+      "outcome": "Observe fault and feedback, then recover the real starter, editor and rendered brick",
+      "assertions": [
+        "fault-monaco.outcome"
+      ],
+      "roles": [
+        "fault.png",
+        "fault.json",
+        "restored.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {
+        "fault": "monaco"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "fault-webgl",
+      "executor": "fault",
+      "priority": "P1",
+      "profiles": [
+        "candidate"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Cold tab with declared fault installed before navigation",
+      "action": "Open a cold tab with webgl unavailable; restore and retry",
+      "outcome": "Observe fault and feedback, then recover the real starter, editor and rendered brick",
+      "assertions": [
+        "fault-webgl.outcome"
+      ],
+      "roles": [
+        "fault.png",
+        "fault.json",
+        "restored.png"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {
+        "fault": "webgl"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "access-keyboard",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "guided"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Navigate open, editor, Save As, cancel and reopen with keyboard only and increased zoom.",
+      "outcome": "Visible focus, operable controls, correct order, focus restored after Escape and successful Enter.",
+      "assertions": [
+        "access-keyboard.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "keyboard"
+    },
+    {
+      "key": "access-screenreader",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "guided"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Use an installed screen reader for labels, save dialog, errors and status after retry.",
+      "outcome": "Record product/version, spoken instructions and announcements, identities, focus recovery and task completion.",
+      "assertions": [
+        "access-screenreader.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "assistive"
+    },
+    {
+      "key": "touch-device",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "guided"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "On an actual touch device open the car, orbit/zoom, select and save.",
+      "outcome": "Record device, gestures, controls, reopened model and reachable layout.",
+      "assertions": [
+        "touch-device.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "touch"
+    },
+    {
+      "key": "format-characterization",
+      "executor": "guided",
+      "priority": "P2",
+      "profiles": [
+        "guided"
+      ],
+      "fixtures": [
+        "UAT/fixtures/direct.ldr",
+        "UAT/fixtures/multipart.mpd"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Open representative MPD and direct geometry fixtures, inspect and save a disposable copy.",
+      "outcome": "Document actual load/render/preservation and owner decision on format support.",
+      "assertions": [
+        "format-characterization.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "keyboard"
+    },
+    {
+      "key": "product-chrome",
+      "executor": "product",
+      "priority": "P1",
+      "profiles": [
+        "installed"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Use installed chrome to edit, choose modal branches, view the car and save/reopen a copy.",
+      "outcome": "Record actual product version, correct source, full model and fresh picker evidence.",
+      "assertions": [
+        "product-chrome.outcome"
+      ],
+      "roles": [
+        "dirty-switch.png",
+        "discarded-edit.png",
+        "reopened-copy.png",
+        "uat-*.ldr"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard",
+      "products": [
+        "chrome"
+      ]
+    },
+    {
+      "key": "product-msedge",
+      "executor": "product",
+      "priority": "P1",
+      "profiles": [
+        "installed"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Use installed msedge to edit, choose modal branches, view the car and save/reopen a copy.",
+      "outcome": "Record actual product version, correct source, full model and fresh picker evidence.",
+      "assertions": [
+        "product-msedge.outcome"
+      ],
+      "roles": [
+        "dirty-switch.png",
+        "discarded-edit.png",
+        "reopened-copy.png",
+        "uat-*.ldr"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard",
+      "products": [
+        "msedge"
+      ]
+    },
+    {
+      "key": "product-safari",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "installed"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Use installed safari to edit, choose modal branches, view the car and save/reopen a copy.",
+      "outcome": "Record actual product version, correct source, full model and fresh picker evidence.",
+      "assertions": [
+        "product-safari.outcome"
+      ],
+      "roles": [
+        "before.png",
+        "after.png",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard",
+      "products": [
+        "safari"
+      ]
+    },
+    {
+      "key": "package-existing",
+      "executor": "package",
+      "priority": "P1",
+      "profiles": [
+        "installed"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Install candidate tarball outside checkout and run CLI with existing library",
+      "outcome": "Version and help match package; open both scenes and save/reopen from installed server",
+      "assertions": [
+        "package-existing.outcome"
+      ],
+      "roles": [
+        "environment.json",
+        "commands.txt",
+        "server.log",
+        "reopened-copy.png",
+        "uat-*.ldr",
+        "*.tgz"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "package-provision",
+      "executor": "guided",
+      "priority": "P1",
+      "profiles": [
+        "installed"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Install same tarball with clean npm cache, run postinstall and default CLI",
+      "outcome": "Official library provisions and both shipped models render from installed assets.",
+      "assertions": [
+        "package-provision.outcome"
+      ],
+      "roles": [
+        "environment.json",
+        "commands.txt",
+        "after.png",
+        "worksheet.md"
+      ],
+      "findings": [],
+      "review": true,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "package-errors",
+      "executor": "package",
+      "priority": "P1",
+      "profiles": [
+        "installed"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Launch with missing library and occupied port, then retry on valid port",
+      "outcome": "Record exit codes, diagnostic and recovered server.",
+      "assertions": [
+        "package-errors.outcome"
+      ],
+      "roles": [
+        "environment.json",
+        "commands.txt",
+        "server.log",
+        "reopened-copy.png",
+        "uat-*.ldr",
+        "*.tgz"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "dev-parity",
+      "executor": "package",
+      "priority": "P1",
+      "profiles": [
+        "installed"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Use an isolated writable viewer and a disposable scene copy.",
+      "action": "Launch documented npm development command and production build against disposable scenes",
+      "outcome": "List, save and reopen same filename/content on both routes.",
+      "assertions": [
+        "dev-parity.outcome"
+      ],
+      "roles": [
+        "environment.json",
+        "commands.txt",
+        "server.log",
+        "reopened-copy.png",
+        "uat-*.ldr",
+        "production/reopened-copy.png",
+        "production/uat-*.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "deployed-save",
+      "executor": "deployed",
+      "priority": "P1",
+      "profiles": [
+        "deployed"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Use the designated writable deployment to open, edit, save and reopen",
+      "outcome": "Served assets identified, parts and Monaco load, copy reopens and original bytes persist",
+      "assertions": [
+        "deployed-save.outcome"
+      ],
+      "roles": [
+        "reopened-copy.png",
+        "*.ldr"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {},
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "performance-small",
+      "executor": "performance",
+      "priority": "P2",
+      "profiles": [
+        "performance"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr",
+        "UAT/fixtures/large.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Measure cold startup, open, edit, save/reopen and repeated scene switching",
+      "outcome": "Record observed durations, interactivity and data integrity on pinned hardware",
+      "assertions": [
+        "performance-small.outcome"
+      ],
+      "roles": [
+        "metrics.json",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "size": "small"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "performance-car",
+      "executor": "performance",
+      "priority": "P2",
+      "profiles": [
+        "performance"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr",
+        "UAT/fixtures/large.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Measure cold startup, open, edit, save/reopen and repeated scene switching",
+      "outcome": "Record observed durations, interactivity and data integrity on pinned hardware",
+      "assertions": [
+        "performance-car.outcome"
+      ],
+      "roles": [
+        "metrics.json",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "size": "car"
+      },
+      "input": "pointer-keyboard"
+    },
+    {
+      "key": "performance-large",
+      "executor": "performance",
+      "priority": "P2",
+      "profiles": [
+        "performance"
+      ],
+      "fixtures": [
+        "public/scenes/default.ldr",
+        "public/scenes/CAR.ldr",
+        "UAT/fixtures/large.ldr"
+      ],
+      "setup": "Fresh disposable viewer with the starter open",
+      "action": "Measure cold startup, open, edit, save/reopen and repeated scene switching",
+      "outcome": "Record observed durations, interactivity and data integrity on pinned hardware",
+      "assertions": [
+        "performance-large.outcome"
+      ],
+      "roles": [
+        "metrics.json",
+        "final.png"
+      ],
+      "findings": [],
+      "review": false,
+      "params": {
+        "size": "large"
+      },
+      "input": "pointer-keyboard"
+    }
+  ],
+  "fixture_sha256": {
+    "UAT/fixtures/direct.ldr": "0c033bab1279fe6231ada13d06f2b0a05a7e6c0b3c681565c6f3ee59b18dbb8a",
+    "UAT/fixtures/empty.ldr": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "UAT/fixtures/equal-a.ldr": "bffb3cc2cefa124492606632942ff2863fcf52e67410341686cd192ed7b62c67",
+    "UAT/fixtures/equal-b.ldr": "e9abfd5e6c47862565cd7811f4b3a34542011ae46699f7bfc42529a3e5bce389",
+    "UAT/fixtures/large.ldr": "4364a12e3b38649b07c1a51c1f1a014119d9f53e76e1a8250f0af5aef3ff53fd",
+    "UAT/fixtures/malformed.ldr": "0d3dad2516276d8bd7c8facf5dda3f45b66a912f4938c732b57cbb6f4fbce622",
+    "UAT/fixtures/missing.ldr": "fe4801acb3e59584534d851c1325bacdc3c90bdb391c49fdf1536ccbf8046cda",
+    "UAT/fixtures/mixed.ldr": "a8bd0d574e6ce5358d96fdeab6366839d1ec7d902c373e0121c8963a120b9e83",
+    "UAT/fixtures/multipart.mpd": "6f9c392cefa15133289af14c1ce881013e247d63b4eb1590f56910b97d540872",
+    "UAT/fixtures/triad.ldr": "d04911bcd3bf7527d1c94ad2d8a07b7f0d3861bc8802f8215376d29aed991025",
+    "public/scenes/CAR.ldr": "90000fb0fc0d889a509c6eb20e8deb8d279adbd1078e9aff194ddb0fb1e1860d",
+    "public/scenes/default.ldr": "61ef25bad15fa9228862d4c1487511be177e574b0448d537c0d3fc73c0a670d0"
+  }
+}

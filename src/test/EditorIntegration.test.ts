@@ -14,16 +14,12 @@ const mockParseLDraw = parseLDraw as any;
 // Helper to access actions for testing (same pattern as useModelStore.test.ts)
 const getActions = () => useModelStore.getState().actions;
 
+const initialState = useModelStore.getState();
+
 describe('Editor Integration', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    // Reset store state with actions
-    const initialState = useModelStore.getState();
-    useModelStore.setState({ 
-      model: { pieces: [] }, 
-      selectedIds: new Set(),
-      actions: initialState.actions // Preserve actions
-    }, true);
+    useModelStore.setState(initialState, true);
   });
 
   describe('Parser Integration', () => {

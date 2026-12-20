@@ -1,9 +1,7 @@
-import React, { useCallback, useEffect, useState, useRef } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useState, useRef } from 'react';
 import MonacoEditor from '@monaco-editor/react';
 import type * as Monaco from 'monaco-editor';
-import { useModel, useActions, useSelection, useHasUnsavedChanges, useCurrentFileName } from '../state/useModelStore';
-import { serializeModel, PieceLineMapping } from '../ldraw/LDrawSerializer';
-import { parseLDraw } from '../ldraw/LDrawParser';
+import { useModelStore, useModel, useActions, useSelection, useHasUnsavedChanges, useCurrentFileName } from '../state/useModelStore';
 import { SceneFileManager, FolderStructure } from '../utils/SceneFileManager';
 import { ConfirmationModal } from './modals/ConfirmationModal';
 import { FileNameModal } from './modals/FileNameModal';
@@ -17,19 +15,22 @@ export const LDrawEditor: React.FC = () => {
   const hasUnsavedChanges = useHasUnsavedChanges();
   const currentFileName = useCurrentFileName();
 
-  // Enhanced state for regenerative serialization
-  const [immediateContent, setImmediateContent] = useState('');
-  const [debouncedContent, setDebouncedContent] = useState('');
-  const [isExternalUpdate, setIsExternalUpdate] = useState(false);
-
-  // Monaco editor reference and selection highlighting
-  const editorRef = useRef<import('monaco-editor').editor.IStandaloneCodeEditor | null>(null);
-  const [pieceLineMapping, setPieceLineMapping] = useState<PieceLineMapping[]>([]);
+  const source = useModelStore(state => state.source);
+  const currentPath = useModelStore(state => state.currentFilePath);
+  const needsParse = useModelStore(state => state.needsParse);
+  const editorRef = useRef<Monaco.editor.IStandaloneCodeEditor | null>(null);
   const decorationsRef = useRef<string[]>([]);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   // Scene file management state
   const [folderStructure, setFolderStructure] = useState<FolderStructure>({ type: 'folder', name: 'public', children: [] });
-  const [selectedScene, setSelectedScene] = useState<string>('');
+  const requestedScene = useModelStore(state => state.pendingScenePath);
+  const [loadNotice, setLoadNotice] = useState('');
+  const [failedInitialPath, setFailedInitialPath] = useState<string | null>(null);
+  const readSequence = useRef(0);
+  const readRevision = useRef(0);
+  const writing = useRef(false);
+  const listSequence = useRef(0);
   const [parseError, setParseError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -131,33 +132,6 @@ export const LDrawEditor: React.FC = () => {
     onConfirm: () => {}
   });
 
-  // Regenerative serialization on external model changes (from 3D view)
-  useEffect(() => {
-    const serializationResult = serializeModel(model, true);
-    const serialized = serializationResult.content;
-
-    // Only update if content actually changed AND it's different from what's currently debounced
-    if (serialized !== debouncedContent && !isExternalUpdate) {
-      setIsExternalUpdate(true);
-      // Update both immediate and debounced content to stay in sync
-      setImmediateContent(serialized);
-      setDebouncedContent(serialized);
-      // Update piece line mapping
-      setPieceLineMapping(serializationResult.pieceLineMapping);
-
-      // If there's a filename, mark as unsaved since model changed
-      if (currentFileName) {
-        actions.setHasUnsavedChanges(true);
-        console.log('Model changed via 3D viewer, marking as unsaved');
-      }
-
-      // Reset flag after update to allow user input again
-      setTimeout(() => {
-        setIsExternalUpdate(false);
-      }, 100);
-    }
-  }, [model, debouncedContent, currentFileName, isExternalUpdate, actions]);
-
   // Selection highlighting effect
   useEffect(() => {
     if (!editorRef.current) return;
@@ -168,13 +142,9 @@ export const LDrawEditor: React.FC = () => {
     if (!monaco) return;
 
     // Calculate which lines to highlight based on selection
-    const linesToHighlight: number[] = [];
-    for (const selectedId of selection) {
-      const mapping = pieceLineMapping.find(m => m.pieceId === selectedId);
-      if (mapping) {
-        linesToHighlight.push(mapping.lineNumber);
-      }
-    }
+    const linesToHighlight = model.pieces.flatMap(piece =>
+      selection.has(piece.id) && piece.sourceLine !== undefined ? [piece.sourceLine] : []
+    );
 
     // Create decorations for highlighted lines
     const newDecorations = linesToHighlight.map(lineNumber => ({
@@ -190,326 +160,183 @@ export const LDrawEditor: React.FC = () => {
     decorationsRef.current = editor.deltaDecorations(decorationsRef.current, newDecorations);
 
     console.log(`Updated editor highlighting for ${linesToHighlight.length} selected pieces`);
-  }, [selection, pieceLineMapping]);
+  }, [selection, model]);
 
-  // Auto-load default scene when component mounts and no model exists
-  useEffect(() => {
-    if (!model || model.pieces.length === 0) {
-      console.log('Loading default.ldr from scenes folder');
-
-      SceneFileManager.loadDefaultScene()
-        .then(({ content, model: loadedModel }) => {
-          setImmediateContent(content);
-          setDebouncedContent(content);
-          actions.setCurrentFileName('default.ldr');
-          setSelectedScene('scenes/default.ldr');
-          setParseError(null);
-          actions.setHasUnsavedChanges(false);
-
-          // Load the model into the store
-          actions.loadModel(content, true);
-
-          console.log('Default scene loaded', {
-            pieceCount: loadedModel.pieces.length,
-            hasName: !!loadedModel.name
-          });
-        })
-        .catch(error => {
-          console.error('Error loading default scene:', error);
-          setParseError(`Failed to load default scene: ${error.message}`);
-        });
+  const loadScene = useCallback(async (path: string, starter = false) => {
+    const request = ++readSequence.current;
+    readRevision.current = useModelStore.getState().sourceRevision;
+    actions.setPendingScene(path);
+    setLoadNotice('');
+    try {
+      const file = await (starter ? SceneFileManager.loadDefaultScene() : SceneFileManager.loadScene(path));
+      if (request !== readSequence.current) return;
+      // An edit that finishes after a read begins still belongs to the open file.
+      const current = useModelStore.getState();
+      if (current.sourceRevision !== readRevision.current) {
+        setLoadNotice(`Kept newer edits in ${current.currentFileName}. Select the other scene again to switch.`);
+        return;
+      }
+      // A full buffer reset clears Undo and decorations even for identical text.
+      // Keeping the model attached also lets pending Monaco highlights finish.
+      editorRef.current?.getModel()?.setValue(file.content);
+      decorationsRef.current = [];
+      // Publish filename, original source, model and clean state in one store update.
+      actions.loadModel(file.content, true, path, file.model);
+      setFailedInitialPath(null);
+      setParseError(null);
+    } catch (error) {
+      if (request === readSequence.current) {
+        if (!useModelStore.getState().currentFilePath) setFailedInitialPath(path);
+        const reason = error instanceof Error ? error.message : String(error);
+        setParseError(reason.startsWith('Failed to load scene:') ? reason : `Failed to load scene: ${reason}`);
+      }
+    } finally {
+      if (request === readSequence.current) {
+        actions.setPendingScene(null);
+      }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []); // Only run once on mount
+  }, [actions]);
 
-  // Fetch folder structure
-  const refreshScenesList = useCallback(() => {
-    console.log('Fetching folder structure');
-
-    SceneFileManager.getFolderStructure()
-      .then(structure => {
-        setFolderStructure(structure);
-        console.log('Folder structure loaded', {
-          hasStructure: !!structure.children
-        });
-      })
-      .catch(error => {
-        console.error('Error fetching folder structure:', error);
-      });
+  const refreshScenesList = useCallback(async () => {
+    const request = ++listSequence.current;
+    const structure = await SceneFileManager.getFolderStructure();
+    if (request === listSequence.current) setFolderStructure(structure);
   }, []);
 
-  // Fetch available scenes on component mount
   useEffect(() => {
-    refreshScenesList();
-  }, [refreshScenesList]);
+    const state = useModelStore.getState();
+    if (!state.currentFilePath && !state.source && !state.model.pieces.length) {
+      void loadScene('scenes/default.ldr', true);
+    }
+    void refreshScenesList();
+    return () => {
+      readSequence.current++;
+      listSequence.current++;
+      actions.setPendingScene(null);
+    };
+  }, [actions, loadScene, refreshScenesList]);
 
-  // Model-aware dropdown sync
   useEffect(() => {
-    // Only run if we have a model but selectedScene is empty
-    if (model && model.pieces.length > 0 && !selectedScene) {
-      console.log('Syncing dropdown with existing model');
-
-      // Try to determine the current scene from currentFileName
-      if (currentFileName) {
-        if (currentFileName === 'default.ldr') {
-          setSelectedScene('scenes/default.ldr');
-          console.log('Synced dropdown to default.ldr');
-        } else {
-          // Look for the file in the folder structure
-          const findScenePath = (structure: FolderStructure): string | null => {
-            if (structure.type === 'file' && structure.name === currentFileName) {
-              return structure.path || '';
-            }
-            if (structure.children) {
-              for (const child of structure.children) {
-                const found = findScenePath(child);
-                if (found) return found;
-              }
-            }
-            return null;
-          };
-
-          const scenePath = findScenePath(folderStructure);
-          if (scenePath) {
-            setSelectedScene(scenePath);
-            console.log('Synced dropdown to:', scenePath);
-          }
-        }
-      }
-    }
-  }, [model, selectedScene, currentFileName, folderStructure]);
-
-  // Debounced model updates
-  useEffect(() => {
-    // Skip if this is an external update to prevent loops
-    if (isExternalUpdate) {
-      return;
-    }
-
-    // Skip if immediate content is empty or same as debounced content
-    if (!immediateContent || immediateContent === debouncedContent) {
-      return;
-    }
-
-    const handler = setTimeout(() => {
+    if (!needsParse) return;
+    const timer = window.setTimeout(() => {
       try {
-        console.log('Parsing debounced editor content for model update');
-        const parsedModel = parseLDraw(immediateContent);
-
-        // Update debounced content to match what we're processing
-        setDebouncedContent(immediateContent);
-
-        // Clear any previous parse errors
+        actions.parseEditedSource();
         setParseError(null);
-
-        // Load the new model into the store
-        actions.loadModel(immediateContent);
-
-        console.log('Model updated from debounced editor content', {
-          pieceCount: parsedModel.pieces.length,
-          hasName: !!parsedModel.name
-        });
       } catch (error) {
-        console.warn('Editor parse error:', error);
         setParseError(error instanceof Error ? error.message : String(error));
       }
-    }, 2000); // 2-second delay for model updates
+    }, 2000);
+    return () => window.clearTimeout(timer);
+  }, [source, needsParse, actions]);
 
-    return () => {
-      clearTimeout(handler);
-    };
-  }, [immediateContent, debouncedContent, actions, isExternalUpdate]);
-
-  // Helper to show unsaved changes confirmation
-  const showUnsavedChangesModal = useCallback((title: string, message: string, onSave: () => void, onDontSave: () => void, onCancel?: () => void) => {
-    setConfirmationModal({
-      isOpen: true,
-      title,
-      message,
-      onSave: async () => {
-        setConfirmationModal(prev => ({ ...prev, isOpen: false }));
-        // Only save if we have content and filename
-        if (immediateContent && currentFileName) {
-          try {
-            await SceneFileManager.saveScene(currentFileName, immediateContent);
-            const normalizedPath = currentFileName.includes('/') ? currentFileName : `scenes/${currentFileName}`;
-            actions.setHasUnsavedChanges(false);
-            refreshScenesList();
-            setSelectedScene(normalizedPath);
-            console.log('File saved before action:', currentFileName);
-          } catch (error) {
-            console.error('Save error:', error);
-            alert(`Error saving file: ${error instanceof Error ? error.message : String(error)}`);
-            return;
-          }
-        }
-        onSave();
-      },
-      onDontSave: () => {
-        setConfirmationModal(prev => ({ ...prev, isOpen: false }));
-        onDontSave();
-      },
-      onCancel: () => {
-        setConfirmationModal(prev => ({ ...prev, isOpen: false }));
-        onCancel?.();
-      }
-    });
-  }, [immediateContent, currentFileName, refreshScenesList, actions]);
-
-  // Enhanced scene selection handler with modal
-  const handleSceneSelect = useCallback((sceneFileName: string) => {
-    if (!sceneFileName) return;
-
-    const loadScene = () => {
-      console.log(`Loading scene: ${sceneFileName}`);
-      setSelectedScene(sceneFileName);
-
-      SceneFileManager.loadScene(sceneFileName)
-        .then(({ content, model: loadedModel }) => {
-          setImmediateContent(content);
-          setDebouncedContent(content);
-          actions.setCurrentFileName(sceneFileName.split('/').pop() || sceneFileName);
-          setParseError(null);
-          actions.setHasUnsavedChanges(false);
-
-          // Load the model into the store
-          actions.loadModel(content, true);
-
-          console.log('Scene loaded', {
-            filename: sceneFileName,
-            pieceCount: loadedModel.pieces.length
-          });
-        })
-        .catch(error => {
-          console.error(`Error loading scene ${sceneFileName}:`, error);
-          setParseError(`Failed to load scene: ${error.message}`);
-        });
-    };
-
-    if (hasUnsavedChanges) {
-      showUnsavedChangesModal(
-        'Unsaved Changes',
-        'You have unsaved changes. Would you like to save before loading a different file?',
-        loadScene,
-        loadScene
-      );
-    } else {
-      loadScene();
-    }
-  }, [actions, hasUnsavedChanges, showUnsavedChangesModal]);
-
-  // Simplified editor change handler
-  const handleEditorChange = useCallback((value: string | undefined) => {
-    if (!value || isExternalUpdate) {
-      return;
-    }
-
-    // Update immediate content state for instant visual feedback
-    setImmediateContent(value);
-    actions.setHasUnsavedChanges(true);
-  }, [isExternalUpdate, actions]);
-
-  // Save As functionality
-  const handleSaveAs = useCallback(() => {
-    if (!immediateContent) return;
-
-    setFileNameModal({
-      isOpen: true,
-      title: 'Save As',
-      defaultValue: currentFileName || 'new_model.ldr',
-      onConfirm: async (fileName: string) => {
-        setFileNameModal(prev => ({ ...prev, isOpen: false }));
-
-        // Add .ldr extension if not provided
-        const finalFileName = (!fileName.toLowerCase().endsWith('.ldr') &&
-                             !fileName.toLowerCase().endsWith('.dat'))
-          ? `${fileName}.ldr`
-          : fileName;
-
-        setIsSaving(true);
-
-        try {
-          await SceneFileManager.saveScene(finalFileName, immediateContent);
-
-          const normalizedPath = finalFileName.includes('/') ? finalFileName : `scenes/${finalFileName}`;
-
-          actions.setCurrentFileName(finalFileName);
-          actions.setHasUnsavedChanges(false);
-          refreshScenesList();
-          setSelectedScene(normalizedPath);
-          console.log('File saved as:', finalFileName);
-        } catch (error) {
-          console.error('Save As error:', error);
-          alert(`Error saving file: ${error instanceof Error ? error.message : String(error)}`);
-        } finally {
-          setIsSaving(false);
-        }
-      }
-    });
-  }, [immediateContent, currentFileName, refreshScenesList, actions]);
-
-  // Save functionality
-  const handleSave = useCallback(async () => {
-    if (!immediateContent) return;
-
-    const saveFileName = currentFileName;
-
-    // If we don't have a filename, use Save As flow instead
-    if (!saveFileName) {
-      handleSaveAs();
-      return;
-    }
-
+  const saveDocument = async (filename: string): Promise<boolean> => {
+    if (failedInitialPath || useModelStore.getState().pendingScenePath !== null || writing.current) return false;
+    const { source: content, sourceRevision } = useModelStore.getState();
+    const request = readSequence.current;
+    writing.current = true;
     setIsSaving(true);
-
     try {
-      await SceneFileManager.saveScene(saveFileName, immediateContent);
-
-      actions.setCurrentFileName(saveFileName);
-      actions.setHasUnsavedChanges(false);
-      refreshScenesList();
-
-      const dropdownPath = saveFileName.includes('/') ? saveFileName : `scenes/${saveFileName}`;
-      setSelectedScene(dropdownPath);
-
-      console.log('File saved successfully:', saveFileName);
+      const savedContent = await SceneFileManager.saveScene(filename, content);
+      if (readSequence.current !== request) return false;
+      const path = filename.includes('/') ? filename : `scenes/${filename}`;
+      setLoadNotice('');
+      const unchanged = actions.finishSave(path, sourceRevision, savedContent);
+      void refreshScenesList();
+      return unchanged;
     } catch (error) {
-      console.error('Save error:', error);
-      alert(`Error saving file: ${error instanceof Error ? error.message : String(error)}`);
+      if (request === readSequence.current) {
+        alert(`Error saving file: ${error instanceof Error ? error.message : String(error)}`);
+      }
+      return false;
     } finally {
+      writing.current = false;
       setIsSaving(false);
     }
-  }, [immediateContent, currentFileName, refreshScenesList, handleSaveAs, actions]);
+  };
 
-  // Reload current file functionality
-  const handleReloadCurrentFile = useCallback(() => {
-    if (!currentFileName || !selectedScene) {
-      console.log('No current file to reload');
+  const closeConfirmation = () => setConfirmationModal(prev => ({ ...prev, isOpen: false }));
+  const handleSceneSelect = (path: string) => {
+    if (!path) return;
+    const state = useModelStore.getState();
+    if (!state.hasUnsavedChanges || (state.pendingScenePath !== null && state.sourceRevision === readRevision.current)) {
+      void loadScene(path);
       return;
     }
+    setConfirmationModal({
+      isOpen: true,
+      title: 'Unsaved Changes',
+      message: 'You have unsaved changes. Would you like to save before loading a different file?',
+      onSave: async () => {
+        closeConfirmation();
+        if (await saveDocument(state.currentFilePath || state.currentFileName)) await loadScene(path);
+      },
+      onDontSave: () => { closeConfirmation(); void loadScene(path); },
+      onCancel: closeConfirmation,
+    });
+  };
 
-    console.log(`Reloading current file: ${currentFileName}`);
+  const handleEditorChange = (value: string | undefined, event?: Monaco.editor.IModelContentChangedEvent) => {
+    if (value !== undefined && !event?.isFlush && !failedInitialPath && useModelStore.getState().pendingScenePath === null) {
+      actions.editSource(value);
+    }
+  };
 
-    SceneFileManager.loadScene(selectedScene)
-      .then(({ content, model: loadedModel }) => {
-        setImmediateContent(content);
-        setDebouncedContent(content);
-        setParseError(null);
-        actions.setHasUnsavedChanges(false);
+  const filenameInvoker = useRef<HTMLButtonElement | null>(null);
+  const cannotSave = isSaving || requestedScene !== null || failedInitialPath !== null;
+  useLayoutEffect(() => {
+    if (!fileNameModal.isOpen && !cannotSave && filenameInvoker.current) {
+      if (document.activeElement === document.body) filenameInvoker.current.focus();
+      filenameInvoker.current = null;
+    }
+  }, [fileNameModal.isOpen, cannotSave]);
 
-        // Load the model into the store
-        actions.loadModel(content, true);
+  const handleSaveAs = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (failedInitialPath || useModelStore.getState().pendingScenePath !== null || writing.current) return;
+    filenameInvoker.current = event.currentTarget;
+    setFileNameModal({
+      isOpen: true, title: 'Save As', defaultValue: currentFileName || 'new_model.ldr',
+      onConfirm: async filename => {
+        setFileNameModal(prev => ({ ...prev, isOpen: false }));
+        await saveDocument(/\.(ldr|dat)$/i.test(filename) ? filename : `${filename}.ldr`);
+      },
+    });
+  };
 
-        console.log('File reloaded', {
-          filename: currentFileName,
-          pieceCount: loadedModel.pieces.length
-        });
-      })
-      .catch(error => {
-        console.error(`Error reloading file ${currentFileName}:`, error);
-        setParseError(`Failed to reload file: ${error.message}`);
-      });
-  }, [currentFileName, selectedScene, actions]);
+  const handleSave = (event: React.MouseEvent<HTMLButtonElement>) => currentPath || currentFileName
+    ? void saveDocument(currentPath || currentFileName)
+    : handleSaveAs(event);
+  const handleReloadCurrentFile = () => { if (currentPath) void loadScene(currentPath); };
+  const handleImportClick = () => {
+    if (cannotSave) return;
+    fileInputRef.current?.click();
+  };
+  const handleImportFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const content = await file.text();
+      const registered = SceneFileManager.registerImportedBrowserScene(file.name, content);
+      await refreshScenesList();
+      handleSceneSelect(registered.path);
+    } catch (error) {
+      setParseError(`Failed to import file: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  };
+  const handleDownloadCurrentFile = () => {
+    if (cannotSave || !source) return;
+    const downloadName = currentFileName || 'model.ldr';
+    const blob = new Blob([source], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = downloadName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+  const selectedScene = requestedScene ?? currentPath;
 
   return (
     <div className="editor-container" style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'auto' }}>
@@ -532,10 +359,10 @@ export const LDrawEditor: React.FC = () => {
 
         <button
           onClick={handleSave}
-          disabled={isSaving || !immediateContent}
+          disabled={cannotSave}
           style={{
-            opacity: (isSaving || !immediateContent) ? 0.6 : 1,
-            cursor: (isSaving || !immediateContent) ? 'not-allowed' : 'pointer'
+            opacity: cannotSave ? 0.6 : 1,
+            cursor: cannotSave ? 'not-allowed' : 'pointer'
           }}
         >
           {isSaving ? 'Saving...' : 'Save'}
@@ -543,10 +370,10 @@ export const LDrawEditor: React.FC = () => {
 
         <button
           onClick={handleSaveAs}
-          disabled={isSaving || !immediateContent}
+          disabled={cannotSave}
           style={{
-            opacity: (isSaving || !immediateContent) ? 0.6 : 1,
-            cursor: (isSaving || !immediateContent) ? 'not-allowed' : 'pointer'
+            opacity: cannotSave ? 0.6 : 1,
+            cursor: cannotSave ? 'not-allowed' : 'pointer'
           }}
         >
           Save As
@@ -554,7 +381,7 @@ export const LDrawEditor: React.FC = () => {
 
         <button
           onClick={handleReloadCurrentFile}
-          disabled={!currentFileName || !selectedScene}
+          disabled={cannotSave || !currentPath}
           style={{
             opacity: (!currentFileName || !selectedScene) ? 0.6 : 1,
             cursor: (!currentFileName || !selectedScene) ? 'not-allowed' : 'pointer'
@@ -562,6 +389,38 @@ export const LDrawEditor: React.FC = () => {
         >
           Reload
         </button>
+
+        <button
+          onClick={handleImportClick}
+          disabled={cannotSave}
+          title="Import local .ldr or .dat file"
+          style={{
+            opacity: cannotSave ? 0.6 : 1,
+            cursor: cannotSave ? 'not-allowed' : 'pointer'
+          }}
+        >
+          Import
+        </button>
+
+        <button
+          onClick={handleDownloadCurrentFile}
+          disabled={cannotSave || !source}
+          title="Download current LDraw file"
+          style={{
+            opacity: (cannotSave || !source) ? 0.6 : 1,
+            cursor: (cannotSave || !source) ? 'not-allowed' : 'pointer'
+          }}
+        >
+          Download
+        </button>
+
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept=".ldr,.dat,.txt"
+          onChange={(e) => void handleImportFileChange(e)}
+          style={{ display: 'none' }}
+        />
       </div>
 
       {/* Current file name display */}
@@ -576,15 +435,22 @@ export const LDrawEditor: React.FC = () => {
         </div>
       )}
 
+      {loadNotice && <div role="status">{loadNotice}</div>}
+
       {/* Parse error display */}
       {parseError && (
-        <div style={{
+        <div role="alert" style={{
           padding: '8px',
           backgroundColor: '#ffeeee',
           color: '#cc0000',
           borderBottom: '1px solid #ffcccc'
         }}>
-          Parse error: {parseError}
+          {failedInitialPath ? `${parseError} (${failedInitialPath}) ` : `Parse error: ${parseError}`}
+          {failedInitialPath && (
+            <button onClick={() => void loadScene(failedInitialPath)} disabled={requestedScene !== null}>
+              Retry
+            </button>
+          )}
         </div>
       )}
 
@@ -593,7 +459,7 @@ export const LDrawEditor: React.FC = () => {
         <MonacoEditor
           height="100%"
           defaultLanguage="ldraw"
-          value={immediateContent}
+          value={source}
           onChange={handleEditorChange}
           onMount={(editor) => {
             editorRef.current = editor;
@@ -612,7 +478,7 @@ export const LDrawEditor: React.FC = () => {
             wordWrap: 'off',
             wordWrapColumn: 1000,
             stopRenderingLineAfter: -1,
-            readOnly: false,
+            readOnly: requestedScene !== null || failedInitialPath !== null,
           }}
           beforeMount={(monaco) => {
             // Register LDraw language for syntax highlighting

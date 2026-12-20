@@ -209,7 +209,11 @@ describe('SelectionGroupManager', () => {
         setMousePosition: vi.fn(),
         clearNewFileFlag: vi.fn(),
         setHasUnsavedChanges: vi.fn(),
-        setCurrentFileName: vi.fn()
+        setCurrentFileName: vi.fn(),
+        setPendingScene: vi.fn(),
+        editSource: vi.fn(),
+        parseEditedSource: vi.fn(),
+        finishSave: vi.fn()
       };
       vi.mocked(useModelStore.getState).mockReturnValue({
         model: { pieces: [] },
@@ -218,6 +222,11 @@ describe('SelectionGroupManager', () => {
         isNewFileLoaded: false,
         hasUnsavedChanges: false,
         currentFileName: '',
+        currentFilePath: '',
+        pendingScenePath: null,
+        source: '',
+        sourceRevision: 0,
+        needsParse: false,
         actions: mockActions
       });
       
@@ -240,7 +249,11 @@ describe('SelectionGroupManager', () => {
         setMousePosition: vi.fn(),
         clearNewFileFlag: vi.fn(),
         setHasUnsavedChanges: vi.fn(),
-        setCurrentFileName: vi.fn()
+        setCurrentFileName: vi.fn(),
+        setPendingScene: vi.fn(),
+        editSource: vi.fn(),
+        parseEditedSource: vi.fn(),
+        finishSave: vi.fn()
       };
       vi.mocked(useModelStore.getState).mockReturnValue({
         model: { pieces: [] },
@@ -249,6 +262,11 @@ describe('SelectionGroupManager', () => {
         isNewFileLoaded: false,
         hasUnsavedChanges: false,
         currentFileName: '',
+        currentFilePath: '',
+        pendingScenePath: null,
+        source: '',
+        sourceRevision: 0,
+        needsParse: false,
         actions: mockActions
       });
       
@@ -309,7 +327,11 @@ describe('SelectionGroupManager', () => {
         setMousePosition: vi.fn(),
         clearNewFileFlag: vi.fn(),
         setHasUnsavedChanges: vi.fn(),
-        setCurrentFileName: vi.fn()
+        setCurrentFileName: vi.fn(),
+        setPendingScene: vi.fn(),
+        editSource: vi.fn(),
+        parseEditedSource: vi.fn(),
+        finishSave: vi.fn()
       };
       vi.mocked(useModelStore.getState).mockReturnValue({
         model: { pieces: [] },
@@ -318,6 +340,11 @@ describe('SelectionGroupManager', () => {
         isNewFileLoaded: false,
         hasUnsavedChanges: false,
         currentFileName: '',
+        currentFilePath: '',
+        pendingScenePath: null,
+        source: '',
+        sourceRevision: 0,
+        needsParse: false,
         actions: mockActions
       });
       

@@ -1,4 +1,4 @@
-import { LDrawModel } from './LDrawDataModels';
+import { LDrawModel, LDrawPiece } from './LDrawDataModels';
 
 // Helper to format numbers cleanly for LDraw, removing trailing zeros.
 const fmt = (num: number): string => {
@@ -70,4 +70,20 @@ export function serializeModel(model: LDrawModel, includeMapping?: boolean): str
   return content;
 }
 
- 
+
+// A viewport gesture changes only the numeric fields of existing type-1 records.
+// Keep every other byte, including comments, whitespace, and individual line endings.
+export function patchPieceTransforms(source: string, changed: LDrawPiece[]): string {
+  const records = source.split(/(\r\n|\n|\r)/);
+  for (const piece of changed) {
+    if (piece.sourceLine === undefined) continue;
+    const index = 2 * (piece.sourceLine - 1);
+    const numbers = [piece.position.x, piece.position.y, piece.position.z, ...piece.rotationMatrix];
+    let field = 0;
+    records[index] = records[index].replace(/\S+/g, token => {
+      const value = numbers[field++ - 2];
+      return value === undefined || Number(token) === value ? token : String(value);
+    });
+  }
+  return records.join('');
+}

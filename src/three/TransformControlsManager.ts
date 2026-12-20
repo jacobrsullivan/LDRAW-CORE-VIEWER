@@ -39,6 +39,57 @@ export interface TransformControlsEventMap {
   [TransformControlsEvents.MODE_CHANGED]: { mode: TransformMode };
 }
 
+// Three's axial handles normally map linear pointer displacement to rotation.
+// For a visible ring, intersect the pointer ray with its plane to measure the arc.
+class RingTransformControls extends TransformControls {
+  private ring?: {
+    pivot: THREE.Vector3;
+    plane: THREE.Plane;
+    start: THREE.Vector3;
+    orientation: THREE.Quaternion;
+    parentAxis: THREE.Vector3;
+  };
+
+  override pointerDown(pointer: PointerEvent | null): void {
+    if (this.dragging) return;
+    this.ring = undefined;
+    super.pointerDown(pointer);
+    const axis = this.axis;
+    if (!pointer || !this.dragging || !this.object || this.mode !== 'rotate' || this.space !== 'world'
+        || (axis !== 'X' && axis !== 'Y' && axis !== 'Z')) return;
+
+    const normal = new THREE.Vector3(Number(axis === 'X'), Number(axis === 'Y'), Number(axis === 'Z'));
+    const pivot = this.object.getWorldPosition(new THREE.Vector3());
+    const ray = this.getRaycaster().ray; // set by pointerDown
+    // Edge-on rings have no reliable planar intersection. Keep Three's
+    // tangential drag in that view, for the entire gesture.
+    if (Math.abs(ray.direction.dot(normal)) < 0.25) return;
+    const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal, pivot);
+    const start = ray.intersectPlane(plane, new THREE.Vector3())?.sub(pivot);
+    if (!start || start.lengthSq() < 1e-12) return;
+    const parentRotation = this.object.parent!.getWorldQuaternion(new THREE.Quaternion());
+    this.ring = { pivot, plane, start, orientation: this.object.quaternion.clone(),
+      parentAxis: normal.clone().applyQuaternion(parentRotation.invert()) };
+  }
+
+  override pointerMove(pointer: PointerEvent | null): void {
+    const ring = this.ring;
+    if (!ring) return super.pointerMove(pointer);
+    if (!this.dragging || !this.object || !pointer || pointer.button !== -1) return;
+
+    const raycaster = this.getRaycaster();
+    raycaster.setFromCamera(new THREE.Vector2(pointer.x, pointer.y), this.camera);
+    const end = raycaster.ray.intersectPlane(ring.plane, new THREE.Vector3())?.sub(ring.pivot);
+    if (!end || end.lengthSq() < 1e-12) return;
+    let angle = Math.atan2(ring.plane.normal.dot(new THREE.Vector3().crossVectors(ring.start, end)),
+      ring.start.dot(end));
+    if (this.rotationSnap) angle = Math.round(angle / this.rotationSnap) * this.rotationSnap;
+    this.object.quaternion.setFromAxisAngle(ring.parentAxis, angle).multiply(ring.orientation);
+    this.dispatchEvent({ type: 'change' });
+    this.dispatchEvent({ type: 'objectChange' });
+  }
+}
+
 /**
  * Manages Three.js TransformControls and provides higher-level API
  * for handling object transformations in the scene with direct pivot group attachment
@@ -69,7 +120,7 @@ export class TransformControlsManager extends THREE.EventDispatcher {
     this.orbitControls = orbitControls;
     
     // Create transform controls
-    this.controls = new TransformControls(camera, renderer.domElement);
+    this.controls = new RingTransformControls(camera, renderer.domElement);
     this.controls.setSize(0.75); // Make it slightly smaller than default
     this.controls.setSpace('world');
     

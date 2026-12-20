@@ -1,0 +1,154 @@
+[
+  {
+    "cell": "candidate/gizmo-rotate-pair/viewer/chromium-1440x900/pointer-keyboard/1",
+    "start": [
+      442,
+      374
+    ],
+    "end": [
+      441.6992244580426,
+      483.3007755419574
+    ],
+    "center": [
+      496.5,
+      428.5
+    ],
+    "radius": 77.5,
+    "pointer_degrees": 90.0,
+    "document_degrees": 120.69245609563744,
+    "steps": 24
+  },
+  {
+    "cell": "candidate/gizmo-rotate-pair/viewer/chromium-768x900/pointer-keyboard/1",
+    "start": [
+      388,
+      187
+    ],
+    "end": [
+      388.42283553372465,
+      241.57716446627535
+    ],
+    "center": [
+      416.0,
+      214.0
+    ],
+    "radius": 39.0,
+    "pointer_degrees": 88.95837332399003,
+    "document_degrees": 120.53626372563548,
+    "steps": 24
+  },
+  {
+    "cell": "candidate/gizmo-rotate-pair/viewer/firefox-1440x900/pointer-keyboard/1",
+    "start": [
+      442,
+      374
+    ],
+    "end": [
+      441.6992244580426,
+      483.3007755419574
+    ],
+    "center": [
+      496.5,
+      428.5
+    ],
+    "radius": 77.5,
+    "pointer_degrees": 90.0,
+    "document_degrees": 119.54468700028534,
+    "steps": 24
+  },
+  {
+    "cell": "candidate/gizmo-rotate-pair/viewer/firefox-768x900/pointer-keyboard/1",
+    "start": [
+      388,
+      187
+    ],
+    "end": [
+      388.2763889243179,
+      240.72361107568207
+    ],
+    "center": [
+      415.5,
+      213.5
+    ],
+    "radius": 38.5,
+    "pointer_degrees": 88.93908830973578,
+    "document_degrees": 119.2563567612881,
+    "steps": 24
+  },
+  {
+    "cell": "candidate/gizmo-rotate-single/viewer/chromium-1440x900/pointer-keyboard/1",
+    "start": [
+      436,
+      374
+    ],
+    "end": [
+      435.6992244580426,
+      483.3007755419574
+    ],
+    "center": [
+      490.5,
+      428.5
+    ],
+    "radius": 77.5,
+    "pointer_degrees": 90.0,
+    "document_degrees": 120.73145448818427,
+    "steps": 24
+  },
+  {
+    "cell": "candidate/gizmo-rotate-single/viewer/chromium-768x900/pointer-keyboard/1",
+    "start": [
+      385,
+      187
+    ],
+    "end": [
+      385.42283553372465,
+      241.57716446627535
+    ],
+    "center": [
+      413.0,
+      214.0
+    ],
+    "radius": 39.0,
+    "pointer_degrees": 88.95837332399003,
+    "document_degrees": 120.57521076919592,
+    "steps": 24
+  },
+  {
+    "cell": "candidate/gizmo-rotate-single/viewer/firefox-1440x900/pointer-keyboard/1",
+    "start": [
+      436,
+      375
+    ],
+    "end": [
+      435.6992244580426,
+      484.3007755419574
+    ],
+    "center": [
+      490.5,
+      429.5
+    ],
+    "radius": 77.5,
+    "pointer_degrees": 90.0,
+    "document_degrees": 119.58435074419504,
+    "steps": 24
+  },
+  {
+    "cell": "candidate/gizmo-rotate-single/viewer/firefox-768x900/pointer-keyboard/1",
+    "start": [
+      384,
+      189
+    ],
+    "end": [
+      386.1299423149112,
+      240.8700576850888
+    ],
+    "center": [
+      413.0,
+      214.0
+    ],
+    "radius": 38.0,
+    "pointer_degrees": 85.76360520094119,
+    "document_degrees": 114.84703816731766,
+    "steps": 24
+  }
+]

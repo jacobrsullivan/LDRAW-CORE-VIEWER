@@ -1,0 +1,9 @@
+node_modules
+dist
+ldraw
+ldraw_archive
+UAT
+server.cjs
+bin
+build_check.js
+*.log

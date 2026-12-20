@@ -42,6 +42,7 @@ export class SelectionManager extends THREE.EventDispatcher {
     this.highlightMaterial = new THREE.MeshStandardMaterial({
       color: 0x00ff00,
       emissive: 0x004400,
+      side: THREE.DoubleSide,
       transparent: true,
       opacity: 0.8,
       roughness: 0.3,
@@ -114,16 +115,15 @@ export class SelectionManager extends THREE.EventDispatcher {
     return null;
   }
 
-  /**
-   * Get all piece containers from the model group
-   */
-  private getPieceContainers(): THREE.Object3D[] {
+  /** Pieces move out of the model group while they have transform controls. */
+  public getPieceContainers(): THREE.Object3D[] {
     const containers: THREE.Object3D[] = [];
-    this.modelGroup.traverse((child) => {
-      if (child.userData?.type === 'piece') {
-        containers.push(child);
-      }
-    });
+    const collect = (child: THREE.Object3D) => {
+      if (child.userData.type === 'piece') containers.push(child);
+    };
+    this.modelGroup.traverse(collect);
+    if (this.selectionGroup.parent !== this.modelGroup) this.selectionGroup.traverse(collect);
+    this.selectionGroupManager?.getSelectionGroup()?.traverse(collect);
     return containers;
   }
 

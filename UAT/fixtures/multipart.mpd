@@ -1,0 +1,6 @@
+0 FILE assembly.ldr
+0 Name: assembly.ldr
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 submodel.ldr
+0 FILE submodel.ldr
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat
+0 NOFILE

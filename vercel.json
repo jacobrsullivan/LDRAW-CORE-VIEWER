@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "node scripts/prepare-ldraw-archive.mjs && npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/ldraw.js": {
+      "includeFiles": "ldraw_archive/**"
+    },
+    "api/scenes.js": {
+      "includeFiles": "public/scenes/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/parts/ldconfig",
+      "destination": "/api/ldraw?q=LDConfig.ldr"
+    },
+    {
+      "source": "/api/parts/:partPath*",
+      "destination": "/api/ldraw?q=:partPath*"
+    },
+    {
+      "source": "/ldraw/:assetPath*",
+      "destination": "/api/ldraw?q=:assetPath*"
+    },
+    {
+      "source": "/:partFile([^/]+\\.dat)",
+      "destination": "/api/ldraw?q=:partFile"
+    }
+  ]
+}

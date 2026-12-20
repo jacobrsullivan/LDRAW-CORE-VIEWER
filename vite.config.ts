@@ -6,6 +6,8 @@ import path from 'path'
 import type { ViteDevServer } from 'vite'
 import type { IncomingMessage, ServerResponse } from 'http'
 
+const isSceneFile = (fileName: string) => /\.(ldr|dat)$/i.test(fileName)
+
 // API middleware function to handle scene operations
 const sceneApiMiddleware = () => {
   return {
@@ -28,18 +30,18 @@ const sceneApiMiddleware = () => {
             children: []
           }
 
-          // Get .ldr files in public root
+          // Get scene files in public root
           const rootFiles = fs.readdirSync(publicDir)
-            .filter(file => file.toLowerCase().endsWith('.ldr'))
+            .filter(isSceneFile)
             .map(file => ({
               type: 'file',
               name: file,
               path: file
             }))
 
-          // Get .ldr files in scenes directory
+          // Get scene files in scenes directory
           const sceneFiles = fs.readdirSync(scenesDir)
-            .filter(file => file.toLowerCase().endsWith('.ldr'))
+            .filter(isSceneFile)
             .map(file => ({
               type: 'file',
               name: file,
@@ -86,14 +88,14 @@ const sceneApiMiddleware = () => {
             const { filename, content } = JSON.parse(data)
 
             // Validate filename and content
-            if (!filename || !content) {
+            if (typeof filename !== 'string' || !filename.trim() || typeof content !== 'string') {
               res.writeHead(400, { 'Content-Type': 'application/json' })
               res.end(JSON.stringify({ error: 'Missing filename or content' }))
               return
             }
 
-            // Ensure the filename has .ldr extension
-            const normalizedFilename = filename.endsWith('.ldr') ? filename : `${filename}.ldr`
+            // Keep the spelling of accepted scene extensions, including .DAT and .LDR.
+            const normalizedFilename = isSceneFile(filename) ? filename : `${filename}.ldr`
 
             // Determine the path to save
             const filePath = normalizedFilename.includes('scenes/')
@@ -245,44 +247,37 @@ const filterPublicFiles = () => {
   };
 };
 
-// Special middleware to fix the trailing character issue in LDR files
-const ldrawFixMiddleware = () => {
-  return {
-    name: 'vite-plugin-ldraw-fix',
-    configureServer(server: ViteDevServer) {
-      server.middlewares.use((req: IncomingMessage, res: ServerResponse, next: () => void) => {
-        const url = req.url || '';
-
-        if (url.endsWith('.ldr') && url.includes('/scenes/')) {
-          console.log(`[LDraw Fix] Processing scene file: ${url}`);
-
-          // Get the file path
-          const filePath = path.join(process.cwd(), 'public', url);
-
-          if (fs.existsSync(filePath)) {
-            // Read the file content
-            const content = fs.readFileSync(filePath, 'utf8');
-
-            // Send the content
-            res.setHeader('Content-Type', 'text/plain');
-            res.statusCode = 200;
-            res.end(content);
-            return;
-          }
-        }
-
-        // Pass to next middleware
-        next();
-      });
-    }
-  }
-}
+// Read the exact saved bytes before the generic LDraw parts lookup.
+const sceneFilesMiddleware = () => ({
+  name: 'scene-files-middleware',
+  configureServer(server: ViteDevServer) {
+    const scenesDir = path.resolve(server.config.publicDir, 'scenes')
+    server.middlewares.use('/scenes', (req, res, next) => {
+      let scenePath: string
+      try {
+        scenePath = decodeURIComponent((req.url || '').split('?')[0])
+      } catch {
+        res.statusCode = 400
+        res.end('Invalid scene filename')
+        return
+      }
+      if (!isSceneFile(scenePath)) return next()
+      const filePath = path.resolve(scenesDir, `.${scenePath}`)
+      if (!filePath.startsWith(scenesDir + path.sep) || !fs.statSync(filePath, { throwIfNoEntry: false })?.isFile()) {
+        res.statusCode = 404
+        res.end()
+        return
+      }
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+      res.end(fs.readFileSync(filePath))
+    })
+  },
+})
 
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
-    // Special middleware to fix the trailing character issue in LDR files
-    ldrawFixMiddleware(),
+    sceneFilesMiddleware(),
     // Custom middleware plugin to handle LDraw file requests - MUST be before react()
     {
       name: 'vite-plugin-ldraw-files',

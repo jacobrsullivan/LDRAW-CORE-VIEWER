@@ -1,5 +1,7 @@
 # LDraw 3D Web Viewer & Editor
 
+> **Try the live demo:** **[https://ldraw-core-viewer.vercel.app](https://ldraw-core-viewer.vercel.app)** — view, orbit, transform, and edit 3D LDraw models directly in your browser (with local `.ldr` / `.dat` import, download, and browser-saved scenes).
+
 A web-based viewer and editor for LDraw models built with TypeScript, React, Three.js, and Monaco Editor. View, edit, and manipulate LEGO models in 3D using the industry-standard LDraw format.
 
 ## Table of Contents
@@ -15,7 +17,7 @@ A web-based viewer and editor for LDraw models built with TypeScript, React, Thr
 - [Monaco Editor Features](#monaco-editor-features)
 - [Three.js Integration](#threejs-integration)
 - [State Management](#state-management)
-- [Testing Framework](#testing-framework)
+- [Browser UAT harness and scenarios](UAT/README.md)
 - [Production Deployment](#production-deployment)
 - [Development Workflow](#development-workflow)
 - [Troubleshooting](#troubleshooting)
@@ -45,6 +47,10 @@ This documentation is for developers who are:
 ---
 
 ## Quick Start
+
+### Try Online (Zero Install)
+
+Open **[https://ldraw-core-viewer.vercel.app](https://ldraw-core-viewer.vercel.app)** in any modern browser to inspect bundled scenes (`default.ldr`, `CAR.ldr`), edit LDraw code or 3D gizmo transforms, save copies in browser storage, or import and download your own `.ldr` / `.dat` files.
 
 ### Prerequisites
 
@@ -456,6 +462,12 @@ For larger deployments, host the parts library separately:
 ```bash
 VITE_LDRAW_API_URL=https://parts-api.yourdomain.com npm run build
 ```
+
+### Vercel Serverless Deployment
+
+This repository includes zero-extraction Vercel support (`vercel.json`, `scripts/prepare-ldraw-archive.mjs`, and `api/*.js`):
+- At build time on Vercel (`VERCEL=1`), `scripts/prepare-ldraw-archive.mjs` downloads the official LDraw `complete.zip` (`CC-BY-4.0`) and generates a compact byte-offset index (`ldraw_archive/index.json`) across all `37,500+` `.dat` / `.ldr` entries without unpacking files into static hosting.
+- At runtime, `api/ldraw.js` inflates individual requested part slices in `< 1 ms` with `Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable` behind Vercel's Edge CDN, while `Save` / `Save As` persist user scenes in browser `localStorage`.
 
 ### Build Commands
 

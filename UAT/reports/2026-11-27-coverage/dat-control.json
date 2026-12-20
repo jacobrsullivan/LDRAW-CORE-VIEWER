@@ -1,0 +1,11 @@
+{
+  "filename": "settled-car.dat",
+  "save_http": 200,
+  "read_http": 200,
+  "saved_piece_count": 64,
+  "picker_after_fresh_open": [
+    "Select a scene...",
+    "CAR.ldr",
+    "default.ldr"
+  ]
+}

@@ -107,12 +107,12 @@ Starting LDraw 3D Web Viewer...
 `);
 
 // Import and run server
-require('../server.cjs');
+const server = require('../server.cjs');
 
-// Open browser after short delay (allow server to start)
+// Open the browser only after the server has successfully bound its port.
 if (options.open) {
-  setTimeout(() => {
-    const url = `http://localhost:${options.port}`;
+  server.once('listening', () => {
+    const url = `http://localhost:${server.address().port}`;
     const openCommand = process.platform === 'darwin'
       ? 'open'
       : process.platform === 'win32'
@@ -128,5 +128,5 @@ if (options.open) {
     } catch (e) {
       console.log(`Open your browser to: ${url}`);
     }
-  }, 1000);
+  });
 }

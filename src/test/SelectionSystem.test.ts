@@ -1,3 +1,4 @@
+import { SelectionGroupManager } from '../three/SelectionGroupManager';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import * as THREE from 'three';
 import { SelectionManager } from '../three/SelectionManager';
@@ -177,6 +178,28 @@ describe('Phase 4 Selection System', () => {
 
     const pieceId = (selectionManager as any).findPieceFromIntersection(mockIntersection);
     expect(pieceId).toBeNull();
+  });
+
+  it('hits the same piece before and after attaching it to the transform group', () => {
+    const scene = new THREE.Scene();
+    scene.add(modelGroup);
+    camera.position.z = 5;
+    camera.updateMatrixWorld();
+    const piece = new THREE.Group();
+    piece.userData = { type: 'piece', pieceId: 'blue' };
+    piece.add(new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial()));
+    modelGroup.add(piece);
+    const canvas = document.createElement('div');
+    vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 100, 100));
+    const click = new MouseEvent('click', {clientX: 50, clientY: 50, shiftKey: true});
+    const groups = new SelectionGroupManager(scene);
+    selectionManager.setSelectionGroupManager(groups);
+
+    expect(selectionManager.raycastAndGetPieceId(click, canvas)).toBe('blue');
+    groups.createSelectionGroup([{id: 'blue', object: piece}]);
+    groups.attachPieces([{id: 'blue', object: piece}]);
+    scene.updateMatrixWorld(true);
+    expect(selectionManager.raycastAndGetPieceId(click, canvas)).toBe('blue');
   });
 
   it('should get piece containers for optimized raycasting', () => {

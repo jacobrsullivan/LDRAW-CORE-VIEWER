@@ -6,6 +6,7 @@ export type RotationMatrix = [number, number, number, number, number, number, nu
 export interface LDrawPiece {
   // CRITICAL: Mandatory UUID for tracking and reconciliation.
   id: string;
+  sourceLine?: number; // 1-based location in the open text document
   partId: string; // e.g., "3001.dat"
   position: Vector3; // Stored in LDraw coordinates (-Y up)
   rotationMatrix: RotationMatrix;

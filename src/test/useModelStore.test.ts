@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { useModelStore, TransformUpdate } from '../state/useModelStore';
 import { Vector3 } from 'three';
 import { v4 as mockUuid } from 'uuid';
@@ -67,12 +67,52 @@ describe('Zustand Model Store', () => {
     const state2 = useModelStore.getState();
     const updatedPiece = state2.model.pieces[0];
 
+    expect(state2.hasUnsavedChanges).toBe(true);
     expect(updatedPiece.position).toEqual(newPosition);
 
     // Check Immutability
     expect(state2.model).not.toBe(state1.model); // Model reference must change
     expect(updatedPiece).not.toBe(pieceToUpdate); // Piece reference must change
     expect(pieceToUpdate.position.x).toBe(0); // Original object must not mutate
+  });
+
+  it('keeps the document clean when deselecting commits an unchanged transform', () => {
+    getActions().loadModel(sampleText, true);
+    const { model } = useModelStore.getState();
+    const piece = model.pieces[0];
+    getActions().updatePieceTransforms([{
+      id: piece.id,
+      position: piece.position.clone(),
+      rotationMatrix: [...piece.rotationMatrix],
+    }]);
+    expect(useModelStore.getState().model).toBe(model);
+    expect(useModelStore.getState().hasUnsavedChanges).toBe(false);
+  });
+
+  it('patches a viewport edit in its original source record while preserving the rest of the file', () => {
+    const original = ['0 Title', sampleText, '0 STEP', '', '0 Comment', '\t' + sampleText, ''].join('\r\n');
+    vi.mocked(mockUuid as () => string).mockReturnValueOnce('first').mockReturnValueOnce('second');
+    getActions().loadModel(original, true, 'scenes/test.ldr');
+    const { model } = useModelStore.getState();
+    expect(model.pieces.map(piece => piece.sourceLine)).toEqual([2, 6]);
+    getActions().updatePieceTransforms([{
+      id: 'second', position: new Vector3(12.3456789, 0, 0), rotationMatrix: model.pieces[1].rotationMatrix,
+    }]);
+    expect(useModelStore.getState().source).toBe(original.replace('\t1 16 0 ', '\t1 16 12.3456789 '));
+  });
+
+  it('keeps the cleared draft and dirty marker when an older write finishes', () => {
+    const actions = getActions();
+    actions.loadModel(sampleText, true, 'scenes/old.ldr');
+    const revision = useModelStore.getState().sourceRevision;
+    actions.editSource('');
+    expect(actions.finishSave('scenes/new.ldr', revision, sampleText)).toBe(false);
+    actions.parseEditedSource();
+    expect(useModelStore.getState()).toMatchObject({
+      currentFilePath: 'scenes/new.ldr', source: '', hasUnsavedChanges: true, model: { pieces: [] },
+    });
+    expect(actions.finishSave('scenes/new.ldr', useModelStore.getState().sourceRevision, '')).toBe(true);
+    expect(useModelStore.getState().hasUnsavedChanges).toBe(false);
   });
 
   it('should update only specified pieces in transforms', () => {

@@ -60,11 +60,12 @@
   "bugs": {
     "url": "https://github.com/jacobrsullivan/LDRAW-CORE-VIEWER/issues"
   },
-  "homepage": "https://github.com/jacobrsullivan/LDRAW-CORE-VIEWER#readme",
+  "homepage": "https://ldraw-core-viewer.vercel.app",
   "engines": {
     "node": ">=18.0.0"
   },
   "dependencies": {
+    "@vercel/functions": "^3.13.0",
     "express": "^5.1.0"
   },
   "devDependencies": {

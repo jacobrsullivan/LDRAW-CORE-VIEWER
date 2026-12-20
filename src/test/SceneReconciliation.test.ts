@@ -230,14 +230,44 @@ describe('Scene Reconciliation', () => {
       const model3: LDrawModel = { pieces: [createTestPiece('piece1'), createTestPiece('piece2'), createTestPiece('piece3')] };
 
       // Fire multiple updates rapidly - only the last one should be processed
-      debouncedReconciler(model1);
-      debouncedReconciler(model2);
-      const finalResult = await debouncedReconciler(model3);
+      const results = await Promise.all([model1, model2, model3].map(debouncedReconciler));
+      const finalResult = results[2];
+      expect(results[0]).toBe(finalResult);
+      expect(results[1]).toBe(finalResult);
 
       // Should have processed the final model
       expect(finalResult.totalPieces).toBe(3);
       expect(finalResult.piecesAdded).toBe(3);
     }, 500); // Reduced timeout
+
+    it('finishes in-flight geometry before applying the newest pending document', async () => {
+      vi.useFakeTimers();
+      try {
+        let release!: () => void;
+        const loading = new Promise<void>(resolve => { release = resolve; });
+        const add = mockSceneManager.addPiece.getMockImplementation();
+        mockSceneManager.addPiece.mockImplementationOnce(async (piece: LDrawPiece) => {
+          await loading;
+          return add(piece);
+        });
+        const reconcile = createDebouncedReconciler(mockSceneManager, 10);
+        const first = reconcile({ pieces: [createTestPiece('first')] });
+        await vi.advanceTimersByTimeAsync(10);
+
+        const middle = reconcile({ pieces: [createTestPiece('middle')] });
+        await vi.advanceTimersByTimeAsync(10);
+        const last = reconcile({ pieces: [createTestPiece('last')] });
+        await vi.advanceTimersByTimeAsync(10);
+        expect(mockSceneManager.addPiece).toHaveBeenCalledTimes(1);
+
+        release();
+        const results = await Promise.all([first, middle, last]);
+        expect(results[1]).toBe(results[2]);
+        expect([...mockSceneManager.getPieces().keys()]).toEqual(['last']);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
 
     it('should handle errors in debounced reconciliation', async () => {
       const reconcileSpy = vi.spyOn(await import('../three/reconcileScene'), 'reconcileScene');

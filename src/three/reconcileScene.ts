@@ -48,7 +48,8 @@ export async function reconcileScene(
   // This is required for addPiece() to work properly
   const pieceManager = sceneManager.getPieceManager();
   if (pieceManager) {
-    pieceManager.setLDrawModel(newModel);
+    // Live transforms write into the renderer's piece records before the edit is committed.
+    pieceManager.setLDrawModel({ ...newModel, pieces: newModel.pieces.map(piece => ({ ...piece })) });
   }
 
   // Step 1: Remove deleted pieces
@@ -130,42 +131,41 @@ export function createDebouncedReconciler(
   sceneManager: SceneManager,
   debounceMs: number = 100
 ): (newModel: LDrawModel) => Promise<ReconciliationStats> {
-  let timeoutId: NodeJS.Timeout | null = null;
-  let pendingModel: LDrawModel | null = null;
-  let resolvePromise: ((stats: ReconciliationStats) => void) | null = null;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let running = false;
+  let pendingModel: LDrawModel | undefined;
+  let waiters: Array<(stats: ReconciliationStats) => void> = [];
 
-  return (newModel: LDrawModel): Promise<ReconciliationStats> => {
-    pendingModel = newModel;
+  async function flush() {
+    if (running || timer !== undefined || !pendingModel) return;
+    const model = pendingModel;
+    const batch = waiters;
+    pendingModel = undefined;
+    waiters = [];
+    running = true;
 
-    return new Promise((resolve) => {
-      resolvePromise = resolve;
+    // Only one batch mutates the scene at a time. Requests received during
+    // geometry loading form the next batch and keep their own completions.
+    let stats: ReconciliationStats;
+    try {
+      stats = await reconcileScene(sceneManager, model);
+    } catch (error) {
+      console.error('Reconciliation error:', error);
+      stats = { piecesAdded: 0, piecesRemoved: 0, piecesUpdated: 0,
+        totalPieces: model.pieces.length, reconciliationTime: 0 };
+    }
+    for (const resolve of batch) resolve(stats);
+    running = false;
+    void flush();
+  }
 
-      if (timeoutId) {
-        clearTimeout(timeoutId);
-      }
-
-      timeoutId = setTimeout(async () => {
-        if (pendingModel && resolvePromise) {
-          try {
-            const stats = await reconcileScene(sceneManager, pendingModel);
-            resolvePromise(stats);
-          } catch (error) {
-            console.error('Reconciliation error:', error);
-            // Return error stats
-            resolvePromise({
-              piecesAdded: 0,
-              piecesRemoved: 0,
-              piecesUpdated: 0,
-              totalPieces: pendingModel?.pieces.length || 0,
-              reconciliationTime: 0
-            });
-          }
-          
-          timeoutId = null;
-          pendingModel = null;
-          resolvePromise = null;
-        }
-      }, debounceMs);
-    });
+  return model => {
+    pendingModel = model;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      timer = undefined;
+      void flush();
+    }, debounceMs);
+    return new Promise(resolve => waiters.push(resolve));
   };
-} 
+}

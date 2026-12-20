@@ -95,7 +95,7 @@ app.get('/api/scenes', (req, res) => {
 
   try {
     const files = fs.readdirSync(scenesDir)
-      .filter(f => f.toLowerCase().endsWith('.ldr'))
+      .filter(f => /\.(ldr|dat)$/i.test(f))
       .map(f => ({
         type: 'file',
         name: f,
@@ -118,9 +118,9 @@ app.get('/api/scenes', (req, res) => {
 
 // Save scene (optional - only if you want save to work in production)
 app.post('/api/save', express.json(), (req, res) => {
-  const { filename, content } = req.body;
+  const { filename, content } = req.body || {};
 
-  if (!filename || !content) {
+  if (typeof filename !== 'string' || !filename.trim() || typeof content !== 'string') {
     return res.status(400).json({ error: 'Missing filename or content' });
   }
 
@@ -269,13 +269,23 @@ app.use((req, res) => {
 // Start server
 // ============================================
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, (error) => {
+  if (error) {
+    const reason = error.code === 'EADDRINUSE'
+      ? `Port ${PORT} is already in use. Choose another port with --port or PORT.`
+      : error.message;
+    console.error(`Cannot start LDraw viewer: ${reason}`);
+    process.exitCode = 1;
+    return;
+  }
   console.log(`
 ╔════════════════════════════════════════════════════════════╗
 ║         LDraw 3D Web Viewer - Production Server            ║
 ╠════════════════════════════════════════════════════════════╣
-║  Server running at: http://localhost:${PORT.toString().padEnd(24)}║
+║  Server running at: http://localhost:${server.address().port.toString().padEnd(24)}║
 ║  Parts library:     ${fs.existsSync(LDRAW_DIR) ? 'Found ✓'.padEnd(37) : 'NOT FOUND ✗'.padEnd(37)}║
 ╚════════════════════════════════════════════════════════════╝
   `);
 });
+
+module.exports = server;

@@ -4,7 +4,7 @@ import { Vector3 } from 'three';
 
 // Adapt this to your existing parser structure
 export function parseLDraw(ldrawText: string): LDrawModel {
-  const lines = ldrawText.split('\n');
+  const lines = ldrawText.split(/\r\n|\r|\n/);
   const pieces: LDrawPiece[] = [];
   let name: string | undefined;
   let author: string | undefined;
@@ -44,7 +44,8 @@ export function parseLDraw(ldrawText: string): LDrawModel {
       if (parts.length >= 15) {
         try {
           const piece: LDrawPiece = {
-            id: uuidv4(), // <-- THE KEY CHANGE: Assign stable ID during parsing
+            id: uuidv4(),
+            sourceLine: i + 1,
             colorCode: parseInt(parts[1], 10),
             position: new Vector3(
               parseFloat(parts[2]), 

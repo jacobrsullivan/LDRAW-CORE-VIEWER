@@ -15,6 +15,20 @@ const LDRAW_REPO = 'https://github.com/pybricks/ldraw.git';
 const PACKAGE_ROOT = path.resolve(__dirname, '..');
 const LDRAW_DIR = path.join(PACKAGE_ROOT, 'ldraw');
 
+if (process.env.SKIP_LDRAW_CLONE === '1') {
+  console.log('SKIP_LDRAW_CLONE=1 set, skipping LDraw git clone.');
+  process.exit(0);
+}
+
+if (process.env.VERCEL === '1') {
+  console.log('Vercel build detected: preparing indexed LDraw complete.zip archive...');
+  execSync('node scripts/prepare-ldraw-archive.mjs', {
+    cwd: PACKAGE_ROOT,
+    stdio: 'inherit',
+  });
+  process.exit(0);
+}
+
 // Skip if ldraw already exists
 if (fs.existsSync(LDRAW_DIR)) {
   const ldconfigPath = path.join(LDRAW_DIR, 'LDConfig.ldr');

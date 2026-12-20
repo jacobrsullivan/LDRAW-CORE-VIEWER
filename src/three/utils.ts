@@ -12,28 +12,20 @@ export function centerCameraOnGroup(
   camera: THREE.PerspectiveCamera, 
   controls?: OrbitControls
 ): void {
-  // Compute bounding box
-  const box = new THREE.Box3().setFromObject(group);
-  const center = new THREE.Vector3();
-  box.getCenter(center);
-  const size = new THREE.Vector3();
-  box.getSize(size);
-  
-  // DO NOT move the group. Leave it at the origin.
-  // group.position.sub(center); // <--- REMOVED THIS LINE
-  
-  // Reset camera position based on model size
-  const maxDim = Math.max(size.x, size.y, size.z);
-  const distance = maxDim * 2;
-  
-  // Position the camera to look at the model's center.
-  camera.position.set(
-    center.x + distance, 
-    center.y + distance, 
-    center.z + distance
-  );
-  
-  // Point the camera and the orbit controls' target to the model's center.
+  centerCameraOnBounds(new THREE.Box3().setFromObject(group), camera, controls);
+}
+
+export function centerCameraOnBounds(
+  bounds: THREE.Box3,
+  camera: THREE.PerspectiveCamera,
+  controls?: OrbitControls
+): void {
+  const center = bounds.getCenter(new THREE.Vector3());
+  const size = bounds.getSize(new THREE.Vector3());
+  const extent = Math.max(size.x, size.y, size.z);
+  // Preserve the initial perspective and allow extra distance in a narrow pane.
+  const distance = extent > 0 ? 2 * extent / Math.min(1, camera.aspect) : 100;
+  camera.position.copy(center).addScalar(distance);
   camera.lookAt(center);
   if (controls) {
     controls.target.copy(center);

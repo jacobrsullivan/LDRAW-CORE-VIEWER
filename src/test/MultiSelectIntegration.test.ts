@@ -57,7 +57,11 @@ describe('Multi-Select Integration', () => {
       setMousePosition: vi.fn(),
       clearNewFileFlag: vi.fn(),
       setHasUnsavedChanges: vi.fn(),
-      setCurrentFileName: vi.fn()
+      setCurrentFileName: vi.fn(),
+      setPendingScene: vi.fn(),
+      editSource: vi.fn(),
+      parseEditedSource: vi.fn(),
+      finishSave: vi.fn()
     };
 
     vi.mocked(useModelStore.getState).mockReturnValue({
@@ -67,6 +71,11 @@ describe('Multi-Select Integration', () => {
       isNewFileLoaded: false,
       hasUnsavedChanges: false,
       currentFileName: '',
+      currentFilePath: '',
+      pendingScenePath: null,
+      source: '',
+      sourceRevision: 0,
+      needsParse: false,
       actions: mockActions
     });
 
@@ -98,6 +107,11 @@ describe('Multi-Select Integration', () => {
       isNewFileLoaded: false,
       hasUnsavedChanges: false,
       currentFileName: '',
+      currentFilePath: '',
+      pendingScenePath: null,
+      source: '',
+      sourceRevision: 0,
+      needsParse: false,
       actions: mockActions
     };
   }
@@ -395,9 +409,9 @@ describe('Multi-Select Integration', () => {
 
   describe('Error Handling and Edge Cases', () => {
     it('should handle missing pieces gracefully', () => {
-      // Setup state with no selection to avoid the null reference issue
+      vi.mocked(sceneManager.getPieceById).mockReturnValue(null);
       vi.mocked(useModelStore.getState).mockReturnValue(createMockState({
-        selectedIds: new Set([]) // Empty selection avoids the issue
+        selectedIds: new Set(['loading'])
       }));
 
       // Should handle empty selection gracefully

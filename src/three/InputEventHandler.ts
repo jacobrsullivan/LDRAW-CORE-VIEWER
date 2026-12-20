@@ -24,6 +24,8 @@ export class InputEventHandler {
   
   // Transform cooldown management
   private transformCooldownActive = false;
+  private press?: { id: number; x: number; y: number };
+  private dragged = false;
   private transformCooldownTimer: number | null = null;
   private readonly TRANSFORM_COOLDOWN_MS = 100;
 
@@ -65,6 +67,10 @@ export class InputEventHandler {
     }
     
     // Mouse events
+    this.canvas.addEventListener('pointerdown', this.handlePointerDownCapture, true);
+    this.canvas.addEventListener('pointermove', this.trackPointer, true);
+    this.canvas.addEventListener('pointerup', this.endPointer, true);
+    this.canvas.addEventListener('pointercancel', this.cancelPointer, true);
     this.canvas.addEventListener('click', this.handleClick);
     this.canvas.addEventListener('contextmenu', this.handleRightClick);
     this.canvas.addEventListener('mousemove', this.handleMouseMove);
@@ -80,10 +86,54 @@ export class InputEventHandler {
     this.transformControls.addEventListener(TransformControlsEvents.GROUP_TRANSFORM_ENDED, this.handleGroupTransformEnd);
   }
 
+  // A transform handle can overlap a selected brick. Reserve modifier-clicks
+  // on geometry before Three starts a drag and suppresses the ensuing click.
+  private handlePointerDownCapture = (event: PointerEvent): void => {
+    // Stop new gizmo drags before Three receives the pointer on its canvas.
+    if (useModelStore.getState().pendingScenePath) {
+      event.stopPropagation();
+      return;
+    }
+    if (event.button === 0 && event.isPrimary !== false) {
+      this.press = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      this.dragged = false;
+    }
+    if (event.button === 0 && (event.shiftKey || event.ctrlKey || event.metaKey)
+        && this.selectionManager.raycastAndGetPieceId(event, this.canvas)) {
+      event.stopPropagation();
+    }
+  };
+
+  private trackPointer = (event: PointerEvent): void => {
+    if (this.press && this.press.id === event.pointerId &&
+        Math.hypot(event.clientX - this.press.x, event.clientY - this.press.y) > 4) {
+      this.dragged = true;
+    }
+  };
+
+  private endPointer = (event: PointerEvent): void => {
+    if (this.press && this.press.id === event.pointerId) {
+      this.trackPointer(event);
+      this.press = undefined;
+    }
+  };
+
+  private cancelPointer = (event: PointerEvent): void => {
+    if (this.press && this.press.id === event.pointerId) {
+      this.press = undefined;
+      this.dragged = true;
+    }
+  };
+
   /**
    * Simplified click handling with multi-selection support
    */
   private handleClick = (event: MouseEvent): void => {
+    if (useModelStore.getState().pendingScenePath) return;
+    if (this.dragged) {
+      this.dragged = false;
+      return;
+    }
     // Prevent event during active transformation or cooldown
     if (this.isDragging() || this.isInTransformCooldown()) {
       console.log('🚫 Ignoring click during transform or cooldown');
@@ -154,7 +204,7 @@ export class InputEventHandler {
     this.raycaster.setFromCamera(mouse, this.sceneManager.camera);
     
     // Use existing method to get piece containers for consistency
-    const targets = this.getPieceContainers();
+    const targets = this.selectionManager.getPieceContainers();
     const intersects = this.raycaster.intersectObjects(targets, true);
 
     if (intersects.length > 0) {
@@ -172,38 +222,10 @@ export class InputEventHandler {
   };
 
   /**
-   * Get all piece containers from the scene for raycasting
-   */
-  private getPieceContainers(): THREE.Object3D[] {
-    const containers: THREE.Object3D[] = [];
-    
-    // Get selectable objects from model group
-    const modelObjects = this.sceneManager.getSelectableObjects();
-    modelObjects.forEach(obj => {
-      if (obj.userData?.type === 'piece') {
-        containers.push(obj);
-      }
-    });
-
-    // Also check selection group for pieces if active
-    if (this.selectionGroupManager.isGroupActive()) {
-      const selectionGroup = this.selectionGroupManager.getSelectionGroup();
-      if (selectionGroup) {
-        selectionGroup.traverse((child) => {
-          if (child.userData?.type === 'piece') {
-            containers.push(child);
-          }
-        });
-      }
-    }
-
-    return containers;
-  };
-
-  /**
    * Keyboard shortcuts for transform modes and selection
    */
   private handleKeyDown = (event: KeyboardEvent): void => {
+    if (useModelStore.getState().pendingScenePath) return;
     // Only handle shortcuts when not typing in inputs
     if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
       return;
@@ -285,58 +307,44 @@ export class InputEventHandler {
     // Start cooldown
     this.startTransformCooldown();
     
-    // Commit transformation (this cleans up the group)
-    this.selectionGroupManager.commitTransformation();
-    
-    // Detach transform controls from the group that will be cleaned up
+    const previousModel = useModelStore.getState().model;
     this.transformControls.detach();
-    console.log('🔧 Transform controls detached after group cleanup');
-    
-    // Re-attach to new selection (simple and direct)
-    setTimeout(() => {
-      this.updateSelectionFromStore();
-    }, 50); // Minimal delay for scene stabilization
+    this.selectionGroupManager.commitTransformation();
+    // A changed model will bind its selection after reconciliation. A click
+    // without movement leaves the model unchanged and can rebind immediately.
+    if (useModelStore.getState().model === previousModel) this.updateSelectionFromStore();
   };
 
 
+
+  public releaseSelectionGroup(): void {
+    this.transformControls.detach();
+    if (this.selectionGroupManager.isGroupActive()) this.selectionGroupManager.detachPieces();
+  }
 
   /**
    * Unified: Update visual selection based on store changes
    * Treats single pieces as groups of 1 - no dual code paths
    */
-  public updateSelectionFromStore(): void {
+  public updateSelectionFromStore(): boolean {
     const selectedIds = Array.from(this.getSelection());
     
     // Update visual selection
     this.selectionManager.updateVisualSelection(selectedIds);
     
-    // Handle transform controls - unified approach for any selection size
-    if (selectedIds.length === 0) {
-      // No selection - properly detach pieces before cleanup
-      this.transformControls.detach();
-      if (this.selectionGroupManager.isGroupActive()) {
-        // Commit transformation to restore pieces to original parents
-        this.selectionGroupManager.commitTransformation();
-      } else {
-        this.selectionGroupManager.cleanup();
-      }
-    } else {
-      // ANY selection (1 or more pieces) - always create group
-      const pieces = selectedIds.map(id => ({
-        id,
-        object: this.sceneManager.getPieceById(id)!.object
-      })).filter(piece => piece.object); // Filter out any missing pieces
-      
-      if (pieces.length > 0) {
-        // Always create selection group (optimized internally for single pieces)
-        const group = this.selectionGroupManager.createSelectionGroup(pieces);
-        this.selectionGroupManager.attachPieces(pieces);
-        
-        // Always attach controls to group
-        this.transformControls.attachToSelectionGroup(group);
-        console.log(`🔧 Transform controls attached to selection group (${pieces.length} piece${pieces.length !== 1 ? 's' : ''})`);
-      }
+    const pieces = selectedIds.flatMap(id => {
+      const loaded = this.sceneManager.getPieceById(id);
+      return loaded ? [{ id, object: loaded.object }] : [];
+    });
+    if (!pieces.length || pieces.length !== selectedIds.length) {
+      this.releaseSelectionGroup();
+      return false;
     }
+
+    const group = this.selectionGroupManager.createSelectionGroup(pieces);
+    this.selectionGroupManager.attachPieces(pieces);
+    this.transformControls.attachToSelectionGroup(group);
+    return true;
   }
 
   /**
@@ -358,6 +366,7 @@ export class InputEventHandler {
    * @param axis The axis to rotate around
    */
   public rotate90DegreesForSelection(axis: Axis): void {
+    if (useModelStore.getState().pendingScenePath) return;
     const selectedIds = Array.from(this.getSelection());
 
     if (selectedIds.length === 0) {
@@ -374,6 +383,7 @@ export class InputEventHandler {
    * @param scaleFactor The scale factor to apply, or 'reset' to return to scale 1,1,1
    */
   public applyScalePresetForSelection(scaleFactor: number | 'reset'): void {
+    if (useModelStore.getState().pendingScenePath) return;
     const selectedIds = Array.from(this.getSelection());
 
     if (selectedIds.length === 0) {
@@ -439,6 +449,10 @@ export class InputEventHandler {
    * Cleanup event listeners and pending operations
    */
   public dispose(): void {
+    this.canvas.removeEventListener('pointermove', this.trackPointer, true);
+    this.canvas.removeEventListener('pointerup', this.endPointer, true);
+    this.canvas.removeEventListener('pointercancel', this.cancelPointer, true);
+    this.canvas.removeEventListener('pointerdown', this.handlePointerDownCapture, true);
     this.canvas.removeEventListener('click', this.handleClick);
     this.canvas.removeEventListener('contextmenu', this.handleRightClick);
     this.canvas.removeEventListener('mousemove', this.handleMouseMove);

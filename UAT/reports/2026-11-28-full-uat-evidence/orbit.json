@@ -1,0 +1,30 @@
+[
+  {
+    "browser": "chromium",
+    "width": 1440,
+    "before_selected": 1,
+    "after_status": "Pieces: 64\nSelected: 0",
+    "top_enabled": false
+  },
+  {
+    "browser": "chromium",
+    "width": 768,
+    "before_selected": 1,
+    "after_status": "Pieces: 64\nSelected: 0",
+    "top_enabled": false
+  },
+  {
+    "browser": "firefox",
+    "width": 1440,
+    "before_selected": 1,
+    "after_status": "Pieces: 64\nSelected: 0",
+    "top_enabled": false
+  },
+  {
+    "browser": "firefox",
+    "width": 768,
+    "before_selected": 1,
+    "after_status": "Pieces: 64\nSelected: 0",
+    "top_enabled": false
+  }
+]

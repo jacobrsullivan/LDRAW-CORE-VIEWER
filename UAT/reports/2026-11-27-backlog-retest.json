@@ -1,0 +1,2714 @@
+{
+  "candidate": "local-d2f44f28-fe2afcc36830",
+  "served_assets_sha256": "57d5fa581cb7650056309577f9d04a076381f269ab1ca1c89ccbce3ed45c5555",
+  "profiles": {
+    "candidate": {
+      "run": "20261127T211811Z-07906f4c",
+      "required": 344,
+      "execution": {
+        "PASS": 288,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 56
+      },
+      "outcomes": {
+        "PASS": 212,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 56,
+        "PENDING REVIEW": 76
+      },
+      "attempts": 344,
+      "plan_sha256": "ec1a43d2c60a22380387e61dcccfeca797df15f1c8865ff2b78504cd43a8e6c4",
+      "summary_sha256": "99c45bd27f8625c2c1eaa7525a8704217c9c5cf9f699dc66379b0c9e65967e56",
+      "preflight": {}
+    },
+    "commissioning": {
+      "run": "20261127T213057Z-6b635b49",
+      "required": 124,
+      "execution": {
+        "PASS": 124,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "outcomes": {
+        "PASS": 124,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0,
+        "PENDING REVIEW": 0
+      },
+      "attempts": 124,
+      "plan_sha256": "261b3aaec4ded72ea42459bcaead9dac717ed85259e50eb6d58ccdc7658db268",
+      "summary_sha256": "0087ac545f079e56136b866ebe76f67646b8735c48ebf7ad944d60ef160386d0",
+      "preflight": {
+        "harness-tests": {
+          "exit": 0,
+          "log": "harness-tests.log",
+          "sha256": "edc107f8e5aff0b1200e9486eedd7620d15f4930ef61fed42e092ad893279363"
+        }
+      }
+    },
+    "pr": {
+      "run": "20261127T213105Z-a6e36786",
+      "required": 11,
+      "execution": {
+        "PASS": 11,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "outcomes": {
+        "PASS": 8,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0,
+        "PENDING REVIEW": 3
+      },
+      "attempts": 11,
+      "plan_sha256": "0c8a7ad0c39510cb6727c22cd70106669810d0edb4cd0fb50acf74e1cd503092",
+      "summary_sha256": "b8cd15b08c6830dc7adccfe90cc4487b0472e3e8a5904c2e7bada4d8a9090906",
+      "preflight": {
+        "harness-tests": {
+          "exit": 0,
+          "log": "harness-tests.log",
+          "sha256": "95cc8547a1f5fc40de2c9cf758a6cb07175c5372889aa9f585255766b59e28cc"
+        },
+        "product-tests": {
+          "exit": 0,
+          "log": "product-tests.log",
+          "sha256": "841eb3b9a09f8ffe0ba9cc7651afa9c87304ab5cb9e372c52543eaeebd89c316"
+        },
+        "type-build": {
+          "exit": 0,
+          "log": "type-build.log",
+          "sha256": "d90fc2a70026ddef9642992c2a8dd6726185714eda61ce9850d2d05da8d0d979"
+        }
+      }
+    },
+    "installed": {
+      "run": "20261127T211812Z-fa11c612",
+      "required": 4,
+      "execution": {
+        "PASS": 4,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "outcomes": {
+        "PASS": 3,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0,
+        "PENDING REVIEW": 1
+      },
+      "attempts": 4,
+      "plan_sha256": "0c10952ced6cd71b44ba415fd0618604e2145392e77cbfc624dbd0370f0c0a38",
+      "summary_sha256": "9a893f3c7c50762e471506fea46eeffb166180c008010fc599303c5c4837f4f2",
+      "preflight": {}
+    },
+    "settled-controls": {
+      "run": "20261127T212117Z-5ceb96a7",
+      "required": 8,
+      "execution": {
+        "PASS": 8,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "outcomes": {
+        "PASS": 8,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0,
+        "PENDING REVIEW": 0
+      },
+      "attempts": 8,
+      "plan_sha256": "eaffd108dcf867395b2cfafca140a029916fe04df0c9318183a30d74df75c9a2",
+      "summary_sha256": "9b8abb199f4d9cb9df9040ea675cc9eb99cf4f395e722ff9f844190052b2aaa3",
+      "preflight": {}
+    },
+    "performance": {
+      "run": "20261127T213720Z-f8a9fc9e",
+      "required": 9,
+      "execution": {
+        "PASS": 9,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "outcomes": {
+        "PASS": 9,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0,
+        "PENDING REVIEW": 0
+      },
+      "attempts": 9,
+      "plan_sha256": "1f4e5a4d04386947f64ee1276d9cad476419e7ad897f029df0423e9743bf3081",
+      "summary_sha256": "17f9e91a381a30586f0e8b4648579751263f5a291560830844898448de4cfb81",
+      "preflight": {}
+    }
+  },
+  "findings": {
+    "UAT-001": [
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "34f80244411f4127a9371db6581599c9",
+        "cell": "candidate/startup/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "0d18597da7faa453ab55535824266b20ce1d56885023e2966440d29c256d35c9",
+        "observations": [
+          {
+            "reviewer": "Codex rendering reviewer",
+            "verdict": "PASS",
+            "note": "Chromium at 1440 px, side-by-side panes. The full eight-stud red starter is centered and unselected. Both filename controls read default.ldr without an asterisk and the editor shows one 3001.dat placement. The clean switch frame shows the complete red car, 64 pieces and no dialog. The picker, current filename and source header all identify CAR.ldr."
+          }
+        ]
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "b95eb6b5978143fe932e1e2190d65067",
+        "cell": "candidate/startup/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "c8bf32353a80e2e207f7aff43536db4402f8aa96ddebbe77f468c171e6c21c46",
+        "observations": [
+          {
+            "reviewer": "Codex rendering reviewer",
+            "verdict": "PASS",
+            "note": "Chromium at 768 px, stacked viewport and editor. The full eight-stud red starter is centered and unselected. Both filename controls read default.ldr without an asterisk and the editor shows one 3001.dat placement. The clean switch frame shows the complete red car, 64 pieces and no dialog. The picker, current filename and source header all identify CAR.ldr."
+          }
+        ]
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "97f607af96eb4b5aa36831a2b8f3a988",
+        "cell": "candidate/startup/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "e202709694a03f9964f917edaa436e42e33dc5e4d996b4e7946c922b26fafb29",
+        "observations": [
+          {
+            "reviewer": "Codex rendering reviewer",
+            "verdict": "PASS",
+            "note": "Firefox at 1440 px, side-by-side panes. The full eight-stud red starter is centered and unselected. Both filename controls read default.ldr without an asterisk and the editor shows one 3001.dat placement. The clean switch frame shows the complete red car, 64 pieces and no dialog. The picker, current filename and source header all identify CAR.ldr."
+          }
+        ]
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "8f2023bfb8204496bf2e093b725b9b49",
+        "cell": "candidate/startup/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "fd88f924c395ab331153ccff1f0130c5f842a7b0ec5bd5f0d629309bc555d28d",
+        "observations": [
+          {
+            "reviewer": "Codex rendering reviewer",
+            "verdict": "PASS",
+            "note": "Firefox at 768 px, stacked viewport and editor. The full eight-stud red starter is centered and unselected. Both filename controls read default.ldr without an asterisk and the editor shows one 3001.dat placement. The clean switch frame shows the complete red car, 64 pieces and no dialog. The picker, current filename and source header all identify CAR.ldr."
+          }
+        ]
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "804d97d84d964b8ebd78b4f0dc6637eb",
+        "cell": "candidate/transform/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "3e056044a42de888a02c4940c437397e063cd1b30776f17a82caa4eb4a6f38ec",
+        "observations": [
+          {
+            "reviewer": "Codex local document reviewer (AI)",
+            "verdict": "PASS",
+            "note": "The selected green highlight overlays a single brick with its studs facing sideways. All three source lines are visible. The Name and Author remain intact. The highlighted red color-4 placement retains part 3001.dat with X quarter-turn matrix [1,0,0; 0,0,1; 0,-1,0]. The current-file asterisk, one selected part and enabled Top control are visible. The transform panel already shows RX -90 degrees and Y/Z 10. The separate dirty-switch control shows the unsaved-changes prompt before discard, then one upright red brick, clean filename and identity placement."
+          }
+        ]
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "60161a408f1c41ca8131cea9b859b3cc",
+        "cell": "candidate/transform/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "7625ccc5cdd826d531df73366968fbd803c1b61ceb8a5bcaa14aae9260e3cc0a",
+        "observations": [
+          {
+            "reviewer": "Codex local document reviewer (AI)",
+            "verdict": "PASS",
+            "note": "The selected green highlight overlays a single brick with its studs facing sideways. All three source lines are visible. The Name and Author remain intact. The highlighted red color-4 placement retains part 3001.dat with X quarter-turn matrix [1,0,0; 0,0,1; 0,-1,0]. The current-file asterisk, one selected part and enabled Top control are visible. The captured transform panel still shows the pre-rotation values. The separate dirty-switch control shows the unsaved-changes prompt before discard and clean identity source after discard; its early canvas frame still contains a blue brick. A matching-build Firefox narrow follow-up observed RX -90 by 204ms from clicking and the blue brick gone by 328ms from the clean-source capture."
+          }
+        ]
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "3eabed0bb7da4689a3f1c2dfcc8379f4",
+        "cell": "candidate/transform/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "15d9e6e38784c2f43b27c1a9a33fca459ce6b49457137a8015588a012b95c181",
+        "observations": [
+          {
+            "reviewer": "Codex local document reviewer (AI)",
+            "verdict": "PASS",
+            "note": "The selected green highlight overlays a single brick with its studs facing sideways. All three source lines are visible. The Name and Author remain intact. The highlighted red color-4 placement retains part 3001.dat with X quarter-turn matrix [1,0,0; 0,0,1; 0,-1,0]. The current-file asterisk, one selected part and enabled Top control are visible. The captured transform panel still shows the pre-rotation values. The separate dirty-switch control shows the unsaved-changes prompt before discard and clean identity source after discard; its early canvas frame still contains a blue brick. A matching-build Firefox narrow follow-up observed RX -90 by 204ms from clicking and the blue brick gone by 328ms from the clean-source capture."
+          }
+        ]
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "35a70dedc15e45f18d80567f0f307dc4",
+        "cell": "candidate/transform/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "d00da32a1c599441da77c770b82a6a2f1ef647bd951a7112e25e8519cea0f357",
+        "observations": [
+          {
+            "reviewer": "Codex local document reviewer (AI)",
+            "verdict": "PASS",
+            "note": "The selected green highlight overlays a single brick with its studs facing sideways. All three source lines are visible. The Name and Author remain intact. The highlighted red color-4 placement retains part 3001.dat with X quarter-turn matrix [1,0,0; 0,0,1; 0,-1,0]. The current-file asterisk, one selected part and enabled Top control are visible. The captured transform panel still shows the pre-rotation values. The separate dirty-switch control shows the unsaved-changes prompt before discard and clean identity source after discard; its early canvas frame still contains a blue brick. A matching-build Firefox narrow follow-up observed RX -90 by 204ms from clicking and the blue brick gone by 328ms from the clean-source capture."
+          }
+        ]
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "680cbcff86cd46c08def3cb9b368b4e1",
+        "cell": "candidate/dirty-switch/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "8c65f2326d537ce13c87ee8c6f2886c94bc0af2f7082d91880e3a718fe0a67f8"
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "bb762522313242cfb077f49c9e9bf2e5",
+        "cell": "candidate/dirty-switch/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "c85164e0578952acbf32b9d577e56c7147c242c7961b9c393a916d26bbce97a9"
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "8daa99808aac4565b4f1161f4f0ba4d0",
+        "cell": "candidate/dirty-switch/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "58331234707e82649ea0083f540b63000d076e113893a71653a86d520a2f4073"
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "b050ab9429934ac4aefa048deb32959f",
+        "cell": "candidate/dirty-switch/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "a82945f55770b15b6232f4b70cf10f43ccaeb5e0858b433ad2519a7891818d5a"
+      }
+    ],
+    "UAT-002": [
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "f7f51fef118d4c4aa62089ee7ac1bd20",
+        "cell": "candidate/camera-reset/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "82f830c42975e3beeb890aa53296a95324c19e32cf856f3a122663769b77c406",
+        "observations": [
+          {
+            "reviewer": "Codex rendering reviewer",
+            "verdict": "PASS",
+            "note": "Chromium, 1440 px side-by-side layout. The initial perspective shows an assembled red car with its full roof, windshield, wheels and bumper surrounded by clear space. Top changes to a close overhead view of the selected part. Reset restores the whole-car perspective, with room on every canvas edge and one piece still selected. The framing matches the unselected initial view."
+          }
+        ]
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "030f62e7c83e434c871be121b3b81e23",
+        "cell": "candidate/camera-reset/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "b0bea88e4d2282db9f04376a49734740a3272b914dc00cf3285aacdce515e49d",
+        "observations": [
+          {
+            "reviewer": "Codex rendering reviewer",
+            "verdict": "PASS",
+            "note": "Chromium, 768 px stacked layout. The initial perspective shows an assembled red car with its full roof, windshield, wheels and bumper surrounded by clear space. Top changes to a close overhead view of the selected part. Reset restores the whole-car perspective, with room on every canvas edge and one piece still selected. The framing matches the unselected initial view."
+          }
+        ]
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "3c29494323e04ccea387c2c43717b50f",
+        "cell": "candidate/camera-reset/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "d0469dbb1cc9889baadcedbcca27222dc926951f97a7162930cd9e28850425bc",
+        "observations": [
+          {
+            "reviewer": "Codex rendering reviewer",
+            "verdict": "PASS",
+            "note": "Firefox, 1440 px side-by-side layout. The initial perspective shows an assembled red car with its full roof, windshield, wheels and bumper surrounded by clear space. Top changes to a close overhead view of the selected part. Reset restores the whole-car perspective, with room on every canvas edge and one piece still selected. The framing matches the unselected initial view."
+          }
+        ]
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "dea4af137215483c808aa9dfb7d47191",
+        "cell": "candidate/camera-reset/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "bea89cdf51facdb68e570efaa11cf84d85deed21a1abbf080a1385cf3234ce44",
+        "observations": [
+          {
+            "reviewer": "Codex rendering reviewer",
+            "verdict": "PASS",
+            "note": "Firefox, 768 px stacked layout. The initial perspective shows an assembled red car with its full roof, windshield, wheels and bumper surrounded by clear space. Top changes to a close overhead view of the selected part. Reset restores the whole-car perspective, with room on every canvas edge and one piece still selected. The framing matches the unselected initial view."
+          }
+        ]
+      }
+    ],
+    "UAT-003": [
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "21a9c2c7abf54b1ea1edbe035fac54ac",
+        "cell": "candidate/fidelity-copy/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "21a065aed87484a6cdcf696a035d4cfa10a3291384a0545bddd046bdef3fb286",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "00673abaab75e156568ea6ac74060b391b010cf29148c23fe7699d83aafe0903",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "eadf836f085a4ad4ac27d7a567eb83e3",
+        "cell": "candidate/fidelity-copy/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "43bdb628d5d91836efa311520f305e27c932e40ff2c8a9a91626609ebe9118ed",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "f38712d329f7054f717d6dfe1f57823bb3cdca86f7bf273c1c3d8284a834ab2d",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "7f537a8acc084c989b383718617bbd38",
+        "cell": "candidate/fidelity-copy/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "62a34a63f8c99868b06809aba5a1273e25c8732553282f7fbdf2b156375a9938",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "b176c700a7ddd9e1eaabd8b1d44a11be4c7972ab646dc644ffb9e38ff394413e",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "e81242f281a84d59a0a3f0dca71a6f64",
+        "cell": "candidate/fidelity-copy/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "1e7dc9196840800f9ca1bc38d6d5a759e6f57c3a3edc5724d6472ddb3df67a70",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "73a56af2a188d7344ed5055d5fdb762c5de947adca78d53840effbcd037da63b",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "ed8d43b4fe454822ac857aea7daeb7a2",
+        "cell": "candidate/fidelity-text/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "3410e48b6f0585388b2c5ac31c93bc6fe8b4714c21f44117d1c3e74524e01b97",
+        "parts": 65,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "b05981be0ba1da2d35dce43906b48ae101648e883e567d54b7ada17aca1f2f73",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "105a62b2a46a45d7bf5b66dd72c3ed3c",
+        "cell": "candidate/fidelity-text/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "54e81dbf95b68df5366b3088df1fee8d79ebc5959daa105c4338789beaa43624",
+        "parts": 65,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "8c96afd56c21bd3c09e98717934c481e35b0eb738d8496cfb232fc9e6989e39c",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "116d7d4b66a24789a37776ae1e438267",
+        "cell": "candidate/fidelity-text/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "5e58f4f2dd6c79dd1894abaae3c1007bad18bd72c30d4686f472ac4a8a1f9943",
+        "parts": 65,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "39d303aec1039f51d1e1a2756843145f2d7950c1111554f62ee3a6c7d77afe02",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "ea42bc8ee01f41af868484c1f2cbebda",
+        "cell": "candidate/fidelity-text/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "2276fd210a1a999212867cf37f80d7e218a0b1528db25ff2eda66dd879c76d92",
+        "parts": 65,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "48674eeafb220cb05a93e4f776a29ec4b6a0c06af7bd2cb24f53b0f0d8184d2e",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "136fb861a26f4511a8e90c7528a0c0f4",
+        "cell": "candidate/fidelity-viewport/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "b645c7e4f5af1691ecce90ca66a4119b7bf77fae0d06cf2e2e967dc6d9700ab4",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "342e2ce5679531d96ba639b64ffb55aacc1d7d74f7c8ac927ab20b4268682214",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "55b3e5b3d25948d79ad145ac19d25692",
+        "cell": "candidate/fidelity-viewport/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "99a7d0c71645c4276b749d35123e44bfa5b12efd793a1104c3baf7dcf2ee0c37",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "6b2d468f7c1e91dc5ec3ccf6b2f295d745bfa92f40a17e91353d1d8c5aa0c257",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "ee84941f82be4965a9e21086599a167a",
+        "cell": "candidate/fidelity-viewport/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "6acc08e0bf665b05ad44aec6f20a0b9be339e79c31ca6a511d4ac1192dfec096",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "4526be67fe2d4d4063c2c8faf3f12721dd27503399c8e88a47c2d94d216a3ea9",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "cdeb8544a7d248a78523d51b06130484",
+        "cell": "candidate/fidelity-viewport/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "cc8c8bc3eee4517322da8a7f513c684cbad9cb92699073c5a7461be8aa85c874",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "9fe145530a2ad878ceb151cc621153c1637bdc1f3567dea737d3d8710ba35339",
+        "fresh_picker": true
+      }
+    ],
+    "UAT-004": [
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "3e545afa14234fa19b73c7b500cd5aab",
+        "cell": "candidate/name-basename/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "4019b72ef5058af9032427f88c6192ac9e7c3e90be0736a04eca10f46fd12803",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "f7f41557bd64d08a29f4724ddbec02b407433d991d9e599f9db9672fab8bd8ed",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "9268d5fd0b3243c6b41b5a91eba3772a",
+        "cell": "candidate/name-basename/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "e672bf25aefaf89881d0c79ab0d8a2010381402db5a1b0257bd29722c0952410",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "be48fc6a562cc0292c8b03e9b2ec6f6aca11eb59a477f2895a66efa1c6cf476c",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "fe233f1d644949378b1495f70712a913",
+        "cell": "candidate/name-basename/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "fd6089858083e8f02f807489bb02386967c569093f73f0cfe42d1050f5c14c1c",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "4aa7fd9d6ee42af87ad13b5bce37097ec84f65f9973ccd77c54ec70ba3b3448b",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "224716fddcf640feb86fce7bc908e21d",
+        "cell": "candidate/name-basename/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "f2b8564f41184da41c8151c201f3181cd211dc65ad036375a98be315006cc529",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "0ee6cc2e6d346d7de6fde69fd5addf2f928029042357af902e978aca741ba178",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "fdf130997975472face95440a34154fb",
+        "cell": "candidate/name-ldr/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "9f26f53620cabad10c48bc2c23c33821978b38a88c87659450f6dd8749552bb5",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "23dd948fc89331ef80d1947e7f585dbc93231f97cf4d8822003bc3c8d901f794",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "b0d55c89466c4c848348d8b0ada7c889",
+        "cell": "candidate/name-ldr/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "e2f02dec11b1c2b91567f59f571bc5339ffef2f5258ed6d18cf47bd9be489b7f",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "e70fbb6e50a3d8271c06839e75390747f97cee43f0b8b6e9b1065cab23430877",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "a96763099c6b48ca85c7261d87a5ff92",
+        "cell": "candidate/name-ldr/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "5cffa95413633e8320a2a540bb110eb8f6618fd64562b9e9481d1839ccb02803",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "605a6ac28c63628ed3bdaf4031e4435e07bfab359bb27288e7896c9414548a62",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "02089da8e7334749978e9bef6b9c8875",
+        "cell": "candidate/name-ldr/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "1a625faaad3fb345c26893945a164afef1675a8c6ff3fe2667198205d3b623f8",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "e3263ab3756b90fbc84020dff88d9c4bdce9a4870078a4e8926250025e001e36",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "51ad1d01075a43b6884f76e6421b96a5",
+        "cell": "candidate/name-dat/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "b8dc14dae29526cfbf0b479736b2943692674e8795da8b8f0f5bef801d2caef2",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "2acd73a670dcc689d087d2218f62028572adbb1ac47c2a331ed97498bfe919c2",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "868926b5e63148378fe1a85bbde8047a",
+        "cell": "candidate/name-dat/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "314fcbbf0cc37e2725d7681abbc69717cc92f20210a7e4027959ae93f8b98d95",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "f332be6cfc89703ba3a0fcd5920bae6b02810f38f7a865b56eafb79f039e2a07",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "9d73da974c944bb7b5501580fa38c67d",
+        "cell": "candidate/name-dat/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "3a786f21888d4f5c5de1af138c0342cc0c13c54fee0b46d25307ebe47e0949d5",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "56419b1e09543465da8d8e560d48f5f19dabdf3c7c20830a28b0cb63927d92ea",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "e8e09544ac1547d485c0549b520169ba",
+        "cell": "candidate/name-dat/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "65e00f63b221a72004a209edff6d8a5812d1f9e24477489edfc5b73d935cc355",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "76e48afa4c572406ff9ce18aac3fffd99e5329721276b9d2153659ce3e5e0e31",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "85fd7720a7134302a146fca6d9a7ee77",
+        "cell": "candidate/name-upper-ldr/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "2ad1e8125e4fd2c13f1ee0f4f4252bedf9404907518771ee3d9fc122ffb6764d",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "6e09d3ac615fcef4c7ac10eebc60fa030f92001ce993951e83fe974848f410c1",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "4faa871953b74949ac12052fd50a8a20",
+        "cell": "candidate/name-upper-ldr/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "43cbd2c1d46594e5aa8411154da8b0bf5ae98f92a369aa2074c3e4634edb1e2f",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "610536d867246a358fa15e39d80530c996e69484fc24d54755a7018673b81037",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "c41ab820494d476191452732bd7ea450",
+        "cell": "candidate/name-upper-ldr/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "fd10020092ce77a62c4db0b115d3e548b79df62d125dc1072531a3b5e836ec2e",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "8e3f01f67643e01d4d25c98280467cb16aba50bf86217f1a4eed6303086f58ad",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "8bd977148df74437b4ef7eb4ffe62fba",
+        "cell": "candidate/name-upper-ldr/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "2864938092c676913735dc9894fbc1af6de11e908cf7cdec32557d26d2e19745",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "4f4006e62874148f88f7e4b3e3848dad45b971e013e77d8cdcc1774ee9f77c45",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "4a20d19dc91d4f3994bec74ae915e061",
+        "cell": "candidate/name-upper-dat/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "560d5d22c881b3593e976e6a0a31c6cdb5bfad885da692ec4bc533503dd97d46",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "6ebaee69c5cc2541b90f87cef6fb8897ce4e29bf695f3c6070cfa8ee9be40dcc",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "1ef50f14179b4fea9bc8089a619c143b",
+        "cell": "candidate/name-upper-dat/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "0ef95abaf93a189b9db6d1db60d788f2500b2cf1beec526ff4d4997df19e858e",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "e3f493799f5d9b65a86460ca1ad3b82760ec0e139182e46c59c57b7513513b3f",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "7743f486cf9e4b9b88bb6e31d752ea37",
+        "cell": "candidate/name-upper-dat/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "84d9e29e844e881bc7d6435b0f319b80e6c27f42d71aa77bef45ba519384c6e1",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "d549681fd0b5c2c7f18bf384acaa75c5bdf22555f3db44e8aa2023bd3fed5688",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "3cb487d2e20940f0ad18918743bb48c4",
+        "cell": "candidate/name-upper-dat/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "770c4aecf38a599be525d9b0de244b12ee413e80c35eebd8cc6ddc420baa3410",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "e1a1b28e6d6e3d5544a30ab0b537424dad5b466e7a1b8038df36be12487047d5",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "51c37591175641428cf8cff43392528d",
+        "cell": "candidate/name-space/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "7072fd91bee58c09099243a6f49243810d23f75969e1723b0ebbe06685892211",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "5b71ce02f6bfcb3c8969b26022529891461601e3f14a3e67db85eb04210ea2cf",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "2aa6e1026e92423e9901c163cc2c1c4a",
+        "cell": "candidate/name-space/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "028a9d78d07d43f2ef2278d75c701f9abf840a25b54a706ff971cc35c161ca01",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "87d9f812a9d76f164cb9addbc4d4f48e05a250436b72e9660964432482b2edee",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "e065b565370b45bdb3217f4e8d937b15",
+        "cell": "candidate/name-space/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "3083c512452dc71c24cd6bf04d285ad8778c9bbe5947a14b66d646a1930f02ee",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "1bc6c97cd24d2525039df0d147b96c59c4d54a65984d0c51af9594de241c00cf",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "b795a32b4c5e4523b5ac1089f66ef856",
+        "cell": "candidate/name-space/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "5c8a4b2278a7239d71f63535aa6c9b181cc82834355a96a6c69a0c865c6b6eb3",
+        "parts": 1,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "382d6409987d94e999b64542cf6bc35561accdb303514975e7465925d1a5c10a",
+        "fresh_picker": true
+      }
+    ],
+    "UAT-005": [
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "3745359eb2ff4a60b74555f58e1deefa",
+        "cell": "commissioning/transition-picker-ldr/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "c6f57ccd5691c0dd028359bfa72cf68f035f4c528cbd5c0f921c844e3668f570",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "cad5b86f0e69f0f409a7187b27d750438190b9a783ba19c5dd842d276c0e971f",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "59030f7b927c47499c610e2550987bae",
+        "cell": "commissioning/transition-picker-ldr/viewer/chromium-1440x900/pointer-keyboard/2",
+        "result_sha256": "fcb75c4bcb13dada23299f68975e5c5b9f5d5ba60dba0e869d7ddd1a85fb345e",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "cd29534cadc712f40bec728a659f192830cc3ef59460c074fb25a51aa15095de",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "d941eeb4ab534eb9bffd67ec2c95d0ea",
+        "cell": "commissioning/transition-picker-ldr/viewer/chromium-1440x900/pointer-keyboard/3",
+        "result_sha256": "a1fa458f48293ed1cac580cd039388abbadd7bae7041b18617637c057c19aea5",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "fa2e7198808a5eb664c9ebecce20f1bd323bdd5cc80dcb0bbe9e13a8263eb40f",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "2aa2f2d50c6d4655ac100b2bf0b29c5f",
+        "cell": "commissioning/transition-picker-ldr/viewer/chromium-1440x900/pointer-keyboard/4",
+        "result_sha256": "ebbf2ed2ede71a555a2ef194d73c309461c137342be9d9d70e5d43f6a60d45db",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "0a65df415a199a6c443d14a8e5a9ed235f8f0187abf27430a169de7fe8c46dc3",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "5881be7b2cc245128c34b606a3866bba",
+        "cell": "commissioning/transition-picker-ldr/viewer/chromium-1440x900/pointer-keyboard/5",
+        "result_sha256": "c34ef25b0b1284a5194e46a1c28079c75b070e8b47ea8027f543c3a8f0cd6b63",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "18b58f3968ac562a92bca982cf92c942879690af898d91f2881f005834be94c5",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "c3b9edccd87d4488a2378a1a49f8ba58",
+        "cell": "commissioning/transition-picker-ldr/viewer/chromium-1440x900/pointer-keyboard/6",
+        "result_sha256": "743dfee8941ce6f51aa747d4e893b2892d264decd1a64619a203d155e594e491",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "08075b448e53aba206c2452f98a76f7ce46f62812854cf89b63c2ce9915356fc",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "f08ed9e56dd746d5bb1979d7de9ff637",
+        "cell": "commissioning/transition-picker-ldr/viewer/chromium-1440x900/pointer-keyboard/7",
+        "result_sha256": "d96beef9ff468dbae68780b6b56b2a1a9331c79c56f27950f29c5dd322facf86",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "fbde00e02abc4c11656c13d1fa0ef9b70c12a84b3ada6e2052a8482f0e804724",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "cbb19bc5cac94450aa4608a738cc2315",
+        "cell": "commissioning/transition-picker-ldr/viewer/chromium-1440x900/pointer-keyboard/8",
+        "result_sha256": "3e1a8945f8db1518111460667723ac1ef5db445086a1de7683724e337b5b3fb0",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "1cff625b5b01a72a3bc0d914d6cc5c42fa1052a9790b16fa4983f6f4a17904e6",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "22e1fbb0a7d542e9aea9d6d4a7ec57aa",
+        "cell": "commissioning/transition-picker-ldr/viewer/chromium-1440x900/pointer-keyboard/9",
+        "result_sha256": "bedae519010d79a0083a1df3576d688c2a0060d44426f64dc209671a6e12c389",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "e60afd2dbbdd78556e510690227dbb8fef47e3fc6a3bd3f3b6ba472222531f41",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "b50c2a0e7a4e4c2c87e796d67c6d0ecb",
+        "cell": "commissioning/transition-picker-ldr/viewer/chromium-1440x900/pointer-keyboard/10",
+        "result_sha256": "41ae25a6b47afbf9487304fbd7aa23d3d14a44d4a6bfe7cd6cb338cbe196dc0c",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "2f00f99fd7579467124153622f56eed4a52f3747b9491f5e046874f6c2cef96d",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "54fa99045ff24f798267c9f8fbb7772b",
+        "cell": "commissioning/transition-picker-ldr/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "a9d75cd0a2b70ad71f794821279c4c19a1ebad75af37a40e3a8e8910ad731fd3",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "9fa34a42ffdd1a961b4f13b386729b69f846f1351ed23f6a9a2d0f186a76926d",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "92880d0a26984e98b610bad7a62d4fb4",
+        "cell": "commissioning/transition-picker-ldr/viewer/firefox-1440x900/pointer-keyboard/2",
+        "result_sha256": "448ec0b4e40cc5fc3bf81dcaffdd9317429c9fd78e650d7c04cc206edd8700ef",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "c1d99c793d10c6b04bc9944ff3f01a2e8704ef476b17ea2f50c0f6be8e6efb05",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "7be0294e700843f09cf1c02b54f130f9",
+        "cell": "commissioning/transition-picker-ldr/viewer/firefox-1440x900/pointer-keyboard/3",
+        "result_sha256": "251afc49e47663c8cff9400698248389fbd2b4fbfa7763e041af500445e7bcbf",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "dd892947fdb081b067ddf8ee37d74ac867b25263ce19447de5748301d0b72b53",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "3e3cc108b25c45bc90fd8faa4b387c85",
+        "cell": "commissioning/transition-picker-ldr/viewer/firefox-1440x900/pointer-keyboard/4",
+        "result_sha256": "0f4d80948e922e9ac4d5d1832b83458b3766c9489232651d1e2bee6bd21c01f4",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "90e33306f289be5edd212a94c9f503262d35894522bf1c7200604cdd30b63fe4",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "d395963ccac04eb89c34b7cbeb4a9aff",
+        "cell": "commissioning/transition-picker-ldr/viewer/firefox-1440x900/pointer-keyboard/5",
+        "result_sha256": "e18bdf583ea413b4867220e78f5e58b7a83291456b8ba713e08c32864124bf71",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "f3d57ee5c7dc476f5e53a15bc547b561cec13eaae93df084e06e8b7c7fb59aeb",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "045b0a9c5ae0482ab97c2816db7f1863",
+        "cell": "commissioning/transition-picker-ldr/viewer/firefox-1440x900/pointer-keyboard/6",
+        "result_sha256": "4647629d7070d5ecee5c0eee2f67bb0cd522a0761119826fe55663b09c13d2ed",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "5dd6108852f7283b67b371d2c99f4711dc0116fdd2354b3fb9af5d79572f2c65",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "d74fb8c126864feb9a39b687ed3b06b8",
+        "cell": "commissioning/transition-picker-ldr/viewer/firefox-1440x900/pointer-keyboard/7",
+        "result_sha256": "84360db8c6b4928449d65aecaba83cd63859b7491af933f3d8e83715fb141ccc",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "9b8b25823fb256c303482974ef91d536d2d120151b0251f5877d6bb68afb2b33",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "3d996edb6ccb4e169b87efd40b534bfe",
+        "cell": "commissioning/transition-picker-ldr/viewer/firefox-1440x900/pointer-keyboard/8",
+        "result_sha256": "2f67072cf13d50b437d520398915346214fc10c7ded195746b4193fe5af57319",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "f5645e60103409b71b5971a9404bdeae2841ae055138ca4be55e089d74146acc",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "7df68f2012cf41fb81d77b04e61533d2",
+        "cell": "commissioning/transition-picker-ldr/viewer/firefox-1440x900/pointer-keyboard/9",
+        "result_sha256": "5e5809aba79cf8c58d5b0a8cece2713add44a62487086f6990d3bc899a7ae7ca",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "49ea69a1dd6a39b5a3a084ba78b2641b2631c6e5754e164cdfb1e45e6616a5bd",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "c2548aef3af04a74921eac4a5f47e8c6",
+        "cell": "commissioning/transition-picker-ldr/viewer/firefox-1440x900/pointer-keyboard/10",
+        "result_sha256": "c33ed6cdd56982c398ace162c7c84bfd6ded0fa50048160becbd3c12b5e490df",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "8661b5e8464ddc28215009e6ebf3d7f15a57a56d89f2b78cf09783e60a451f92",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "c443c0c0bc31435ca82261317686efd7",
+        "cell": "commissioning/transition-count-ldr/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "e38ab47ab5f54ac1c2e6a2b4190aeddcf373aec9fcb773c7a87a9ee7b839529f",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "53dad5a39ca81a31f106dde33f8a4b672751039ad8d602503651e9d6e8862bb6",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "20b3912f5d064896a7ef14ad5d1c0dfe",
+        "cell": "commissioning/transition-count-ldr/viewer/chromium-1440x900/pointer-keyboard/2",
+        "result_sha256": "1efff964d27ff584c95e63bbcb0abad5c7965c5edf98f6954ec53cd9e52d9fb5",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "502f6ae7a1e08c23f646fca67503b0380d2cd7abf60b62a04f649b3b700572c6",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "957b52dce3e44f8aa978e4478dfc1628",
+        "cell": "commissioning/transition-count-ldr/viewer/chromium-1440x900/pointer-keyboard/3",
+        "result_sha256": "8e3bad5ad9edea749ff8db869ef1ab3c5a9115cd4eda234d5f6ef7cbd740872a",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "86dd75755bc77debd238bb8ad4d391dfa52ad35355065c32c0c921767032776f",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "ce5945fd8c294b2ea75519bbce79c8fa",
+        "cell": "commissioning/transition-count-ldr/viewer/chromium-1440x900/pointer-keyboard/4",
+        "result_sha256": "d2a8a980840af544f45d000d6a5317006a4f1d736c8fa80f3af6d70280418b75",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "3e9be2ba7c1b831aede321518e53137f8fa8b093bc87e68686fa47804b5f08aa",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "07816dc4d23442aba428ffff05bb30b4",
+        "cell": "commissioning/transition-count-ldr/viewer/chromium-1440x900/pointer-keyboard/5",
+        "result_sha256": "ad35d9bad050bb9370446a2eb61a9137ed2db210e99dacfd5416eb9b4b7a93f2",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "55d0bbea0e3e32ddeaa665a18b2ba6cd4459a51369c243f9c53050f902cb947b",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "cd0c83ac9a7d4e28b0943460a924ce1c",
+        "cell": "commissioning/transition-count-ldr/viewer/chromium-1440x900/pointer-keyboard/6",
+        "result_sha256": "56d7e0df67541a3bfe905ccde0213dcd00e6a2603cf9d244f27f28a9241722b8",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "8cab771f20171b3bc347484660ddb7068b1db8affb90a5be5c9eb0622c34e24b",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "6a96df439b9a49d592607d1329d39c6c",
+        "cell": "commissioning/transition-count-ldr/viewer/chromium-1440x900/pointer-keyboard/7",
+        "result_sha256": "bcda95c3b3de74f6a94b5cc270a96941b040a3d5e8695c9d97a42dc78e279139",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "9caaac7fd37158e597586a7408ab9f14be6dc7265943372262fe79e276df5d0a",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "41b200b4a4ec4a0387d27811d269f909",
+        "cell": "commissioning/transition-count-ldr/viewer/chromium-1440x900/pointer-keyboard/8",
+        "result_sha256": "c2925e3c7055a5e969a1a8b2659f2a436d8649b24a92a64d18e4f1ba8dd92ebc",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "ef6a4e5bd138882930b919fdbf0b35dcf4b031e0ffc06cee76b75e37edd08cc1",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "1688678a4772459ab887ef4d73875535",
+        "cell": "commissioning/transition-count-ldr/viewer/chromium-1440x900/pointer-keyboard/9",
+        "result_sha256": "04cd710ddda089be71fe790cddc3f632ef35e5ab16fb77ab11a7a5ea8f0867a3",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "a11433cce28a00373fc9bf2f70d1b742c0a4820050aa718467a945b1a03eed11",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "3b81417607084a25957b1b97dde1ec3b",
+        "cell": "commissioning/transition-count-ldr/viewer/chromium-1440x900/pointer-keyboard/10",
+        "result_sha256": "44452805d8432e89540a82b4e4bb4510fea33b445e098093d31b9173d0f4cd48",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "0a20a179181b05a181a56fd2b4b1e47d060c6e7e48b6ccd2e87d85cbc1c36086",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "4824275c39434de7b2dcbc97414daa9a",
+        "cell": "commissioning/transition-count-ldr/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "77f748a4eb13cc8d115084e4848c1251f3b6e89d81950b7cc0c14fa947a91767",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "037482beb222aa85fc0eb261e60307e48eea4775cedd27e64e4bff20f5de68b0",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "17f511f9ce0a4534b752e413df33a809",
+        "cell": "commissioning/transition-count-ldr/viewer/firefox-1440x900/pointer-keyboard/2",
+        "result_sha256": "59b814dc53a33af87004eca8f3b8ead415450cbdefbd57c37a3345e17e3dce6c",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "ce691e97403b48da458b021702a24481d20efb610b7d80a5e2f016eeffd0dda4",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "44ef99209a594e4487508d1c0330901f",
+        "cell": "commissioning/transition-count-ldr/viewer/firefox-1440x900/pointer-keyboard/3",
+        "result_sha256": "50dcbf3cd840d569269417eae0552b8da2a3505caa7fe625089bc1b6e5886201",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "c13bbc78de44c88fe1663b3aa4fbd667002babc8050d62797ea9ff33368f8bcc",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "5e7a2b96be4e4fcba5acfb4af008d437",
+        "cell": "commissioning/transition-count-ldr/viewer/firefox-1440x900/pointer-keyboard/4",
+        "result_sha256": "4384ddd8407af0fdde5bff12ca86aacd80e6b81e1267d85b849ef597c34d21f9",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "380b1c44417cf55126e1801bd83237b37cc63052af1409dadb4b5ff05647be82",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "531f43ce2b5f4bd58d4d8aa78bd1cd5a",
+        "cell": "commissioning/transition-count-ldr/viewer/firefox-1440x900/pointer-keyboard/5",
+        "result_sha256": "7fb8668a0e619067d588a79527cd3132a35d0d01df88d7fec065fcc82261f06c",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "740ff1edb423257255082ff7b5477b1d4b7b02fed5a9f2edffb989809bba20d3",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "3795a16d58bf40bf85d5d6bb0f36e139",
+        "cell": "commissioning/transition-count-ldr/viewer/firefox-1440x900/pointer-keyboard/6",
+        "result_sha256": "461b3922dd5de6d4165dab95c81a0196d03fd01529731c6dfd0409edacfc9565",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "34eae3d4956e018f0b66160385170d238225349cfa5be431b5ef48239560a1d3",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "ce845414943a4775838b450e217184ae",
+        "cell": "commissioning/transition-count-ldr/viewer/firefox-1440x900/pointer-keyboard/7",
+        "result_sha256": "fdbd9913a7814fcf6b045cd72faaabdc11963b71db73cb0bcbe2c215108ecf8b",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "9b8bbc776bd25a39d19b4d198c6dbcf0dfaaa739c8598dfd1afcebe43fa59ace",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "e610f673aa39495a950582efa84c6015",
+        "cell": "commissioning/transition-count-ldr/viewer/firefox-1440x900/pointer-keyboard/8",
+        "result_sha256": "882494fc530e480a974cedb5474dcf1f8049f2c554718f53b82e5405b591f797",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "0fbf663d9d9f7e4e5a9386c7c921b2aabff3fe4553c71d0c040e9b987a78d9a8",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "c14e120ceb2e46329282560c89106b8b",
+        "cell": "commissioning/transition-count-ldr/viewer/firefox-1440x900/pointer-keyboard/9",
+        "result_sha256": "c7ddddac34f06d010ced0c025a0b3d5406a89b15373295c6409540c077a015e7",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "7513bcb7a8ea1580405c3cb53ba4fc5625223a9bdc632f296404e9dff231ef89",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "6b0dfa59002b440b89bd9975813e3438",
+        "cell": "commissioning/transition-count-ldr/viewer/firefox-1440x900/pointer-keyboard/10",
+        "result_sha256": "4706852b41da32c59a86ca60ecbfcedc57655dbebcaf6ea9a60f0adb8f9b95de",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "7d316207f0e3a14535f7b7ad7bb916652a5b6cb10d4f6d869f2c19912853e1d7",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "e49d05caf646487ba7cef7f92020d48e",
+        "cell": "commissioning/transition-settled-ldr/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "f61c9192a7326d233858fa9cab391a863744f3afdaaf0c2f0929388d92d16b7b",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "4ab2a397a779d165c404f0bb3dd903fde87cf9eb3ae1dea00db157805f561b8e",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "26beaf905bb742548361ebe14062e9b4",
+        "cell": "commissioning/transition-settled-ldr/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "31bebbb82cc9386d19aa47820f90050d03f5f2e639b5d3dc0da63d860e32326a",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "d572b612fc71fe012b6e6dac49e5b09b09ab609574bc80761821a3a1a85e9185",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "8c3f51fbce0741d39b9838e938d16a02",
+        "cell": "commissioning/transition-barrier-ldr/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "6ad0a9286f3b378f7c9d71a0735f7a4242241ae705f6409a79f3a68f4b16eadd",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "81a4311d0da290f18bc91abc130c35ce815b889e116b2f2b61cb3ed422e00632",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "bef2e9b42f914ea9b1e5999193fec253",
+        "cell": "commissioning/transition-barrier-ldr/viewer/chromium-1440x900/pointer-keyboard/2",
+        "result_sha256": "9e02b01fa5f4a8b4457e44accedc5102744455f2fc9d62940715cc10845ffcd4",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "8e47cef20619517173549d2d7e271dc6fc34636855efff2748e799f6ab728d0f",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "71ba8022acdb4d2987e8c2a6178b285a",
+        "cell": "commissioning/transition-barrier-ldr/viewer/chromium-1440x900/pointer-keyboard/3",
+        "result_sha256": "e2d87eb795f8e7b10a0617d04cfad43b0d195603922cf8e6d40e9e617423301d",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "60f9f767de82375b41dfc236bdf9b9b970dde68b9677015597e6b5675f772ecf",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "1765cecc30b7469cb27714f910fe9e4f",
+        "cell": "commissioning/transition-barrier-ldr/viewer/chromium-1440x900/pointer-keyboard/4",
+        "result_sha256": "e2e1344c4542b3cea6b6809a504c10cd3a77aed858e763f85f2f8b8bcd1253c3",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "2e8b8933a9f560c26aaa5258399c30d787915b0ad6d0a1a09fb32557708015e5",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "a915ec4fa2e7458ea7c1cdc55917e288",
+        "cell": "commissioning/transition-barrier-ldr/viewer/chromium-1440x900/pointer-keyboard/5",
+        "result_sha256": "a6bd816e2c5ca33c7f22a3cae1521ba9320f8e4a5e44d862de41b0fc85c14b34",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "61bc1ed5a7024f1bf8f5e6be9974d4e0314a119c118a58c28412620cca918871",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "b3392f74b5d440848ac9bc0d20a0f68a",
+        "cell": "commissioning/transition-barrier-ldr/viewer/chromium-1440x900/pointer-keyboard/6",
+        "result_sha256": "20c0a4918b3dd3373bfe0274c5d780cf34764c7bb530d0560932d897931c1d53",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "ee760bf12ac3ed062ddc4ad314cb67db69d9e059dbefa20320a043070db93088",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "a8a0bf43036a4b58b8b828e9c3df0b0e",
+        "cell": "commissioning/transition-barrier-ldr/viewer/chromium-1440x900/pointer-keyboard/7",
+        "result_sha256": "c72ddc2996b595c776eb6186f4c4660f145a9291f739eadb157dc38369a592ea",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "6872e04062cec25d5f448e14ebd1dcf1aad1132b5b57ee400335ac229972ba11",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "d8224b361cfb455296000b905c2f0360",
+        "cell": "commissioning/transition-barrier-ldr/viewer/chromium-1440x900/pointer-keyboard/8",
+        "result_sha256": "fdb4b353893309dfaf0761961dd304bf41b1c8f915122349ebab30a199cb19cd",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "58420a6779d339d14841412002a48f9dec572d5854abd92aa8d75b922515c762",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "d525babd09e64445b8c153fc46e78f31",
+        "cell": "commissioning/transition-barrier-ldr/viewer/chromium-1440x900/pointer-keyboard/9",
+        "result_sha256": "afc22a6378320e9991efc5590158b30b9e4dbb4040e0f98e81e4abaacc2d1558",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "a322e8b41a2926d624d44a36b2fa7ef3765a500093505b42d19965a203d8352d",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "ddcd5a84b17c49a1839f4572cd9efeff",
+        "cell": "commissioning/transition-barrier-ldr/viewer/chromium-1440x900/pointer-keyboard/10",
+        "result_sha256": "d6c42c2a7cd0d00c4c7125e1c89031d5ddec1d66e14b439cdfd43466e2b407e8",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "9b7a253b85cba9e60be2839d60ac260747c0e8a3adefc325b7bc185dd755a185",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "5b64932446fd4a85a4fef57e5cb473db",
+        "cell": "commissioning/transition-barrier-ldr/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "8b79bd8fd98cf357ea44226074fd6ebe320d67686f543cf69d159c0e2ad858b1",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "b415b34d8e653903ef35186aead7b87bf623ffd817dff681ed11f4fb64017e76",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "680be085d1ff468d8060f54805120d39",
+        "cell": "commissioning/transition-barrier-ldr/viewer/firefox-1440x900/pointer-keyboard/2",
+        "result_sha256": "feb40c4a0e734974629f7ee5c9f06f3b47660e78887016a6b08c8e1452124241",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "66586f738539ccc4f0c1ca1cd2e15ca2316dca00f90ba4edc2f546f93220f311",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "e1e2d5ee12d24cd883736c6115c9772c",
+        "cell": "commissioning/transition-barrier-ldr/viewer/firefox-1440x900/pointer-keyboard/3",
+        "result_sha256": "9fb1cb322ba4ed64ff6bce5cf242ee672613087cc126fe86fcdfa5560d31c5f7",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "af5d88a8217510c4cce2bd7e7238e0bac6fa12ce28437cca716dac73e46a8995",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "683689c71922435caeac43dcd93441d6",
+        "cell": "commissioning/transition-barrier-ldr/viewer/firefox-1440x900/pointer-keyboard/4",
+        "result_sha256": "b1cedaf53f10f3c925c496bd81cb81695c021508bd8b61517a830fe0ab7c8556",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "051621efad9a58408b7938b931a83c088043b8cefb87bb5dd87fa9cecac781a9",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "166efc39ead4445f9bc7ac38c148fe4a",
+        "cell": "commissioning/transition-barrier-ldr/viewer/firefox-1440x900/pointer-keyboard/5",
+        "result_sha256": "66bd9dee16e8992aaff223d543bbba7e57c760e600e9481fef6ee14af5f57b84",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "7f186b0a7bd94789cac82f7c16ff397706747dc0bb6163552dfc492eaefa1f30",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "a64aa398881f4f18af9b64cbcff70bdd",
+        "cell": "commissioning/transition-barrier-ldr/viewer/firefox-1440x900/pointer-keyboard/6",
+        "result_sha256": "8c940e7fe6e464b7004cb5dce5de118757061b96e63e31b137ab2584c0bae018",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "53f12181ca598303dc398f9ebf3d9bf6a0b107046516e466b4d4e6680f6eb45d",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "bed3d5f30f5b4c268d9f6b51d62714b1",
+        "cell": "commissioning/transition-barrier-ldr/viewer/firefox-1440x900/pointer-keyboard/7",
+        "result_sha256": "4d7beeebe52b2bd93760f86dc93957677b8f21c4832e7838a860d8ce17aee651",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "a3031656762cf466e65dfcc65ecf1daa2661eaa69908f84a704f3adf7e2d34d5",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "9c0df954ba7b496da1b511896aedbe0a",
+        "cell": "commissioning/transition-barrier-ldr/viewer/firefox-1440x900/pointer-keyboard/8",
+        "result_sha256": "9b1d4ac4cbe59c34bb5e03ba7ed1c03acf6d7aa85f07b22b8b085dc29b4835da",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "e65fb0aa17466465f8c78e8b02ed298f0244f5f9ba2c155e0206eb4ad3bcdf71",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "f1a429feb9a2418db495642bd2997ebd",
+        "cell": "commissioning/transition-barrier-ldr/viewer/firefox-1440x900/pointer-keyboard/9",
+        "result_sha256": "ccd2e828aac8fe53a4031861b24edfe20007759f08cc27542d08ba6bbe28f53e",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "18b84ac25c40dd7ec92fc9803c8ca615fb5c64132099dc423f37a8c02a0729fd",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "04febaee1bd4418bb691afafb8390efa",
+        "cell": "commissioning/transition-barrier-ldr/viewer/firefox-1440x900/pointer-keyboard/10",
+        "result_sha256": "a500f0effb654db4412ed833f82d75e9590468ecd6d31b141e4ab301dedbd2de",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "15513214a6fd45c832ba7c74d685af8a13673e50e1308cb3d7477ac6d6978140",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "dd64cb81077646d2a991ea81f987b25d",
+        "cell": "commissioning/transition-picker-dat/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "a84d83e321f1c0fe56515f129d27e88b455bfa0b404444350a8763c7b6d1509e",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "974abe093d41cba2412cc3caa903e6e7dd5af9ac5a24116582d0056064f5f8b0",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "150753fab9444db49e2300d85c010d31",
+        "cell": "commissioning/transition-picker-dat/viewer/chromium-1440x900/pointer-keyboard/2",
+        "result_sha256": "c893b8e3b33e6767eaf9ba36e380bc73b86fdbae081c621c7b6059118d75b463",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "2d4e30314545c627a6dc5bd45903529986aeb5764b3bc42d6e2d83676d14e91b",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "ba3c5da6662f4943b6ea0e7db048d464",
+        "cell": "commissioning/transition-picker-dat/viewer/chromium-1440x900/pointer-keyboard/3",
+        "result_sha256": "ef672766485ccfba9d22884934a21efdb7f4375ea224e42ba7df52c36362ce20",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "eedfdcba0afb1d55c283faa07ce6a9c6586630ae584f7241f8a18192380a73e8",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "b4283ca1e9284f1798e43dc83a4ea4e9",
+        "cell": "commissioning/transition-picker-dat/viewer/chromium-1440x900/pointer-keyboard/4",
+        "result_sha256": "eaf45bd229087673686bff3790e115eae8b488e827a9a21c40be7a61472b5a75",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "a989af05bb5537ddddcb58df310e94ba26dd1a44bd032bf0de14f7456787d7fa",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "03c344d7101c44afb3d4b1002c7f61f3",
+        "cell": "commissioning/transition-picker-dat/viewer/chromium-1440x900/pointer-keyboard/5",
+        "result_sha256": "ae8965fe84371cf443282d27aec11938461bb1e9003d8155078d622ad34d4341",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "a33d1074f14887471e99512e56221fa30d0db7e05b10f0db582b3a14fd541434",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "4074c264d8934d7e847033dc53f2da53",
+        "cell": "commissioning/transition-picker-dat/viewer/chromium-1440x900/pointer-keyboard/6",
+        "result_sha256": "b650f00232d20662189ba53041552df191a2d8315989c8ae941a23141a7de694",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "589126c3ed2ce60f99e6448d9901b6a85e37b439fa5bedfcb28693b4d0b796e0",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "e4ca7475bd2b4b83a86f851b43c0d712",
+        "cell": "commissioning/transition-picker-dat/viewer/chromium-1440x900/pointer-keyboard/7",
+        "result_sha256": "e95f937ab2950d09bcc2c554426eb732da0b9d53f140f04ada23ac5520ff5236",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "d2321cd38ecff4206c9c56c3d4d9d7760b56f316da8e78efd38b6cc0f8cc4f41",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "7fbe38823df44ca3878c2ee0dac543e2",
+        "cell": "commissioning/transition-picker-dat/viewer/chromium-1440x900/pointer-keyboard/8",
+        "result_sha256": "3167e0df32b746f60def4c5da450e54aad123450d3b4c9e3984621ff17c336ad",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "d8c77efe000997f2891479d1208b80ea0b3cd1504db6845991b1d45d5f8e69aa",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "6f73cb5be89042a986910bace215e93a",
+        "cell": "commissioning/transition-picker-dat/viewer/chromium-1440x900/pointer-keyboard/9",
+        "result_sha256": "afa0ccc51f966ca0909696769889fb8318792cf844fa528e2eb3ac077f4270fc",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "0b147b0c7f7e8b22e1eeca56523449567667c1384f367aea35e7852c8e4aa615",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "67daa6ac4c8c428aac924a509292e420",
+        "cell": "commissioning/transition-picker-dat/viewer/chromium-1440x900/pointer-keyboard/10",
+        "result_sha256": "5177592052e8aca1d079dfde01275c2797c19171ebf2cb3e3064a66c7aa6fcb6",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "46261780e448565484243b94086462e9b8386b79d508c9e5da45a49796fb8859",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "b48bbaaaa4194ae1ab8e962c18cd9577",
+        "cell": "commissioning/transition-picker-dat/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "33f9e2a1a6f9fcfa87e7460a2dced731e79a526ef75585891a537b1c0ec4c57b",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "a76df79decd1749e5edc453ad0381843beb26de03bf1a4eca392f1fa9699d35c",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "068ccf27bcac4f398b1bd4171f84f1bf",
+        "cell": "commissioning/transition-picker-dat/viewer/firefox-1440x900/pointer-keyboard/2",
+        "result_sha256": "de7e41a26b1f7f788009a59bfd2abfe680f5cb2a9d1538919f95663fa1bf0490",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "ed8c9d9fcfec8ee4afd2b8d208565acd6ac099328c479bb4198f0977c1e4e008",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "163260357f35499bac5b6bc1dc06598a",
+        "cell": "commissioning/transition-picker-dat/viewer/firefox-1440x900/pointer-keyboard/3",
+        "result_sha256": "ef4392b8f079fbe717074f5405fb5972c35de89fb28600c7621965f1f5e2e6a2",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "0854def4be150fd5d7ae039d478636aeb91188b795860b2f37e8c5b4f286aab7",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "d557af1294a54fd3b83fcf9276882a66",
+        "cell": "commissioning/transition-picker-dat/viewer/firefox-1440x900/pointer-keyboard/4",
+        "result_sha256": "cc19d3775ec36ed9a25cf7b5236ad1c12e01630f684771f2eeb0af8a739f8931",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "c89c2e017c9f31adb644fdc4a3bfb671c51beb621db0260267b8f58ceb39352e",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "4b69c39387d548d9ac3cb012b6c99b69",
+        "cell": "commissioning/transition-picker-dat/viewer/firefox-1440x900/pointer-keyboard/5",
+        "result_sha256": "ee24242840132dacece5b7bb596f429538d846afef2c019c864e5ce6747e2d4e",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "a9bbbc27f00416a6de3a51844c392157f9ace4e8ae2603c4d230f526eb28ad48",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "b8c391dec8af44c3be7450a4758abd17",
+        "cell": "commissioning/transition-picker-dat/viewer/firefox-1440x900/pointer-keyboard/6",
+        "result_sha256": "625bf3231b60e62a5aa050a68e49d67451073c6ba3dcf2fdb5d38c55d770db26",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "ce945f784df8826407dbc57c41a805451c5df03cc950ff3f6d24907c883c47e3",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "a9864deebe514802a08bf539a266013f",
+        "cell": "commissioning/transition-picker-dat/viewer/firefox-1440x900/pointer-keyboard/7",
+        "result_sha256": "4018867b6c594512b56717509a94063302c4fe15d4b61ae7ea1094774cfb96d7",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "74a371ae68f3b975ced2c35024ae2bd906d23352a2989c57c57bbfe16a335fb5",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "6610209ed8ee44af8e19c2a363d07649",
+        "cell": "commissioning/transition-picker-dat/viewer/firefox-1440x900/pointer-keyboard/8",
+        "result_sha256": "9f84950f7534d4db65151aaeb8ff12d5d49d1385b555961aa8ae1fd3a2cea0f5",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "a1650651fd0866d791eddedeab716149691ba43a71de915a2a265e1ab93befe9",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "f9a946d123ec4f4c88f90151336dbb4a",
+        "cell": "commissioning/transition-picker-dat/viewer/firefox-1440x900/pointer-keyboard/9",
+        "result_sha256": "0ce14ae345f9d77a83a4bff760a3127858d2aad1e9a4d26a5005b30b8f462d91",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "ef7c65fb13fd354bd21b39b56b1aa6fbce5f2e897cd2f3f08a59b69049cd1090",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "5f60b9bfd87a4e05bb0530255b53d37e",
+        "cell": "commissioning/transition-picker-dat/viewer/firefox-1440x900/pointer-keyboard/10",
+        "result_sha256": "9eb7f2812e0dda9c998ede239daa326305c182734b42665e6c2ea4b007c26e75",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "15873ea007eab90d9263560b72c656dac1ad4ad01ec9347cc9ded80621b7ed12",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "27e1d8919d954f87bfaa0618bb2630a3",
+        "cell": "commissioning/transition-count-dat/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "17963696776bd9617a0d9eb9836d0bc1311a0e270e73b990e3e1218d164a3b38",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "c90e948e5fbbd278351da0a5b819d35b4561700c89f79faf312ef24ddd1ac5fc",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "7fa7e1adc03947aa925a6f7ee890f45d",
+        "cell": "commissioning/transition-count-dat/viewer/chromium-1440x900/pointer-keyboard/2",
+        "result_sha256": "e17f53b576239ed119d14e5a160cdc81f7f295d8882d36a4cee5ab812eeca0c3",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "e3b3970393728f5ff035a4dde9039e47349b46d3ff9c8a463c85770909dfdf92",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "ca5136263a8e47a3a8779e30593d6ca1",
+        "cell": "commissioning/transition-count-dat/viewer/chromium-1440x900/pointer-keyboard/3",
+        "result_sha256": "e8d193a52d9a03472522277bc4864efd9dab5e39cba3439f23d5dc719f8a3c38",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "13c873a9e41110ef6c69b0a8f811a5e19000614b948df47928f2371bd3850d78",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "05d7b3afda0e4eafa7ee83537ba3183d",
+        "cell": "commissioning/transition-count-dat/viewer/chromium-1440x900/pointer-keyboard/4",
+        "result_sha256": "5255ccc8ec1e31bbf63e329bb67035a90a69d921016217e6c60c1d90a32e813d",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "5e75181b179cfb096b72c130f87472d91c94f201c980f39b404d14dd9735fa30",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "11f7d146340e45e39ae54316c492f85a",
+        "cell": "commissioning/transition-count-dat/viewer/chromium-1440x900/pointer-keyboard/5",
+        "result_sha256": "7e4e0bf997a1df3bd3845d6ede91deae0005b7f68286bc925d250e8ee8e6837d",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "047bfcf7571bb08f8dfb8b34953de7e0cb256fee916ed098d9a6434cec43e8d8",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "91ad222a4449492f803783c8d874d574",
+        "cell": "commissioning/transition-count-dat/viewer/chromium-1440x900/pointer-keyboard/6",
+        "result_sha256": "d0bb11b9cc2dfffa849467e524ef9a6e0cb4785dff228ca62972626b035bcafc",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "5b3cc98462f703f6877ec9cb40f5f7772a2f21e5e48249fd8529eb16c93b41be",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "3681e031e01c48dd8b56888cf4447042",
+        "cell": "commissioning/transition-count-dat/viewer/chromium-1440x900/pointer-keyboard/7",
+        "result_sha256": "4e880f0e1955b1038086c229b403059d7eaa5f0f7fc3a428081e8daeae9354cc",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "3bf7a471f7bd649d91354d74603ce8697015d72348769b034992a0dc23f1ba8d",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "24c992589985480f9166c10206c0f2e9",
+        "cell": "commissioning/transition-count-dat/viewer/chromium-1440x900/pointer-keyboard/8",
+        "result_sha256": "df6fa0a3644a95ce1d09a5a1a671bd9c4d70052413d26da352a5a81f6745541a",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "7e30ae47a178668a6285124fb3e90e3f4fda99dfe8b2336b2d224fe790db171f",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "3fe0a33416ca4b849b35e93ff1f78215",
+        "cell": "commissioning/transition-count-dat/viewer/chromium-1440x900/pointer-keyboard/9",
+        "result_sha256": "fbe0988f57c2279878df3db4946d340f6fedca08fb3e5ef6addbddf2fa05d0ed",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "40a49a76da9694616531357c2f3d6d21aabcc1d1d82428a23101950311ddd069",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "6285ed9e2cd749dea90adc4b1343a6b5",
+        "cell": "commissioning/transition-count-dat/viewer/chromium-1440x900/pointer-keyboard/10",
+        "result_sha256": "4d6486c6c1fe0e5b3dc27bdce1d54263108285b66c8ac264c245b64df0bcee55",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "3f966be0be3186432d49f80360efb1597353cd6a59933d64ce0f58df60b0cdb2",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "cb8a934008cf435dbbf9ea4e12b35cf5",
+        "cell": "commissioning/transition-count-dat/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "148cdf39a0358e18e4f9fcbc444fb1c587956b45bef247212747ac017755ead0",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "7af69e346be315eddde705190ea58dec2a188fc6dba7b2cbe0d854ee02173b18",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "0786a85479fa4e84a32da858deed4e30",
+        "cell": "commissioning/transition-count-dat/viewer/firefox-1440x900/pointer-keyboard/2",
+        "result_sha256": "603dd7f4f2d7e249669d5a5992eefbae7e9120d599f701a534e15c397a8ebab9",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "43ccf8ef1a9905077dcfa513cd70322501e68e58275f204809b627c79639e436",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "c98407999e6144d98dce2211056663fd",
+        "cell": "commissioning/transition-count-dat/viewer/firefox-1440x900/pointer-keyboard/3",
+        "result_sha256": "deff6fca830e4cc1b80d2fb4a2386a88e09cb0698d7f12468365e0997fb0a8b6",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "d02e011d884e3b35717250428e936ba3f206413dab7a122a948df486740d5330",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "07ea219df94c4253acfe93546ced4d0b",
+        "cell": "commissioning/transition-count-dat/viewer/firefox-1440x900/pointer-keyboard/4",
+        "result_sha256": "119e14287e09ab712b9b6261dbb040cfadbc3a08d5fc3aa2a4bb615e04282ed6",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "2ec4b7ef61dda8617fb55243dab82c4810c25ecbb560f221b9a933b29a0a1f95",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "88852243281b4171871409f9e293f7ee",
+        "cell": "commissioning/transition-count-dat/viewer/firefox-1440x900/pointer-keyboard/5",
+        "result_sha256": "58a3a44001d951af657be4b523596155219465661347d58263ffea3231694f47",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "042d4ebd04aad6e886d9db61b125dcab4e4d7126d3e797204e3bf97dc70db19b",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "76e32e8b926741849e0eee19b1e0d3c6",
+        "cell": "commissioning/transition-count-dat/viewer/firefox-1440x900/pointer-keyboard/6",
+        "result_sha256": "9777d325a60305180fdcd8ff4b530ecebdee3f78c8ec78c47816356106b8830a",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "205f704c6706cb6967bd78d1eceeb9c4553a891f558efea037d4341cf891c2f2",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "71aebbd37d014bd192496ca29101d3aa",
+        "cell": "commissioning/transition-count-dat/viewer/firefox-1440x900/pointer-keyboard/7",
+        "result_sha256": "4285cccc58a54362f55c21ef2989c2303d91aaa84942ed3bd5536e304eadf718",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "2416719e5b738e91b5a591a11bd0c28d5feba96d7055169961ebb15fb88e1c85",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "e97342f9e55f4a94bc1e2c808e389527",
+        "cell": "commissioning/transition-count-dat/viewer/firefox-1440x900/pointer-keyboard/8",
+        "result_sha256": "3aaf39a7d0dd94c953fe6149355ebe7b165b4cd64556db0abf9089795e19ab37",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "5ba916bcfe5aa7c1f07146e6afd13ce0f98c32c41100ba40eb23da59b3a2c681",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "3672d243e5744e5ba9e2e8e4c0721fe8",
+        "cell": "commissioning/transition-count-dat/viewer/firefox-1440x900/pointer-keyboard/9",
+        "result_sha256": "e5612cb00878de1012a7dc3a72a9cbbf89b00877b8d4b244c693e0c6da32f1c6",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "c49a56c6a89b5cfa87a1b889be30f99286723bb208c2db522ce49d08f004c759",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "9ab5a57322d944e38c860c6c176cdf98",
+        "cell": "commissioning/transition-count-dat/viewer/firefox-1440x900/pointer-keyboard/10",
+        "result_sha256": "06013bf5b2167839b1b43947b38d34e8cd5cf778f0c75bbc500092671dece8f0",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "d4dfe33f0e387bc2a372a7d7951b567f5f82a99f6cc7508b878c03f921b48c28",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "4e3dc1828684475380ea3a4874f463ca",
+        "cell": "commissioning/transition-settled-dat/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "24c7314ef9f911ab2d8ad97d3700977ea25048536ca1629c5ef1599d48287c27",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "b9d75f517e8ca6dd0a34cad7fee2582416eeb1c5e13e4116843595203f28dee2",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "b1a46805a6a84475a3476de54f4533f5",
+        "cell": "commissioning/transition-settled-dat/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "3c7ef74018d808982cf2654f594c935c997448a26c1df9d72022b45dd18fe2ad",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "d18cd9dfcfe96a346be6dc27ba1521764cfe06f98a7aaf10be7ec68964791359",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "8173fe7208174802b7e13643afaa616f",
+        "cell": "commissioning/transition-barrier-dat/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "6ed0e0aa175f17d28c79aa8067d41cc22fb7c28678c8f9cf85c3c0e36e13fc5c",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "399d8b02fb18bd63aa5d3d5b658dc846e9836318098c962c46ee2830108ccb0d",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "74be03c3983b4c6089d20b619a6aa63c",
+        "cell": "commissioning/transition-barrier-dat/viewer/chromium-1440x900/pointer-keyboard/2",
+        "result_sha256": "3a670876025719af3641ca8befdaafd6456652f479825b21b25bcef8a5dbe9d7",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "871768a4cad4eb33ff79836c097ab0a80fd3aa7a5c5be3b147277dbcba0cf4ea",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "947c9a01333845549867f590f3997583",
+        "cell": "commissioning/transition-barrier-dat/viewer/chromium-1440x900/pointer-keyboard/3",
+        "result_sha256": "7b4839b7892e8ce8e04dc79ef8a430a85e4cef2f6e8f4a2f4f64845980eff142",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "0a7ac67b00d7394a98990d4caf79c4c7eb50d00670157df156b4095fc776c27b",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "802f7364dbe34641a79f63e81b01a480",
+        "cell": "commissioning/transition-barrier-dat/viewer/chromium-1440x900/pointer-keyboard/4",
+        "result_sha256": "95830dc6f70de9f1d57ed417176297d62a712eb6922c46a764a86824182f1f4e",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "d748834139ccccd854f3d7eaad7f1e91a1a4c1ed676327990d6f490a47415416",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "b3c1c2543bc64695884e1edb1c1c0062",
+        "cell": "commissioning/transition-barrier-dat/viewer/chromium-1440x900/pointer-keyboard/5",
+        "result_sha256": "24a319c9c20a5f799fcc9f3f78967ae30b9470a4da9737e53a7f6cfa54d3d03f",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "7f9133751e4cb97b955cbaf20f71735378247680211233652cc2a8d81bc78481",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "6fbb46d49ca84b47a0ac3b619ceaddda",
+        "cell": "commissioning/transition-barrier-dat/viewer/chromium-1440x900/pointer-keyboard/6",
+        "result_sha256": "a70104ef86178034da56a23473529d5ff44928a545c1c68b7152e1ea9a1349b2",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "146bcd942432aa0821bad989e920cf53e765f276fbb03d5f49d1236b171f3bb8",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "7b2e37812e614ff0886a0f4f324be1df",
+        "cell": "commissioning/transition-barrier-dat/viewer/chromium-1440x900/pointer-keyboard/7",
+        "result_sha256": "06cd0b95f2505f777bcfd282e300f7c3a8d25d4239de1becc914147b78451150",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "28d1b22dfd8fafb9aedc3e4ed560e1cc0fda68cda5cd7f911d0316cae6329282",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "195e4dcd41374e9e87336fc54c02d661",
+        "cell": "commissioning/transition-barrier-dat/viewer/chromium-1440x900/pointer-keyboard/8",
+        "result_sha256": "847cc303e93b7fa2c72f0fdba9c6c2619630628c4ef9dc9bf084a4b975b105aa",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "6024ae4c6df26a2eb2cebe99c1f5275f9723753107f0f07656015cccd60468c5",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "1c3aad62c0554c8093a4f29dd8bbc14b",
+        "cell": "commissioning/transition-barrier-dat/viewer/chromium-1440x900/pointer-keyboard/9",
+        "result_sha256": "09ffb604e5a2de1b393095fb01bfc1c4fa4a0e00a8133e95b2bd532d582cb2a8",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "ac2f7847239775147d5ae348798857cc8029ecffe0959e4580c86f98166d02f8",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "71c53cfa97544ed4aef8465a5c42014d",
+        "cell": "commissioning/transition-barrier-dat/viewer/chromium-1440x900/pointer-keyboard/10",
+        "result_sha256": "e494f0b316b08e87d3dd4bdd19875c397665a5a06532e1dab83158de0a6953be",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "de68664736a722b40274c527dce6ccbd4c0818155d320be2cbfd65c4efecb73c",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "dd858825df0448c79d86ed3edb0bcd4d",
+        "cell": "commissioning/transition-barrier-dat/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "ca1f75d2df3baec0271c84a04adb350bbdaf6a544d7cd3ff32febfbf6e23a3a1",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "f6e9034a0beb24c81f914cc83241f1aaafbd08090fbb4467f56acbdc3796bf92",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "3b4931e3ee9b41c387e7701dab51e226",
+        "cell": "commissioning/transition-barrier-dat/viewer/firefox-1440x900/pointer-keyboard/2",
+        "result_sha256": "6ab4359cca020214edcda751e3fb0d60a7f3f8f7fa7e90212e9d3f6b08f82100",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "0e6b7b54879c3b59b7eb12a6a90a7554a35cf481e15256172a17f073d86ee1cd",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "2f9c1f062c4b40b2b4afcb89b983082c",
+        "cell": "commissioning/transition-barrier-dat/viewer/firefox-1440x900/pointer-keyboard/3",
+        "result_sha256": "f0bcc72e549dff0d56fe18efd18384ce191d7a0554f725087ef347a698edf2d3",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "78a98a4ad1e3236142a672c6dff4a18a30dca901d6a768c24cdb9174de87b60a",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "3e7573ed9a054b3b855c8fbd2ee14b47",
+        "cell": "commissioning/transition-barrier-dat/viewer/firefox-1440x900/pointer-keyboard/4",
+        "result_sha256": "8540f810b80b33c0d2fc87bf04f6241c5d79321cd34197509d7d2c32e6023fe2",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "6fc1024be516b74993937f9a8872ff79bbcb5a06492d75dcdd489e76690f9068",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "17e1ed8bf99c44fcb6ffd62c02848644",
+        "cell": "commissioning/transition-barrier-dat/viewer/firefox-1440x900/pointer-keyboard/5",
+        "result_sha256": "3468defbeed2b5c2a2f070a8431dc421573cf2fc6376c9b9d7ac6695a74efe60",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "93f01670cbdc0982f1cb0981a77f8a80b982481b40f43a0bfe01e31da46f47ee",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "b8de4831109f4beda88512ace8f1ba56",
+        "cell": "commissioning/transition-barrier-dat/viewer/firefox-1440x900/pointer-keyboard/6",
+        "result_sha256": "fc4c8392379c8686fad1e755104a5e5d98ceedef4fb1ba109edf15f0cfa791fb",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "a02a0e9dee49dd729ee5ed36c3c62d4508cb6e1c3a81b54368e6ed422f79f691",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "a3747b97e4ac431e8c315aace562277c",
+        "cell": "commissioning/transition-barrier-dat/viewer/firefox-1440x900/pointer-keyboard/7",
+        "result_sha256": "5a527172d0e7f9fc2d994c64a697ce11925736e6d0e86c7627862e6942cbb9e1",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "7f2db6d1ed7093424a20a0d19f568dbe12d474ebb99ab894196c3fae6230068e",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "b73b3b1885b544d68984b698c0b25720",
+        "cell": "commissioning/transition-barrier-dat/viewer/firefox-1440x900/pointer-keyboard/8",
+        "result_sha256": "530d6e1dbe3ab6b3288439afa1c203ed9a5893b150fc009757981b1f766c924e",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "8aa9ff15ccf0f9be631d1c2c112f0c83e5330e33b3028b53529568a8becf435b",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "c4e0fdba71694eebb4c03fdb647b6b69",
+        "cell": "commissioning/transition-barrier-dat/viewer/firefox-1440x900/pointer-keyboard/9",
+        "result_sha256": "0d0156de362bade62172570858ac07cbf703735e01211db4df4041df65e30e3d",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "8e466ed05a213e07c606b8f42393c1239b1e99098ede36b7864839ea11b60f9c",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      },
+      {
+        "run": "20261127T213057Z-6b635b49",
+        "attempt": "bddbb51b27e747fe9166848897494825",
+        "cell": "commissioning/transition-barrier-dat/viewer/firefox-1440x900/pointer-keyboard/10",
+        "result_sha256": "0d0f5d0335f20c5ab3272d939df4a34472d68cffea51444085b06d1d18da1d81",
+        "parts": 64,
+        "steps": 63,
+        "save_http": 200,
+        "saved_sha256": "c6496eedeee246aaf42eed7e7d3647b1fd171ed7e3aaca4b9c49df1709fb3d64",
+        "fresh_picker": true,
+        "save_guard_observed": true
+      }
+    ],
+    "UAT-006": [
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "111f421db76b49ef9f19ca9a0c4b6d65",
+        "cell": "candidate/editor-empty-immediate/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "f48ad25ccb33d10c3b076ee6440e440e3fa82453dcb879098bd3fb0076ddf468",
+        "parts": 0,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "77c232742491453597e24cb41ade7a36",
+        "cell": "candidate/editor-empty-immediate/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "762e43a6169797985ba3e15060f695289af77161fb8b32e67e46232f1fd31aa6",
+        "parts": 0,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "a91d7e72d3b5436e8784ff87b6f81784",
+        "cell": "candidate/editor-empty-immediate/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "ce81b0fc3e469cb0caa73eaf3aa3efa27db33e9f344866bf358800d41901e424",
+        "parts": 0,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "48cd2ab53cd2469196aa0942c798c4bf",
+        "cell": "candidate/editor-empty-immediate/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "95030c3dc3b3e9b6d769ef7f36a6738df9f089475c587c66d019a2565c9cfde6",
+        "parts": 0,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "5f697a008d274fc1b45b1866a8999246",
+        "cell": "candidate/editor-empty-settled/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "fd5f69b6fa3cb37ab45e7377b4fa54bd62ac169f67b0c9be7321777360b23509",
+        "parts": 0,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "398ede37f19d4fa4830f28cae12aefca",
+        "cell": "candidate/editor-empty-settled/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "cf92b0ee72d7bb00823cc62f6ce025a48445dc443bca10c03f63fe56745f798b",
+        "parts": 0,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "b88dea60aa5048aaad0cca5c0e25a549",
+        "cell": "candidate/editor-empty-settled/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "166dbadc87e8fd974a487946ec77134bcab6209f9a2e9dcc544c20dd8660f3fc",
+        "parts": 0,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh_picker": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "eb5aa7c2365741bd9b44661b5c2b89e9",
+        "cell": "candidate/editor-empty-settled/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "b1d8c28d0065dc1302a54f930c5583550e78e150298e4009a26cbc1c513c892b",
+        "parts": 0,
+        "steps": 0,
+        "save_http": 200,
+        "saved_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fresh_picker": true
+      }
+    ],
+    "UAT-007": [
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "eb40e8eaa6284985a56fe4df9d65bf82",
+        "cell": "candidate/reverse-load/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "eda947f8a3402248c0e76842f717cb4e31c71a4897e9b6fa05bad139a073398d",
+        "pending_viewport_edit": true,
+        "same_document_undo_redo_and_cross_document_isolation": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "dcfa3af4b34d43609b2fcac47f5f5fac",
+        "cell": "candidate/reverse-load/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "64c0a73e188bd32853dcdb887429168ceea4a8de2de2dbf40ad6f27b9f8f88d2",
+        "pending_viewport_edit": true,
+        "same_document_undo_redo_and_cross_document_isolation": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "1f8b7970c7d2451e85ec14e24e278924",
+        "cell": "candidate/reverse-load/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "7d43a551f159300221de7c9f6fa5dbdf09d74d81e594dfca7930f96bfffd7285",
+        "pending_viewport_edit": true,
+        "same_document_undo_redo_and_cross_document_isolation": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "fb102811af8244e5bd1b9edd1ed1ac2c",
+        "cell": "candidate/reverse-load/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "8a74ac9686f33452fa5efa2c6b968c502c70475950a9a6f3c36c4f1d1f2ec82b",
+        "pending_viewport_edit": true,
+        "same_document_undo_redo_and_cross_document_isolation": true
+      }
+    ],
+    "UAT-008": [
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "c5e53639897b41268707c539bb69d1ad",
+        "cell": "candidate/pending-save-edit/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "d7f54241e84e9fbaa9ddf18eab7639137c61a9c59c2ecd81aaaff49efc0c2b62",
+        "first-reopen_sha256": "9bbc01d88dab854c19a71411de259383f1bfbdeb182e4dbc2578fb7b48d75c07",
+        "second-reopen_sha256": "2e0c9f70f16cd590a383c48ce76908e21f94aae623fe4e888f280830df9ee836"
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "b775c130aa684c32bcdd66dfc73b9e10",
+        "cell": "candidate/pending-save-edit/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "45ac36ff971b1b5ddf31ea9fc8240ad7812ff911e85e287d0a58f457d3e0146a",
+        "first-reopen_sha256": "9bbc01d88dab854c19a71411de259383f1bfbdeb182e4dbc2578fb7b48d75c07",
+        "second-reopen_sha256": "2e0c9f70f16cd590a383c48ce76908e21f94aae623fe4e888f280830df9ee836"
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "32d6854b0f914bb996725b21f7ca7955",
+        "cell": "candidate/pending-save-edit/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "48d6d6d2426b3133efcb0a4ec3f5d28e6223ff70c562f054da7acdc6b800157a",
+        "first-reopen_sha256": "9bbc01d88dab854c19a71411de259383f1bfbdeb182e4dbc2578fb7b48d75c07",
+        "second-reopen_sha256": "2e0c9f70f16cd590a383c48ce76908e21f94aae623fe4e888f280830df9ee836"
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "b9e5240ea3ec414d96b19676cb1ba8b6",
+        "cell": "candidate/pending-save-edit/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "4e9f28d4fa32eafe468962c923360526d1bccfebeab08781f8fb44078d966cba",
+        "first-reopen_sha256": "9bbc01d88dab854c19a71411de259383f1bfbdeb182e4dbc2578fb7b48d75c07",
+        "second-reopen_sha256": "2e0c9f70f16cd590a383c48ce76908e21f94aae623fe4e888f280830df9ee836"
+      }
+    ],
+    "UAT-009": [
+      {
+        "run": "20261127T211812Z-fa11c612",
+        "attempt": "46ca38fc1c9c41179bcbc6252fa121a5",
+        "cell": "installed/package-errors/installed/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "4e27a0b4532e9c04d4d5601c1199e725bd00cbac2b05d3f0316b599fb5e0c528",
+        "tarball_sha256": "bd5980ab90df06639663bc1944568526f3611fb73bec43e6e4bd834af88e3f75",
+        "diagnostic": "Cannot start LDraw viewer: Port 60809 is already in use. Choose another port with --port or PORT."
+      }
+    ],
+    "UAT-010": [
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "680cbcff86cd46c08def3cb9b368b4e1",
+        "cell": "candidate/dirty-switch/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "8c65f2326d537ce13c87ee8c6f2886c94bc0af2f7082d91880e3a718fe0a67f8",
+        "browser_errors": [],
+        "dirty_switch_cycles": 3
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "bb762522313242cfb077f49c9e9bf2e5",
+        "cell": "candidate/dirty-switch/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "c85164e0578952acbf32b9d577e56c7147c242c7961b9c393a916d26bbce97a9",
+        "browser_errors": [],
+        "dirty_switch_cycles": 3
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "8daa99808aac4565b4f1161f4f0ba4d0",
+        "cell": "candidate/dirty-switch/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "58331234707e82649ea0083f540b63000d076e113893a71653a86d520a2f4073",
+        "browser_errors": [],
+        "dirty_switch_cycles": 3
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "b050ab9429934ac4aefa048deb32959f",
+        "cell": "candidate/dirty-switch/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "a82945f55770b15b6232f4b70cf10f43ccaeb5e0858b433ad2519a7891818d5a",
+        "browser_errors": [],
+        "dirty_switch_cycles": 3
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "eb40e8eaa6284985a56fe4df9d65bf82",
+        "cell": "candidate/reverse-load/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "eda947f8a3402248c0e76842f717cb4e31c71a4897e9b6fa05bad139a073398d",
+        "browser_errors": []
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "dcfa3af4b34d43609b2fcac47f5f5fac",
+        "cell": "candidate/reverse-load/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "64c0a73e188bd32853dcdb887429168ceea4a8de2de2dbf40ad6f27b9f8f88d2",
+        "browser_errors": []
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "1f8b7970c7d2451e85ec14e24e278924",
+        "cell": "candidate/reverse-load/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "7d43a551f159300221de7c9f6fa5dbdf09d74d81e594dfca7930f96bfffd7285",
+        "browser_errors": []
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "fb102811af8244e5bd1b9edd1ed1ac2c",
+        "cell": "candidate/reverse-load/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "8a74ac9686f33452fa5efa2c6b968c502c70475950a9a6f3c36c4f1d1f2ec82b",
+        "browser_errors": []
+      }
+    ],
+    "UAT-011": [
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "a6185c7da25148a9b83674e132aa41ca",
+        "cell": "candidate/selection-toggle/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "19960fc4ade955158718a807b995c43185379e9b0b07643f8379e702b8b26fe5",
+        "observations": [
+          {
+            "reviewer": "Codex rendering reviewer",
+            "verdict": "PASS",
+            "note": "chromium-1440x900: The before and after frames contain three separate red, blue and green bricks. The gesture log shows 1, 2 and 1 selected after clicking red and Shift-clicking blue twice at (558, 444). After the second Shift-click the only Monaco selection decoration belongs to the red 3001 at x=-90. Select All, background clear and Escape complete with zero selected and Top disabled."
+          }
+        ],
+        "remaining_highlight": "1 4 -90 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "fc1106de3f2f4d87b31913ad6a332a95",
+        "cell": "candidate/selection-toggle/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "b8e1183c6afc3e1a051100697ffe802de43c1749dc94f7d4ebfc2976ea740c5a",
+        "observations": [
+          {
+            "reviewer": "Codex rendering reviewer",
+            "verdict": "PASS",
+            "note": "chromium-768x900: The before and after frames contain three separate red, blue and green bricks. The gesture log shows 1, 2 and 1 selected after clicking red and Shift-clicking blue twice at (454, 226). After the second Shift-click the only Monaco selection decoration belongs to the red 3001 at x=-90. Select All, background clear and Escape complete with zero selected and Top disabled. The immediate post-Escape screenshot still shows a blue row tint on the red placement. Clearing that tint after the last paint was not asserted."
+          }
+        ],
+        "remaining_highlight": "1 4 -90 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "9cde8855e55a470bad5feed4bfa38490",
+        "cell": "candidate/selection-toggle/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "ce85f7921bf3150214f05be354e3f4664df5545d9d054b457c8ce85ee9f7a116",
+        "observations": [
+          {
+            "reviewer": "Codex rendering reviewer",
+            "verdict": "PASS",
+            "note": "firefox-1440x900: The before and after frames contain three separate red, blue and green bricks. The gesture log shows 1, 2 and 1 selected after clicking red and Shift-clicking blue twice at (558, 444). After the second Shift-click the only Monaco selection decoration belongs to the red 3001 at x=-90. Select All, background clear and Escape complete with zero selected and Top disabled."
+          }
+        ],
+        "remaining_highlight": "1 4 -90 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "db5b3e71d16e4b24863aa7016719cf4f",
+        "cell": "candidate/selection-toggle/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "e9892dd6fe2b7950236631f20a1d4327671f33116012b520595d8ec961f0bdc6",
+        "observations": [
+          {
+            "reviewer": "Codex rendering reviewer",
+            "verdict": "PASS",
+            "note": "firefox-768x900: The before and after frames contain three separate red, blue and green bricks. The gesture log shows 1, 2 and 1 selected after clicking red and Shift-clicking blue twice at (454, 224). After the second Shift-click the only Monaco selection decoration belongs to the red 3001 at x=-90. Select All, background clear and Escape complete with zero selected and Top disabled."
+          }
+        ],
+        "remaining_highlight": "1 4 -90 0 0 1 0 0 0 1 0 0 0 1 3001.dat"
+      }
+    ],
+    "UAT-012": [
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "4c3a067a9627499e85c0341d8bc70c58",
+        "cell": "candidate/fault-starter/viewer/chromium-1440x900/pointer-keyboard/1",
+        "result_sha256": "67e0a2f1b7ceb46e9fc65b1236cd85fb9fe5a598e3eeadd9a477b35cc4c9320b",
+        "observations": [
+          {
+            "reviewer": "Codex visual review (AI)",
+            "verdict": "PASS",
+            "note": "In the right editor panel the red Service Unavailable alert names scenes/default.ldr and the Retry button is legible. Save, Save As and Reload are dim, the editor is empty and the canvas shows zero pieces. The restored left canvas shows the complete red eight-stud brick. On the right, default.ldr is selected and the intentional edit is visible on line 4."
+          }
+        ],
+        "attempted_writes": 0,
+        "retry_status": 200,
+        "intentional_save_status": 200,
+        "fresh_reopen_exact": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "dc8df49b453b4c97bc7ce99736f70418",
+        "cell": "candidate/fault-starter/viewer/chromium-768x900/pointer-keyboard/1",
+        "result_sha256": "dc71f95074ce1c6666a040d6dd8e1a024532d3e35b69cabd6828d697157c1ad7",
+        "observations": [
+          {
+            "reviewer": "Codex visual review (AI)",
+            "verdict": "PASS",
+            "note": "In the stacked layout the empty canvas reads zero pieces. Below it the picker says Select a scene, Save is dim and the path scenes/default.ldr and Retry button are fully visible. The recovered upper canvas shows a whole red eight-stud brick. The lower editor shows default.ldr and the intentional recovery edit."
+          }
+        ],
+        "attempted_writes": 0,
+        "retry_status": 200,
+        "intentional_save_status": 200,
+        "fresh_reopen_exact": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "a735bcaf2ec9468abe20b73158b335f8",
+        "cell": "candidate/fault-starter/viewer/firefox-1440x900/pointer-keyboard/1",
+        "result_sha256": "b04040ead320be5582c088d3b80a15b8b67f0ead604556fb2ea6243d60699b2b",
+        "observations": [
+          {
+            "reviewer": "Codex visual review (AI)",
+            "verdict": "PASS",
+            "note": "The empty right editor shows the full failed scene path and a distinct Retry action, with the file controls dim and zero pieces on the left. After Retry the left canvas contains the entire red 2×4 brick with all eight studs visible. The right file label is default.ldr and the saved recovery comment is visible."
+          }
+        ],
+        "attempted_writes": 0,
+        "retry_status": 200,
+        "intentional_save_status": 200,
+        "fresh_reopen_exact": true
+      },
+      {
+        "run": "20261127T211811Z-07906f4c",
+        "attempt": "e169ce125401479396a26e44de6757b1",
+        "cell": "candidate/fault-starter/viewer/firefox-768x900/pointer-keyboard/1",
+        "result_sha256": "fd3ff4afbf13d51ffdcc1e5f25cbc7ef13bd9fe2e3bdf566b054d948e2a85097",
+        "observations": [
+          {
+            "reviewer": "Codex visual review (AI)",
+            "verdict": "PASS",
+            "note": "In the stacked view the blank editor and dim Save appear with the full error path scenes/default.ldr and visible Retry button. Recovery shows one complete red eight-stud brick above the editor, with default.ldr selected and the final saved comment visible on line 4."
+          }
+        ],
+        "attempted_writes": 0,
+        "retry_status": 200,
+        "intentional_save_status": 200,
+        "fresh_reopen_exact": true
+      }
+    ]
+  },
+  "settled_controls": [
+    {
+      "cell": "candidate/transform/viewer/chromium-1440x900/pointer-keyboard/1",
+      "attempt": "bc9c306542344167803d0343e74aaa1f",
+      "execution": "PASS",
+      "outcome": "PASS",
+      "observations": [
+        {
+          "schema": 2,
+          "attempt": "bc9c306542344167803d0343e74aaa1f",
+          "cell": "candidate/transform/viewer/chromium-1440x900/pointer-keyboard/1",
+          "target_build": "local-d2f44f28-fe2afcc36830",
+          "fingerprint": "57d5fa581cb7650056309577f9d04a076381f269ab1ca1c89ccbce3ed45c5555",
+          "result_sha256": "2987fccbeac76d2e99571b2fdc43d62ea0a41320b0b5363fba16393cd9cd8020",
+          "utc": "2026-11-27T21:22:17.658814+00:00",
+          "reviewer": "Codex local document reviewer (AI)",
+          "verdict": "PASS",
+          "note": "The selected brick has its studs on the side. Its three intact source lines identify red color 4 and 3001.dat, with the full X-quarter-turn matrix. The selected part panel shows Y and Z 10.00 and RX -90.0 degrees. The title marks default.ldr dirty.",
+          "findings": [
+            "UAT-001"
+          ],
+          "artifacts": {
+            "rotated-source-and-brick.png": "5b1ac8a630c815cfbeadd7ff621cc077624e6efe47c51037ae0d1e999e57c438"
+          }
+        }
+      ]
+    },
+    {
+      "cell": "candidate/transform/viewer/chromium-768x900/pointer-keyboard/1",
+      "attempt": "e4ba4ac7421d424199a308350a532351",
+      "execution": "PASS",
+      "outcome": "PASS",
+      "observations": [
+        {
+          "schema": 2,
+          "attempt": "e4ba4ac7421d424199a308350a532351",
+          "cell": "candidate/transform/viewer/chromium-768x900/pointer-keyboard/1",
+          "target_build": "local-d2f44f28-fe2afcc36830",
+          "fingerprint": "57d5fa581cb7650056309577f9d04a076381f269ab1ca1c89ccbce3ed45c5555",
+          "result_sha256": "756ae23a87aa66e18e683fa20d5e2d580e3dd5d7adea0b3e14d5d409b6eb4ca1",
+          "utc": "2026-11-27T21:22:17.859297+00:00",
+          "reviewer": "Codex local document reviewer (AI)",
+          "verdict": "PASS",
+          "note": "The selected brick has its studs on the side. Its three intact source lines identify red color 4 and 3001.dat, with the full X-quarter-turn matrix. The selected part panel shows Y and Z 10.00 and RX -90.0 degrees. The title marks default.ldr dirty.",
+          "findings": [
+            "UAT-001"
+          ],
+          "artifacts": {
+            "rotated-source-and-brick.png": "e9a7435ab2a72f841ee8a41573d74bb5d3e73484f8c6d2c31b671d2227c44aec"
+          }
+        }
+      ]
+    },
+    {
+      "cell": "candidate/transform/viewer/firefox-1440x900/pointer-keyboard/1",
+      "attempt": "201806c1620544fd82cc08d76773e59e",
+      "execution": "PASS",
+      "outcome": "PASS",
+      "observations": [
+        {
+          "schema": 2,
+          "attempt": "201806c1620544fd82cc08d76773e59e",
+          "cell": "candidate/transform/viewer/firefox-1440x900/pointer-keyboard/1",
+          "target_build": "local-d2f44f28-fe2afcc36830",
+          "fingerprint": "57d5fa581cb7650056309577f9d04a076381f269ab1ca1c89ccbce3ed45c5555",
+          "result_sha256": "2dce1b5461fd876a259e9030f80aeddfb2d0204001bb43f5e4efac5d8fe1cab5",
+          "utc": "2026-11-27T21:22:18.076819+00:00",
+          "reviewer": "Codex local document reviewer (AI)",
+          "verdict": "PASS",
+          "note": "The selected brick has its studs on the side. Its three intact source lines identify red color 4 and 3001.dat, with the full X-quarter-turn matrix. The selected part panel shows Y and Z 10.00 and RX -90.0 degrees. The title marks default.ldr dirty.",
+          "findings": [
+            "UAT-001"
+          ],
+          "artifacts": {
+            "rotated-source-and-brick.png": "484905966c9a6bee193ea4a9a6f799e9be7dfa81db595709e8bab17b29c658ba"
+          }
+        }
+      ]
+    },
+    {
+      "cell": "candidate/transform/viewer/firefox-768x900/pointer-keyboard/1",
+      "attempt": "3ea91da4416f4a18a9297fe5d087546b",
+      "execution": "PASS",
+      "outcome": "PASS",
+      "observations": [
+        {
+          "schema": 2,
+          "attempt": "3ea91da4416f4a18a9297fe5d087546b",
+          "cell": "candidate/transform/viewer/firefox-768x900/pointer-keyboard/1",
+          "target_build": "local-d2f44f28-fe2afcc36830",
+          "fingerprint": "57d5fa581cb7650056309577f9d04a076381f269ab1ca1c89ccbce3ed45c5555",
+          "result_sha256": "10b2a747c68c91b4d5589a3baa7733b10422029d6606544080a553c065ac031d",
+          "utc": "2026-11-27T21:22:18.304278+00:00",
+          "reviewer": "Codex local document reviewer (AI)",
+          "verdict": "PASS",
+          "note": "The selected brick has its studs on the side. Its three intact source lines identify red color 4 and 3001.dat, with the full X-quarter-turn matrix. The selected part panel shows Y and Z 10.00 and RX -90.0 degrees. The title marks default.ldr dirty.",
+          "findings": [
+            "UAT-001"
+          ],
+          "artifacts": {
+            "rotated-source-and-brick.png": "a8ed7b00e887f0be61a4363f3d8c5f1ade5343141d85dc2e27ec89a2aad9b943"
+          }
+        }
+      ]
+    },
+    {
+      "cell": "candidate/dirty-switch/viewer/chromium-1440x900/pointer-keyboard/1",
+      "attempt": "ca28f0858d4d4debadeab4a8e29e1580",
+      "execution": "PASS",
+      "outcome": "PASS",
+      "observations": [
+        {
+          "schema": 2,
+          "attempt": "ca28f0858d4d4debadeab4a8e29e1580",
+          "cell": "candidate/dirty-switch/viewer/chromium-1440x900/pointer-keyboard/1",
+          "target_build": "local-d2f44f28-fe2afcc36830",
+          "fingerprint": "57d5fa581cb7650056309577f9d04a076381f269ab1ca1c89ccbce3ed45c5555",
+          "result_sha256": "f94dda25b7285580a567057bb3a1b09808a16bd5dd4579e634083952f2fcf47b",
+          "utc": "2026-11-27T21:22:17.754880+00:00",
+          "reviewer": "Codex local document reviewer (AI)",
+          "verdict": "PASS",
+          "note": "The discard control restored the clean default.ldr filename and its full three-line source with a single identity red 3001.dat record. The final canvas shows one upright red eight-stud brick and the counter reads one piece and zero selected.",
+          "findings": [
+            "UAT-001"
+          ],
+          "artifacts": {
+            "discarded-edit.png": "0574bae04e61fee0c2c760ec3787575f8a9ac6e13191a1bc87bfcdce62408cc8"
+          }
+        }
+      ]
+    },
+    {
+      "cell": "candidate/dirty-switch/viewer/chromium-768x900/pointer-keyboard/1",
+      "attempt": "1090f7e7629b4827b1e66a82077545f9",
+      "execution": "PASS",
+      "outcome": "PASS",
+      "observations": [
+        {
+          "schema": 2,
+          "attempt": "1090f7e7629b4827b1e66a82077545f9",
+          "cell": "candidate/dirty-switch/viewer/chromium-768x900/pointer-keyboard/1",
+          "target_build": "local-d2f44f28-fe2afcc36830",
+          "fingerprint": "57d5fa581cb7650056309577f9d04a076381f269ab1ca1c89ccbce3ed45c5555",
+          "result_sha256": "a7dcb3262f40538bf8d1789fd753daa33906cffcd79029a5a94599d650057c15",
+          "utc": "2026-11-27T21:22:17.972789+00:00",
+          "reviewer": "Codex local document reviewer (AI)",
+          "verdict": "PASS",
+          "note": "The discard control restored the clean default.ldr filename and its full three-line source with a single identity red 3001.dat record. The final canvas shows one upright red eight-stud brick and the counter reads one piece and zero selected.",
+          "findings": [
+            "UAT-001"
+          ],
+          "artifacts": {
+            "discarded-edit.png": "fa2f98d93cf370866897411d71804fdaca9d82e797c9543756b61bb8c5527190"
+          }
+        }
+      ]
+    },
+    {
+      "cell": "candidate/dirty-switch/viewer/firefox-1440x900/pointer-keyboard/1",
+      "attempt": "bdb44bc9239d4c7fbf01f58f20b25c53",
+      "execution": "PASS",
+      "outcome": "PASS",
+      "observations": [
+        {
+          "schema": 2,
+          "attempt": "bdb44bc9239d4c7fbf01f58f20b25c53",
+          "cell": "candidate/dirty-switch/viewer/firefox-1440x900/pointer-keyboard/1",
+          "target_build": "local-d2f44f28-fe2afcc36830",
+          "fingerprint": "57d5fa581cb7650056309577f9d04a076381f269ab1ca1c89ccbce3ed45c5555",
+          "result_sha256": "b7c24e9fba65a1ae819920c6eb624984a10884cd31826f7e3a8474edb1b3bbae",
+          "utc": "2026-11-27T21:22:18.185275+00:00",
+          "reviewer": "Codex local document reviewer (AI)",
+          "verdict": "PASS",
+          "note": "The discard control restored the clean default.ldr filename and its full three-line source with a single identity red 3001.dat record. The final canvas shows one upright red eight-stud brick and the counter reads one piece and zero selected.",
+          "findings": [
+            "UAT-001"
+          ],
+          "artifacts": {
+            "discarded-edit.png": "cf459afd1b56cc7c2d93f2f25cce4e39955128134a23ad86974caff3c0695e9a"
+          }
+        }
+      ]
+    },
+    {
+      "cell": "candidate/dirty-switch/viewer/firefox-768x900/pointer-keyboard/1",
+      "attempt": "12fdd4f4f3944081a9d7e601f2ea32a1",
+      "execution": "PASS",
+      "outcome": "PASS",
+      "observations": [
+        {
+          "schema": 2,
+          "attempt": "12fdd4f4f3944081a9d7e601f2ea32a1",
+          "cell": "candidate/dirty-switch/viewer/firefox-768x900/pointer-keyboard/1",
+          "target_build": "local-d2f44f28-fe2afcc36830",
+          "fingerprint": "57d5fa581cb7650056309577f9d04a076381f269ab1ca1c89ccbce3ed45c5555",
+          "result_sha256": "21a5bcbcfefb6314e3b95ece57cf2afa793fb0dd2f179e72fa396ffee4c94a9a",
+          "utc": "2026-11-27T21:22:18.402103+00:00",
+          "reviewer": "Codex local document reviewer (AI)",
+          "verdict": "PASS",
+          "note": "The discard control restored the clean default.ldr filename and its full three-line source with a single identity red 3001.dat record. The final canvas shows one upright red eight-stud brick and the counter reads one piece and zero selected.",
+          "findings": [
+            "UAT-001"
+          ],
+          "artifacts": {
+            "discarded-edit.png": "2d756a29e78a57cd6d3ccc629a17ee8e105b1c444470e196e349c4a73cac7c4f"
+          }
+        }
+      ]
+    }
+  ]
+}

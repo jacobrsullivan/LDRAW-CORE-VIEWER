@@ -1,0 +1,444 @@
+[
+  {
+    "zoom": 1,
+    "tab_sequence": [
+      [
+        "BUTTON",
+        "",
+        null,
+        "Move"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Rotate"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Scale"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Reset"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Select All (1)"
+      ],
+      [
+        "SELECT",
+        "",
+        null,
+        "Select a scene...\nCAR.ldr\ndefault.ldr\ndirect."
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Save"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Save As"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Reload"
+      ],
+      [
+        "TEXTAREA",
+        "inputarea monaco-mouse-cursor-text",
+        "Editor content",
+        ""
+      ],
+      [
+        "BODY",
+        "enable-motion underline-links",
+        null,
+        "LDraw 3D Web Viewer & Editor\nMove\nRotate\nScal"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Move"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Rotate"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Scale"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Reset"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Select All (64)"
+      ],
+      [
+        "SELECT",
+        "",
+        null,
+        "Select a scene...\nCAR.ldr\ndefault.ldr\ndirect."
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Save"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Save As"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Move"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Rotate"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Scale"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Reset"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Select All (64)"
+      ],
+      [
+        "SELECT",
+        "",
+        null,
+        "Select a scene...\nCAR.ldr\ndefault.ldr\ndirect."
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Save"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Save As"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Move"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Rotate"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Scale"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Reset"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Select All (1)"
+      ],
+      [
+        "SELECT",
+        "",
+        null,
+        "Select a scene...\nCAR.ldr\ndefault.ldr\ndirect."
+      ]
+    ],
+    "after_cancel": [
+      "BODY",
+      "enable-motion underline-links",
+      null,
+      "LDraw 3D Web Viewer & Editor\nMove\nRotate\nScal",
+      ""
+    ],
+    "after_save": [
+      "BODY",
+      "enable-motion underline-links",
+      null,
+      "LDraw 3D Web Viewer & Editor\nMove\nRotate\nScal",
+      ""
+    ],
+    "reopened": "uat-08a71265a083.ldr"
+  },
+  {
+    "zoom": 2,
+    "tab_sequence": [
+      [
+        "BUTTON",
+        "",
+        null,
+        "Move"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Rotate"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Scale"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Reset"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Select All (1)"
+      ],
+      [
+        "SELECT",
+        "",
+        null,
+        "Select a scene...\nCAR.ldr\ndefault.ldr\ndirect."
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Save"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Save As"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Reload"
+      ],
+      [
+        "TEXTAREA",
+        "inputarea monaco-mouse-cursor-text",
+        "Editor content",
+        ""
+      ],
+      [
+        "BODY",
+        "enable-motion underline-links",
+        null,
+        "LDraw 3D Web Viewer & Editor\nMove\nRotate\nScal"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Move"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Rotate"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Scale"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Reset"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Select All (64)"
+      ],
+      [
+        "SELECT",
+        "",
+        null,
+        "Select a scene...\nCAR.ldr\ndefault.ldr\ndirect."
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Save"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Save As"
+      ],
+      [
+        "BODY",
+        "enable-motion underline-links",
+        null,
+        "LDraw 3D Web Viewer & Editor\nMove\nRotate\nScal"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Move"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Rotate"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Scale"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Reset"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Select All (64)"
+      ],
+      [
+        "SELECT",
+        "",
+        null,
+        "Select a scene...\nCAR.ldr\ndefault.ldr\ndirect."
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Save"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Save As"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Move"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Rotate"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Scale"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Reset"
+      ],
+      [
+        "BUTTON",
+        "",
+        null,
+        "Select All (1)"
+      ],
+      [
+        "SELECT",
+        "",
+        null,
+        "Select a scene...\nCAR.ldr\ndefault.ldr\ndirect."
+      ]
+    ],
+    "after_cancel": [
+      "BODY",
+      "enable-motion underline-links",
+      null,
+      "LDraw 3D Web Viewer & Editor\nMove\nRotate\nScal",
+      ""
+    ],
+    "after_save": [
+      "BODY",
+      "enable-motion underline-links",
+      null,
+      "LDraw 3D Web Viewer & Editor\nMove\nRotate\nScal",
+      ""
+    ],
+    "reopened": "uat-11d11eda22d2.ldr"
+  }
+]
